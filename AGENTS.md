@@ -1,21 +1,28 @@
 # Roadmap editing instructions
 
-Latest checkpoint: [November 23 backup preparation](docs/2026-11-23-netfilmx-backup-preparation.md).
+Latest checkpoint: [December 5 active backups](docs/2026-12-05-netfilmx-scheduled-backups.md).
+First encrypted local/R2 set and isolated produced-set restore passed; daily
+7/30 timer enabled. First ordinary scheduled result remains to be observed.
+Production unchanged; actual CI caller and rolling/rollback remain open, no CI
+activation. Preserve accepted human/OIDC inputs and supplied storage credential.
+No progress/effort re-estimate or repeated legacy/media work.
+
+Previous checkpoint: [November 23 backup preparation](docs/2026-11-23-netfilmx-backup-preparation.md).
 Owner confirms human playback and expected OIDC fields; actual CI caller remains
 open. Daily seven local/thirty encrypted off-host copies selected; storage/tools/
 local identity prepared, collector/units not installed. Credential, produced-set
 recovery/schedule and rolling remain open. Main publication passed, no new deploy,
 both flags false. Do not re-ask the accepted inputs or re-estimate effort.
 
-Latest checkpoint: [new-state recovery and delivery](docs/2026-11-17-netfilmx-recovery-and-delivery.md).
+Previous checkpoint: [new-state recovery and delivery](docs/2026-11-17-netfilmx-recovery-and-delivery.md).
 Selected actual backup restore passed; schedule/remote coverage, human playback and
 CI caller/rolling remain open. Both flags false; no progress re-estimate.
 
-Latest checkpoint: [compact credits](docs/2026-11-16-netfilmx-credits-presentation.md); eb9f6ca8/07477009 deployed healthy.
+Previous checkpoint: [compact credits](docs/2026-11-16-netfilmx-credits-presentation.md); eb9f6ca8/07477009 deployed healthy.
 Scoped UI direction approved; ui-mobile-credits in progress, wider acceptance open.
 Human/provider playback still pending; both CI flags false, no percentage re-estimate.
 
-Latest checkpoint: [player controls/runtime](docs/2026-11-14-netfilmx-player-controls.md); 872ef4c8/fc168de8 deployed healthy.
+Previous checkpoint: [player controls/runtime](docs/2026-11-14-netfilmx-player-controls.md); 872ef4c8/fc168de8 deployed healthy.
 Human/provider acceptance remains pending, both flags false; no progress re-estimate.
 
 November 5 evening checkpoint: [loading-panel/runtime correction](docs/2026-11-05-netfilmx-loading-overlay.md).

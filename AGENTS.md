@@ -1,5 +1,10 @@
 # Roadmap editing instructions
 
+December 5 owner-requested future work: [P08 Bitwarden setup and migration](docs/bitwarden-migration.md)
+is a separate shared task for account/recovery setup, Chrome passwords and keys,
+including the NetFilmx backup recovery identity. Planning only; no import, account
+creation, credential deletion or runtime-secret integration is performed here.
+
 Latest checkpoint: [December 5 active backups](docs/2026-12-05-netfilmx-scheduled-backups.md).
 First encrypted local/R2 set and isolated produced-set restore passed; daily
 7/30 timer enabled. First ordinary scheduled result remains to be observed.

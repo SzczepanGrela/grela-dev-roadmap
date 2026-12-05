@@ -15,6 +15,7 @@ The repository is the source of truth for the published interactive roadmap webs
 - [anti-bot requirements and acceptance by application](docs/anti-bot-standard.md);
 - [portfolio operations: migration downtime, final rolling releases and backups](docs/operating-standard.md), applicable to all current and future repositories;
 - [planned repository hygiene, history review and neutral branch naming](docs/repository-hygiene-standard.md) for every repository;
+- [planned Bitwarden setup, Chrome password import and key migration (P08)](docs/bitwarden-migration.md);
 - [Coolify deployment checklist and known parser limitations](docs/coolify-deployment-checklist.md);
 - [separate web/database/edge component releases, keys and recovery](docs/release-components-standard.md);
 - a versioned compliance profile and evidence matrix for every project;

@@ -1,8 +1,8 @@
 # AudioMaster — status report / raport stanu
 
-Audit date / data audytu: **2026-08-25**<br>
-Estimated completion / szacowane ukończenie: **50%**<br>
-Forecast / prognoza: **2026-10-06–2026-10-26**, 14–24 h, low confidence / pewność: low
+Audit date / data audytu: **2026-12-10**<br>
+Estimated completion / szacowane ukończenie: **100%**<br>
+Forecast / prognoza: **2026-12-10–2026-12-10**, 0–0 h, high confidence / pewność: high
 
 > This report is synchronized from `project.json` and the versioned delivery-control catalog. / Raport jest synchronizowany z `project.json` i wersjonowanym katalogiem kontroli wdrożeniowych.
 
@@ -12,14 +12,14 @@ Forecast / prognoza: **2026-10-06–2026-10-26**, 14–24 h, low confidence / pe
 
 Cross-platform desktop audio editor using PySide6 and FFmpeg.
 
-Previous hygiene tasks to remove IDE/executable artifacts are already complete. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.
+Previous hygiene tasks to remove IDE/executable artifacts are already complete. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December release closes the listed AudioMaster work. Platform CI used offscreen Qt with FFmpeg. The ZIP is a portable application source distribution with pinned Python dependencies.
 
 ### Audit evidence
 
-- **Repozytorium:** `SzczepanGrela/audio-master` @ `5846404e980f06541c475f2715a8603caa507f9d`
-- **Source state:** clean local worktree October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** Latest Quality checks succeeded; no ruleset or environment exists.
-- **Production:** Not applicable: AudioMaster is a local desktop/audio-processing tool.
+- **Repozytorium:** `SzczepanGrela/audio-master` @ `2b7fe8c703a48a6f8f09b9ca0ecf83137ca58747`
+- **Source state:** AudioMaster v0.1.0 at 2b7fe8c703a48a6f8f09b9ca0ecf83137ca58747. The released ZIP, platform checks, required ruleset and scoped history review have been verified.
+- **Tests and CI:** The release workflow and required AudioMaster Quality passed. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
+- **Production:** Local desktop release archive and SHA256SUMS available. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0
 
 ### v2 standard compliance
 
@@ -27,16 +27,16 @@ Profile: **Desktop application**. Statuses reflect only evidence available on th
 
 | Control | Status | Evidence |
 | --- | --- | --- |
-| Repository governance | Partial | GitHub returned no active ruleset or environment; remaining elements were assessed from the repository. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates. |
-| Quality CI | Complete | Latest Quality checks succeeded; no ruleset or environment exists. |
-| Immutable release | Missing | The required complete implementation was not found in the audited audio master source. |
+| Repository governance | Complete | Active main ruleset with strict AudioMaster Quality, plus tracked-file and history review. https://github.com/SzczepanGrela/audio-master/rules/29215513 |
+| Quality CI | Complete | Regression and desktop archive tests passed on Ubuntu and Windows. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104 |
+| Immutable release | Complete | The exact tagged ZIP was published with a verified SHA-256 checksum. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0 |
 | Deployment access | Not applicable | The control does not apply to the audio master project profile. |
 | Network, TLS and client identity | Not applicable | Not applicable: AudioMaster is a local desktop/audio-processing tool. |
 | Abuse protection | Not applicable | The control does not apply to the audio master project profile. |
 | Runtime safety | Not applicable | The control does not apply to the audio master project profile. |
 | Readiness and preflight | Not applicable | The control does not apply to the audio master project profile. |
 | Managed release and recovery | Not applicable | The control does not apply to the audio master project profile. |
-| Coordination and retention | Missing | The required complete implementation was not found in the audited audio master source. |
+| Coordination and retention | Complete | Both platform checks precede publication. A published version retains the archive and checksum in GitHub Releases. |
 | Observability | Not applicable | The control does not apply to the audio master project profile. |
 | Web identity | Not applicable | The control does not apply to the audio master project profile. |
 
@@ -44,39 +44,39 @@ Profile: **Desktop application**. Statuses reflect only evidence available on th
 
 #### Refine cross-platform processing
 
-**Implementation · In progress · 80% · difficulty 3/5 · 2–3 h**
+**Implementation · Done · 100% · difficulty 3/5 · 0–0 h**
 
-The processing tool works but needs bounded inputs, cancellation and platform verification.
+https://github.com/SzczepanGrela/audio-master/pull/2 caps file size at 128 MiB, decoded audio at 20 million samples and processing at four workers. Keeps stereo channel history across effects, restores the previous output after failure or cancellation, and preserves an existing destination when export fails.
 
 #### Test transforms, failures and cancellation
 
-**Quality · In progress · 65% · difficulty 3/5 · 4–6 h**
+**Quality · Done · 100% · difficulty 3/5 · 0–0 h**
 
-Quality CI exists; representative FFmpeg behavior needs stronger tests.
+Eight automated tests cover WAV and MP3, volume, stereo resampling and echo, input rejection, failed export, worker failure, cancellation and retry. Linux and Windows verified the exact extracted desktop archive through Qt offscreen. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 
 #### Protect main with required Quality
 
-**Quality · Planned · 0% · difficulty 2/5 · 1–2 h**
+**Quality · Done · 100% · difficulty 2/5 · 0–0 h**
 
-No GitHub ruleset is configured.
+Active main ruleset 29215513 requires a PR, a current AudioMaster Quality check and resolved review threads. Prevents deletion and force pushes and has no bypass actors. https://github.com/SzczepanGrela/audio-master/rules/29215513
 
 #### Maintain configuration and attribution
 
-**Documentation · In progress · 80% · difficulty 2/5 · 1–2 h**
+**Documentation · Done · 100% · difficulty 2/5 · 0–0 h**
 
-README exists; release support and cross-platform constraints need final documentation.
+README documents the release ZIP, pinned Python requirements, separate FFmpeg installation, supported platform checks, input and worker bounds, SHA-256 verification, and the original author attribution.
 
 #### Publish versioned packages with checksums
 
-**Delivery · Planned · 0% · difficulty 3/5 · 4–7 h**
+**Delivery · Done · 100% · difficulty 3/5 · 0–0 h**
 
-No reproducible release artifact is published by the current workflow.
+v0.1.0 published with ZIP and SHA256SUMS at https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0. Two builds of the exact source commit matched. The release workflow published the same archive tested on Ubuntu 24.04 and Windows x64. Python and FFmpeg are installed separately. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 
 #### Clean tracked files and review history and neutral branch names
 
-**Quality · Planned · 0% · difficulty 3/5 · 2–4 h**
+**Quality · Done · 100% · difficulty 3/5 · 0–0 h**
 
-Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation.
+Reviewed tracked files, current remote branch names and history. Gitleaks 8.30.1 reported zero findings in the locally available history before release. Local env and build outputs are ignored. The scope required routine ignore rules only.
 
 ### Architecture decisions
 
@@ -91,14 +91,14 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Wieloplatformowy desktopowy edytor audio oparty o PySide6 i FFmpeg.
 
-Poprzednie zadania usunięcia artefaktów IDE/exe są już wykonane. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo.
+Poprzednie zadania usunięcia artefaktów IDE/exe są już wykonane. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Grudniowe wydanie zamyka zadania AudioMaster. CI obu platform użyło Qt offscreen z FFmpeg. ZIP zawiera przenośną aplikację w postaci źródłowej i przypięte zależności Pythona.
 
 ### Dowody audytu
 
-- **Repozytorium:** `SzczepanGrela/audio-master` @ `5846404e980f06541c475f2715a8603caa507f9d`
-- **Stan źródła:** clean local worktree October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** Latest Quality checks succeeded; no ruleset or environment exists.
-- **Produkcja:** Not applicable: AudioMaster is a local desktop/audio-processing tool.
+- **Repozytorium:** `SzczepanGrela/audio-master` @ `2b7fe8c703a48a6f8f09b9ca0ecf83137ca58747`
+- **Stan źródła:** AudioMaster v0.1.0 at 2b7fe8c703a48a6f8f09b9ca0ecf83137ca58747. The released ZIP, platform checks, required ruleset and scoped history review have been verified.
+- **Testy i CI:** The release workflow and required AudioMaster Quality passed. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
+- **Produkcja:** Local desktop release archive and SHA256SUMS available. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0
 
 ### Zgodność ze standardem v2
 
@@ -106,16 +106,16 @@ Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody do
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
-| Zarządzanie repozytorium | Częściowe | GitHub nie zwrócił aktywnego rulesetu ani środowiska; pozostałe elementy oceniono z repozytorium. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty. |
-| Quality CI | Gotowe | GitHub Actions potwierdza zielony, proporcjonalny zestaw kontroli jakości dla audytowanego commitu. |
-| Niezmienne wydanie | Brak | W audytowanym źródle projektu audio master nie znaleziono wymaganej kompletnej implementacji. |
+| Zarządzanie repozytorium | Gotowe | Aktywny ruleset main wymaga AudioMaster Quality. Przejrzano śledzone pliki i historię. https://github.com/SzczepanGrela/audio-master/rules/29215513 |
+| Quality CI | Gotowe | Testy regresji i paczki desktopowej przeszły na Ubuntu i Windowsie. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104 |
+| Niezmienne wydanie | Gotowe | Opublikowano dokładny ZIP z tagu i potwierdzono sumę SHA-256. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0 |
 | Dostęp wdrożeniowy | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Sieć, TLS i tożsamość klienta | Nie dotyczy | Kontrola sieci webowej i TLS nie dotyczy tego profilu projektu. |
 | Ochrona przed nadużyciami | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Bezpieczeństwo runtime | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Readiness i preflight | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Zarządzane wydanie i odzyskiwanie | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
-| Koordynacja i retencja | Brak | W audytowanym źródle projektu audio master nie znaleziono wymaganej kompletnej implementacji. |
+| Koordynacja i retencja | Gotowe | Publikacja wymaga kontroli obu platform. GitHub Releases przechowuje ZIP i sumę kontrolną danej wersji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 
@@ -123,39 +123,39 @@ Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody do
 
 #### Dopracować wieloplatformowe przetwarzanie
 
-**Implementacja · W toku · 80% · trudność 3/5 · 2–3 h**
+**Implementacja · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-The processing tool works but needs bounded inputs, cancellation and platform verification.
+https://github.com/SzczepanGrela/audio-master/pull/2 caps file size at 128 MiB, decoded audio at 20 million samples and processing at four workers. Keeps stereo channel history across effects, restores the previous output after failure or cancellation, and preserves an existing destination when export fails.
 
 #### Przetestować transformacje, błędy i anulowanie
 
-**Jakość · W toku · 65% · trudność 3/5 · 4–6 h**
+**Jakość · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-Quality CI exists; representative FFmpeg behavior needs stronger tests.
+Eight automated tests cover WAV and MP3, volume, stereo resampling and echo, input rejection, failed export, worker failure, cancellation and retry. Linux and Windows verified the exact extracted desktop archive through Qt offscreen. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 
 #### Chronić main wymaganym Quality
 
-**Jakość · Planowane · 0% · trudność 2/5 · 1–2 h**
+**Jakość · Gotowe · 100% · trudność 2/5 · 0–0 h**
 
-No GitHub ruleset is configured.
+Active main ruleset 29215513 requires a PR, a current AudioMaster Quality check and resolved review threads. Prevents deletion and force pushes and has no bypass actors. https://github.com/SzczepanGrela/audio-master/rules/29215513
 
 #### Utrzymać konfigurację i atrybucję
 
-**Dokumentacja · W toku · 80% · trudność 2/5 · 1–2 h**
+**Dokumentacja · Gotowe · 100% · trudność 2/5 · 0–0 h**
 
-README exists; release support and cross-platform constraints need final documentation.
+README documents the release ZIP, pinned Python requirements, separate FFmpeg installation, supported platform checks, input and worker bounds, SHA-256 verification, and the original author attribution.
 
 #### Publikować wersjonowane paczki z checksumami
 
-**Wdrożenie · Planowane · 0% · trudność 3/5 · 4–7 h**
+**Wdrożenie · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-No reproducible release artifact is published by the current workflow.
+v0.1.0 published with ZIP and SHA256SUMS at https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0. Two builds of the exact source commit matched. The release workflow published the same archive tested on Ubuntu 24.04 and Windows x64. Python and FFmpeg are installed separately. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 
 #### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
 
-**Jakość · Planowane · 0% · trudność 3/5 · 2–4 h**
+**Jakość · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation.
+Reviewed tracked files, current remote branch names and history. Gitleaks 8.30.1 reported zero findings in the locally available history before release. Local env and build outputs are ignored. The scope required routine ignore rules only.
 
 ### Decyzje architektoniczne
 

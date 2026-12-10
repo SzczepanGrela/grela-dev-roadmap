@@ -60,7 +60,7 @@
     "date": "2026-12-10",
     "mode": "source-audited",
     "sourceRevision": "c9608790321f7db5595db307020a181ae756d8ee",
-    "sourceState": "December review of source, protected release, Docker readback and public edge and browser samples. Remaining task estimates retain their previous scope. Planning window through December 23 depends on coordinating shared monitoring and confirming the notification destination."
+    "sourceState": "December review of source, protected release, Docker readback and public edge and browser samples. Remaining task estimates retain their previous scope. Planning window through December 23 depends on coordinating shared monitoring and confirming the notification destination. The calendar bounds are the previous provisional estimate. The owner will schedule the remaining work with Smakosz."
   },
   "focus": {
     "current": {
@@ -68,8 +68,8 @@
       "pl": "Grudniowe wydanie bezpieczeństwa i próba Cloudflare w jednym centrum danych są zakończone. Nowe zabezpieczenia kontenera i metadane działają na produkcji."
     },
     "next": {
-      "en": "Connect Inventory to shared monitoring and confirm notification delivery and log retention.",
-      "pl": "Podłączyć Inventory do wspólnego monitoringu i potwierdzić dostarczanie powiadomień oraz retencję logów."
+      "en": "Resume Inventory monitoring during the Smakosz monitoring migration. Add the health target, review log retention and verify alert delivery.",
+      "pl": "Wrócić do monitoringu Inventory podczas migracji monitoringu Smakosza. Dodać cel healthcheck, sprawdzić retencję logów i potwierdzić dostarczanie alertów."
     }
   },
   "tasks": [
@@ -199,7 +199,7 @@
         "pl": "Podłączyć usługę do centralnego monitoringu"
       },
       "dimension": "delivery",
-      "status": "in-progress",
+      "status": "blocked",
       "completion": 35,
       "weight": 1,
       "difficulty": 3,
@@ -207,7 +207,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending."
+      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending. The owner moved this work to the Smakosz central-observability-migration task. The date depends on that workstream."
     },
     {
       "id": "coolify-cd",
@@ -354,8 +354,8 @@
       "December 10 protected runtime/metadata promotion https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175"
     ],
     "notes": {
-      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work.",
-      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność."
+      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint.",
+      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność. Właściciel przeniósł pozostałe prace monitoringowe do etapu Smakosza. Postęp i estymacja pozostają na poziomie przyjętym przy ostatnim odbiorze."
     }
   },
   "compliance": {
@@ -457,8 +457,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "Validation logs and health are available. December 10 readback found no Inventory target in Prometheus. Central integration, retention review and notification delivery are open.",
-          "pl": "Dostępne są logi walidacji i healthcheck. 10 grudnia w Prometheusie brakowało celu Inventory. Pozostają integracja centralna, przegląd retencji i dostarczanie powiadomień."
+          "en": "Validation logs and health are available. December 10 readback found no Inventory target in Prometheus. Central integration, retention review and notification delivery are open. The owner will address these during the Smakosz monitoring migration.",
+          "pl": "Dostępne są logi walidacji i healthcheck. 10 grudnia w Prometheusie brakowało celu Inventory. Pozostają integracja centralna, przegląd retencji i dostarczanie powiadomień. Właściciel zaplanował te prace na etap migracji monitoringu Smakosza."
         },
         "taskIds": [
           "service-observability"

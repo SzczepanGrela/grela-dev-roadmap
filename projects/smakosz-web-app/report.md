@@ -94,7 +94,7 @@ The planned smakosz.grela.dev hostname does not resolve and callbacks, cookies a
 
 **Delivery · Planned · 0% · difficulty 5/5 · 7–12 h**
 
-Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack.
+Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope.
 
 #### Clean tracked files and review history and neutral branch names
 
@@ -203,7 +203,7 @@ The planned smakosz.grela.dev hostname does not resolve and callbacks, cookies a
 
 **Wdrożenie · Planowane · 0% · trudność 5/5 · 7–12 h**
 
-Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack.
+Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope.
 
 #### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
 

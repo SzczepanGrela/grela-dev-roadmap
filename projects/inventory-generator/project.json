@@ -39,37 +39,37 @@
   "status": "active",
   "progress": {
     "implementation": 100,
-    "quality": 75,
-    "documentation": 85,
-    "delivery": 86,
-    "overall": 89
+    "quality": 100,
+    "documentation": 100,
+    "delivery": 94,
+    "overall": 98
   },
   "complexity": 3,
   "forecast": {
-    "remainingHoursMin": 10,
-    "remainingHoursMax": 20,
-    "remainingDaysMin": 1.25,
-    "remainingDaysMax": 2.5,
+    "remainingHoursMin": 2,
+    "remainingHoursMax": 4,
+    "remainingDaysMin": 0.25,
+    "remainingDaysMax": 0.5,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
-    "earliest": "2026-10-13",
-    "latest": "2026-10-20",
+    "earliest": "2026-12-11",
+    "latest": "2026-12-23",
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-10-11",
+    "date": "2026-12-10",
     "mode": "source-audited",
-    "sourceRevision": "672d160a9f789a2b758a3bb3f7834986682256ff",
-    "sourceState": "PR #30 merged at 672d160 after full green Quality for reviewed a25abb1; temporary exercise workflow/modules/injection hooks retired, ordinary release/rollback tests retained. October 10 operator cleanup and public health confirm retained runtime 6971496. D02.3a-f accepted. Remaining platform and presentation estimates retain their earlier scope; task totals update only completed operations docs and rolling acceptance, not a new full application audit. October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate."
+    "sourceRevision": "c9608790321f7db5595db307020a181ae756d8ee",
+    "sourceState": "December review of source, protected release, Docker readback and public edge and browser samples. Remaining task estimates retain their previous scope. Planning window through December 23 depends on coordinating shared monitoring and confirming the notification destination."
   },
   "focus": {
     "current": {
-      "en": "Inventory delivery acceptance and scoped cleanup are complete. Test resources are removed, evidence archived and PR #30 merged; production remains at accepted 6971496.",
-      "pl": "Odbiór wdrożenia Inventory i sprzątanie zakończone. Zasoby testowe usunięte, dowody zachowane, PR #30 scalony; produkcja pozostaje na przyjętym 6971496."
+      "en": "The December security release and same-location Cloudflare acceptance are complete. New container protections and web metadata are live.",
+      "pl": "Grudniowe wydanie bezpieczeństwa i próba Cloudflare w jednym centrum danych są zakończone. Nowe zabezpieczenia kontenera i metadane działają na produkcji."
     },
     "next": {
-      "en": "Continue shared platform gaps: monitoring and alerts, same-colo edge isolation, credential scope and runtime hardening. No repeat Inventory load run or cleanup-only production promotion is needed.",
-      "pl": "Kontynuować wspólne zadania platformy: monitoring i alerty, izolację edge w tym samym colo, zakres poświadczeń i hardening. Nie potrzeba kolejnej próby obciążenia Inventory ani wdrożenia tylko dla sprzątania."
+      "en": "Connect Inventory to shared monitoring and confirm notification delivery and log retention.",
+      "pl": "Podłączyć Inventory do wspólnego monitoringu i potwierdzić dostarczanie powiadomień oraz retencję logów."
     }
   },
   "tasks": [
@@ -148,15 +148,15 @@
         "pl": "Uruchomić DNS, TLS i trzy warstwy limitów"
       },
       "dimension": "delivery",
-      "status": "in-progress",
-      "completion": 85,
+      "status": "done",
+      "completion": 100,
       "weight": 2,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Three slots, no waiting, weighted per-client budgets retained. Local capped HTTP overload/recovery passed; worst peak 469.61/512 MiB without OOM. October 8 public paired run: VPS 13/30 exports passed, 17 application DOCX 429s with Retry-After, recovery 200; observer 12/12 passed, eight during the regular VPS series. Forged X-Forwarded-For remained application 429; forged CF-Connecting-IP received public-path 403, not an observed origin response. October 9 final bounded rolling workload passed at three slots/no queue and intended per-instance limits; process-local overlap accepted for that scope. Same-colo edge isolation remains open. Target, October 25, 2026: Turnstile for costly anonymous exports is conditional: assess it when abuse is observed or exposure changes; it is not a blanket launch gate. Retain accepted body/row/weighted budgets, three slots/no queue and the bounded overlap exception. No new integration or live anti-bot test is claimed. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "Body, row, weighted client and concurrency safeguards passed the October qualification and rolling trial. December 10 D04.1g passed with distinct IPv4 and IPv6 clients both reaching CDG. During both paired samples IPv4 was edge-blocked with 429 and Retry-After 10, while IPv6 reached app validation. Both health and POST recovery checks passed. Turnstile for exports remains conditional on abuse or an exposure change."
     },
     {
       "id": "immutable-deploy",
@@ -173,7 +173,7 @@
       "hoursMax": 0,
       "daysMin": 0,
       "daysMax": 0,
-      "evidence": "Final 6971496 CI publishes/tests/attests digest sha256:7b9853fa84e67a53d332b0b2ec67c5e0690f97c2c8b8ab3f654d6689440a825e; run 37574806859 deploys it successfully via protected production. Public revision and frontend match. Stale unstarted October 3 deployment cancelled to unblock main queue."
+      "evidence": "Final 6971496 CI publishes/tests/attests digest sha256:7b9853fa84e67a53d332b0b2ec67c5e0690f97c2c8b8ab3f654d6689440a825e; run 37574806859 deploys it successfully via protected production. Public revision and frontend match. Stale unstarted October 3 deployment cancelled to unblock main queue. December 10 protected release and public smoke also passed. Production source c9608790321f7db5595db307020a181ae756d8ee, Quality and attestation https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175."
     },
     {
       "id": "blue-green",
@@ -207,7 +207,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA."
+      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending."
     },
     {
       "id": "coolify-cd",
@@ -216,15 +216,15 @@
         "pl": "Zautomatyzować promocję digestu sprawdzonego w CI"
       },
       "dimension": "delivery",
-      "status": "in-progress",
-      "completion": 95,
+      "status": "done",
+      "completion": 100,
       "weight": 2,
       "difficulty": 3,
-      "hoursMin": 1,
-      "hoursMax": 2,
-      "daysMin": 0.25,
-      "daysMax": 0.25,
-      "evidence": "Final integrated main Quality -> attested digest -> protected Coolify production succeeded in run 37574806859. Private access/contract/serialization retained; live recovery tests and credential scope review are separate."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "Protected October release and exact-image rollback passed. December 10 https://github.com/SzczepanGrela/inventory-generator/actions/runs/48566693403 delivered the attested security image through the private Coolify REST API over Tailscale. The release token is restricted to this application with read, sensitive field read, write and deploy permissions. Isolation from other resources and the server list was tested."
     },
     {
       "id": "runtime-hardening",
@@ -233,15 +233,15 @@
         "pl": "Zweryfikować runtime i rozwiązać wyjątki parsera"
       },
       "dimension": "delivery",
-      "status": "in-progress",
-      "completion": 65,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Selected operator post-release inspect, recorded October 8, confirms 6971496, non-root, 1 CPU/512 MiB, no extra swap allowance, capability removal, init, isolated network, bounded local logging and exact trusted proxies. PID/security options remain absent and rootfs writable; parser exception remains. This sample does not refresh mounts/tmpfs or process flags."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "Coolify 4.7.10 supports the revised contract. The previous exact image passed isolated health and three exports with these options. https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 deployed c9608790321f7db5595db307020a181ae756d8ee. Docker confirmed read-only rootfs, 128 PIDs, 64 MiB writable /tmp tmpfs, no-new-privileges, cap-drop ALL, init, non-root, 1 CPU and 512 MiB."
     },
     {
       "id": "web-identity",
@@ -250,15 +250,15 @@
         "pl": "Zweryfikować favicon, metadane i dostępny podgląd"
       },
       "dimension": "documentation",
-      "status": "in-progress",
-      "completion": 70,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 2,
-      "hoursMin": 1,
-      "hoursMax": 2,
-      "daysMin": 0.25,
-      "daysMax": 0.25,
-      "evidence": "Combined browser CI covers PL/EN/ARIA recovery, mobile viewport, keyboard modal focus and exports; public frontend matches 6971496. Representative preview/licensing acceptance remains separate; no blanket WCAG claim."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "PL/EN, mobile and keyboard browser CI passed. The deployed page serves favicon, description, canonical URL and Open Graph metadata from https://github.com/SzczepanGrela/inventory-generator/pull/40. A Chromium screenshot uses synthetic records and recorded license attribution."
     },
     {
       "id": "repository-hygiene",
@@ -267,28 +267,28 @@
         "pl": "Uporządkować śledzone pliki, historię i neutralne nazwy branchy"
       },
       "dimension": "quality",
-      "status": "planned",
-      "completion": 0,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "December 10 review of tracked files, current remote branch names and history across locally available refs found no cleanup requiring a rewrite. Gitleaks 8.30.1 reported zero findings. https://github.com/SzczepanGrela/inventory-generator/pull/40 adds ignore patterns for local environment files and test results."
     }
   ],
   "verification": {
-    "worktree": "Reviewed integration of #26/#27/#28 deployed 6971496 without protection bypass. Tooling-only #29 merged at d62e2dc with 51 Python tests and green PR CI. Its ordinary promotion was cancelled before production steps. Protected acceptance subsequently passed canary rejection and controlled production rollback on October 9, returning to exact 6971496. PR #30 merged as 672d160 after green Quality on a25abb1; its source cleanup changes no application runtime behavior.",
-    "tests": "Accepted independent browser recovery/migration tests retained. Local CI-image HTTP qualification: 38 baseline + 59 repeat requests at 1 CPU/512 MiB, valid DOCX/CSV/HTML structures, expected 400/413/429, zero OOM. Worst cgroup peak 469.61 MiB, health up to 2.0571 s in a burst; bounded evidence only.",
-    "ci": "https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime.",
-    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed."
+    "worktree": "Reviewed integration of #26/#27/#28 deployed 6971496 without protection bypass. Tooling-only #29 merged at d62e2dc with 51 Python tests and green PR CI. Its ordinary promotion was cancelled before production steps. Protected acceptance subsequently passed canary rejection and controlled production rollback on October 9, returning to exact 6971496. PR #30 merged as 672d160 after green Quality on a25abb1; its source cleanup changes no application runtime behavior. December 10 PR #39 restored the Coolify release contract and upgraded the pinned runtime. PR #40 updates the runtime contract and public metadata.",
+    "tests": "Accepted independent browser recovery/migration tests retained. Local CI-image HTTP qualification: 38 baseline + 59 repeat requests at 1 CPU/512 MiB, valid DOCX/CSV/HTML structures, expected 400/413/429, zero OOM. Worst cgroup peak 469.61 MiB, health up to 2.0571 s in a burst; bounded evidence only. December 10 local verification passed 84 .NET and 35 Python tests, isolated health and three exports, and the same-location dual-source edge test.",
+    "ci": "https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime. December 10 latest successful protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 passed Quality, image attestation, release preflight and public smoke.",
+    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified."
   },
   "media": {
     "screenshot": "assets/screenshots/inventory-generator.png",
     "fallback": "assets/placeholders/inventory-generator.svg",
     "captureEnabled": false,
-    "attribution": "Original application UI; public health works, but screenshot capture has not been enabled or verified."
+    "attribution": "Inventory Generator by Szczepan Grela, original UI under MIT. Chromium capture on 2026-12-10 from https://inventory-generator.grela.dev/ at 5285eb1; four synthetic records. Font Awesome Free by Fonticons (icons CC BY 4.0, webfont SIL OFL 1.1, https://fontawesome.com/license/free). Outfit by The Outfit Project Authors (SIL OFL 1.1, https://github.com/google/fonts/blob/main/ofl/outfit/OFL.txt)."
   },
   "decisions": [
     {
@@ -304,12 +304,12 @@
       "pl": "Projekt podlega profilowi standardu v2: vps-web."
     },
     {
-      "en": "Use prebuilt GHCR digests with Coolify/Traefik/Tunnel. Manual production success does not establish automatic CD, trusted client IP or rollback.",
-      "pl": "Używać digestów GHCR z Coolify/Traefik/Tunnel. Sukces ręcznego deployu nie oznacza automatycznego CD, zaufanego IP ani rollbacku."
+      "en": "Deploy tested and attested GHCR digests through the private Coolify API after protected approval. Preserve exact-image rollback and client-IP verification.",
+      "pl": "Wdrażać przetestowane i poświadczone digesty GHCR przez prywatne API Coolify po zatwierdzeniu. Zachować rollback do dokładnego obrazu i kontrolę IP klienta."
     },
     {
-      "en": "Temporarily omit no-new-privileges from Custom Docker Options due to the reproduced 4.3.14 parser issue; verify effective settings and revisit via reviewed Compose or upgrade.",
-      "pl": "Czasowo pominąć no-new-privileges w Custom Docker Options z powodu odtworzonego błędu 4.3.14; sprawdzić efektywne ustawienia i wrócić do rozwiązania przez Compose lub aktualizację."
+      "en": "Use the tested Coolify 4.7.10 runtime options including read-only rootfs and no-new-privileges. Recheck effective container settings after upgrades.",
+      "pl": "Używać sprawdzonych ustawień Coolify 4.7.10, w tym rootfs tylko do odczytu i no-new-privileges. Po aktualizacjach sprawdzać efektywną konfigurację kontenera."
     },
     {
       "en": "Keep process-local counters for one ordinary process and brief two-instance rolling overlap at the October 9 tested limits: three slots without waiting, 1 CPU/512 MiB per container. The bounded measurement condition passed; permanent replicas or larger budgets need a new assessment. No shared counter installed.",
@@ -325,7 +325,7 @@
     }
   ],
   "audit": {
-    "date": "2026-10-11",
+    "date": "2026-12-10",
     "sources": [
       "Merged #26/#27/#28; final main 697149654f7f84dfe8aabe3565838348ef3a8220",
       "Final CI and production https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859",
@@ -347,29 +347,30 @@
       "October 10 selected operator Docker/network/public-health output and explicit panel deletion confirmation: test containers, apps, dedicated network/destination and empty project removed; production connections and accepted health retained",
       "Post-merge https://github.com/SzczepanGrela/inventory-generator/actions/runs/38102609591: quality/release verification passed, waiting Production intentionally cancelled without approval",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
-      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates."
+      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
+      "December 10 security release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48566693403",
+      "December 10 app review https://github.com/SzczepanGrela/inventory-generator/pull/40",
+      "December 10 scoped Docker/Prometheus readback, isolated runtime/export qualification, CDG IPv4/IPv6 paired edge check and Chromium screenshot capture",
+      "December 10 protected runtime/metadata promotion https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175"
     ],
     "notes": {
-      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.",
-      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo."
+      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work.",
+      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność."
     }
   },
   "compliance": {
     "standardVersion": 2,
     "profile": "vps-web",
-    "assessmentDate": "2026-10-11",
+    "assessmentDate": "2026-12-10",
     "controls": [
       {
         "id": "governance",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "PR-only integration with strict required Quality; all three accepted PRs merged without bypass. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates.",
-          "pl": "Scalenia przez PR z wymaganym Quality; bez obchodzenia ochrony. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty."
+          "en": "Strict Quality on main and PR-only integration are enforced. The December 10 repository hygiene review passed.",
+          "pl": "Na main obowiązuje Quality i scalenie przez PR. Przegląd porządków repozytorium przeszedł 10 grudnia."
         },
-        "taskIds": [
-          "operations-docs",
-          "repository-hygiene"
-        ]
+        "taskIds": []
       },
       {
         "id": "quality-ci",
@@ -384,55 +385,46 @@
         "id": "immutable-release",
         "status": "complete",
         "evidence": {
-          "en": "Same tested/attested digest deployed by run 37574806859 at 6971496.",
-          "pl": "Ten sam przetestowany i poświadczony digest wdrożony przez run 37574806859, rewizja 6971496."
+          "en": "Production ran the tested, attested digest from https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175.",
+          "pl": "Na produkcji działał przetestowany i poświadczony digest z https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175."
         },
         "taskIds": []
       },
       {
         "id": "deployment-access",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "Inventory private Coolify/Tailscale production authentication succeeded; credential scope review remains separate.",
-          "pl": "Uwierzytelnienie produkcji przez prywatne Coolify/Tailscale przeszło; przegląd zakresu uprawnień pozostaje osobny."
+          "en": "Protected production authenticated via private Coolify/Tailscale. The token can access the Inventory application and its deployment history with the required scoped permissions.",
+          "pl": "Produkcja uwierzytelniła się przez prywatne Coolify/Tailscale. Token ma wymagany dostęp do aplikacji Inventory i jej historii wdrożeń."
         },
-        "taskIds": [
-          "coolify-cd"
-        ]
+        "taskIds": []
       },
       {
         "id": "network-tls-client-ip",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "October 8 paired public clients and sampled forwarded-header checks pass at the app/public-path level. Observer and VPS use different edge locations; same-colo edge isolation remains unproven. Earlier network/TLS evidence retains its date.",
-          "pl": "8 października przeszły równoległe testy klientów i próby podrobienia nagłówków. Źródła trafiają do różnych lokalizacji edge; rozdzielenie IP w tej samej lokalizacji pozostaje niepotwierdzone. Starsze dowody sieci/TLS zachowują datę."
+          "en": "October client/header checks and December 10 paired IPv4/IPv6 health, edge isolation and recovery in CDG passed.",
+          "pl": "Październikowe testy IP i nagłówków oraz próba zdrowia, izolacji IPv4/IPv6 w CDG i odzyskania dostępu 10 grudnia przeszły."
         },
-        "taskIds": [
-          "edge-and-limits"
-        ]
+        "taskIds": []
       },
       {
         "id": "abuse-protection",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "Local capped HTTP overload/recovery, public app-client/retry/header checks and final bounded rolling load passed. Three slots/no queue and brief independent-counter overlap accepted at tested limits. Same-colo edge isolation remains open; sampled peaks do not eliminate future OOM risk. Target, October 25: Turnstile for costly anonymous exports is conditional: assess it when abuse is observed or exposure changes; it is not a blanket launch gate. Retain accepted body/row/weighted budgets, three slots/no queue and the bounded overlap exception. No new integration or live anti-bot test is claimed.",
-          "pl": "Lokalne HTTP pod limitami, publiczne testy klientów/retry/nagłówków i końcowy test rolling przeszły. Trzy sloty bez kolejki i krótki overlap niezależnych liczników przyjęte przy zmierzonych limitach. Izolacja edge w tej samej lokalizacji pozostaje otwarta; pomiary nie eliminują przyszłego ryzyka OOM. Cel, 25 października: Turnstile kosztownych anonimowych eksportów jest warunkowe: ocenić przy stwierdzonych nadużyciach lub zmianie ekspozycji; nie jest ogólną bramką uruchomienia. Zachować odebrane limity body/wierszy/kosztów, trzy sloty bez kolejki i ograniczony wyjątek overlap. Bez deklaracji nowej integracji lub publicznego testu antybotowego."
+          "en": "Cost-weighted app limits, three slots without queue, bounded rolling overlap, and same-colo IP isolation at Cloudflare are verified within the tested scope. Turnstile remains conditional.",
+          "pl": "Sprawdzono ważone limity aplikacji, trzy sloty bez kolejki, ograniczony rolling i izolację IP w jednym centrum Cloudflare. Turnstile pozostaje warunkowe."
         },
-        "taskIds": [
-          "export-hardening",
-          "edge-and-limits"
-        ]
+        "taskIds": []
       },
       {
         "id": "runtime-safety",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "Selected new-container inspect confirms the deployed revision, caps, non-root user, capability removal, init and log rotation. Missing PID/security/read-only protections retain the parser exception; unqueried fields are not refreshed.",
-          "pl": "Wybrany inspect nowego kontenera potwierdza rewizję, limity, użytkownika non-root, cap-drop, init i rotację logów. Brakujące zabezpieczenia PID/security/read-only pozostają wyjątkiem parsera; nieodczytane pola zachowują starszą datę."
+          "en": "Production readback confirms the Coolify 4.7.10 contract and process flags.",
+          "pl": "Odczyt produkcji potwierdza kontrakt Coolify 4.7.10 i flagi procesu."
         },
-        "taskIds": [
-          "runtime-hardening"
-        ]
+        "taskIds": []
       },
       {
         "id": "readiness-preflight",
@@ -465,8 +457,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "Bounded validation reason-code logs and no-submitted-name regressions accepted; central integration, retention and alert delivery still open.",
-          "pl": "Uznano ograniczone logi reason-code i regresje braku przesłanych nazw; integracja centralna, retencja i dostarczanie alertów pozostają otwarte."
+          "en": "Validation logs and health are available. December 10 readback found no Inventory target in Prometheus. Central integration, retention review and notification delivery are open.",
+          "pl": "Dostępne są logi walidacji i healthcheck. 10 grudnia w Prometheusie brakowało celu Inventory. Pozostają integracja centralna, przegląd retencji i dostarczanie powiadomień."
         },
         "taskIds": [
           "service-observability"
@@ -474,14 +466,12 @@
       },
       {
         "id": "web-identity",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "PL/EN, mobile and keyboard browser CI pass on merged code; public app.js matches. Preview/licensing remains.",
-          "pl": "CI PL/EN, mobile i klawiatury przechodzi na scalonym kodzie; publiczny app.js zgodny. Pozostają podgląd/licencje."
+          "en": "The deployed metadata and favicon were checked. An attributed preview is available with synthetic data.",
+          "pl": "Sprawdzono wdrożone metadane i favicon. Dostępny jest podgląd z danymi fikcyjnymi i atrybucją."
         },
-        "taskIds": [
-          "web-identity"
-        ]
+        "taskIds": []
       }
     ]
   }

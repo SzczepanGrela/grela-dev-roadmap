@@ -18,7 +18,7 @@ The application is live and mature; remaining work is production polish rather t
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists.
+- **Tests and CI:** The public main workflow builds, scans and publishes the attested API and frontend image pair.
 - **Production:** movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25.
 
 ### v2 standard compliance
@@ -46,7 +46,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 **Implementation · In progress · 85% · difficulty 4/5 · 3–5 h**
 
-Search and Explain are shipped with provider error handling; remaining resilience and cancellation work is bounded.
+Search release passed public CI. Ask AI is planned as a separate release after acceptance with live Turnstile, Groq and streaming.
 
 #### Add load, cancellation and failure tests
 
@@ -111,7 +111,7 @@ Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktuali
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists.
+- **Testy i CI:** The public main workflow builds, scans and publishes the attested API and frontend image pair.
 - **Produkcja:** movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25.
 
 ### Zgodność ze standardem v2
@@ -139,7 +139,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 **Implementacja · W toku · 85% · trudność 4/5 · 3–5 h**
 
-Search and Explain are shipped with provider error handling; remaining resilience and cancellation work is bounded.
+Search release passed public CI. Ask AI is planned as a separate release after acceptance with live Turnstile, Groq and streaming.
 
 #### Dodać testy obciążenia, anulowania i awarii
 

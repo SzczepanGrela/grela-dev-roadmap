@@ -67,12 +67,12 @@
   },
   "focus": {
     "current": {
-      "en": "Add a license, backups and endpoint-specific resource policies.",
-      "pl": "Dodać licencję, backupy i polityki zasobów per endpoint."
+      "en": "Prepare the public semantic search release.",
+      "pl": "Przygotować publiczne wydanie wyszukiwarki semantycznej."
     },
     "next": {
-      "en": "Complete Lighthouse, deployment hardening and v1.0.0 release.",
-      "pl": "Dokończyć Lighthouse, hardening deploymentu i wydanie v1.0.0."
+      "en": "Accept and release Ask AI separately.",
+      "pl": "Odebrać i opublikować Ask AI jako osobne wydanie."
     }
   },
   "tasks": [
@@ -91,7 +91,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Search and Explain are shipped with provider error handling; remaining resilience and cancellation work is bounded."
+      "evidence": "Search release passed public CI. Ask AI is planned as a separate release after acceptance with live Turnstile, Groq and streaming."
     },
     {
       "id": "load-failure-tests",
@@ -215,8 +215,8 @@
   ],
   "verification": {
     "worktree": "clean public main shallow clone",
-    "tests": "Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists.",
-    "ci": "Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists.",
+    "tests": "The public CI run verified the search release images and their integration tests.",
+    "ci": "The public main workflow builds, scans and publishes the attested API and frontend image pair.",
     "production": "movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25."
   },
   "media": {

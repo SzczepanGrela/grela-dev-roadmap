@@ -260,7 +260,7 @@ pakietu nadrzędnego. Szczegóły VPS i dane dostępu pozostają prywatne.
 *   **Port kontenera:** ustalić z Dockerfile i procesu przy migracji; bez domyślnego mapowania na hosta.
 *   **Docelowe zarządzanie wdrożeniem:** zasób Coolify; nie tworzyć nowego konta aplikacyjnego w grupie docker.
 *   **Zadania Dev:** Dodanie daty do README.md, licencja MIT, schemat przepływu RAG.
-*   **Stan i następny pakiet (M02):** stare kontenery i baza pgvector pozostawały uruchomione 12 września, ale publiczny host zwracał błąd przy zatrzymanym NPM; nowej trasy w Traefiku nie potwierdzono. Przy migracji ustalić dotkniętą bazę/wektory i stan zewnętrzny z ustaleniem docelowej ochrony danych, potem zachować dokładne oraz prefiksowe `/api/explain`, priorytet frontend/API, streaming/SSE, anulowanie, timeouty i websockety. Sprawdzić prawdziwe zapytania, favicon, limity i działanie aplikacji przed wycofaniem starej wersji; docelowy rolling i backupy/odzyskiwanie pozostają do domknięcia.
+*   **Stan i następny pakiet (M02):** [CI potwierdziło wydanie wyszukiwarki](https://github.com/SzczepanGrela/movie-rag/actions/runs/49005894796). Najpierw udostępnić publiczne wyszukiwanie. Ask AI wydać osobno po odbiorze Turnstile, Groq i streamingu. Docelowy rolling, rollback oraz kopie i odzyskiwanie pozostają otwarte.
 
 ### 12. `leetcode` (Czerwiec 2026)
 *   **Proponowana nazwa:** `leetcode-solutions`

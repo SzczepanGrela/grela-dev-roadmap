@@ -67,8 +67,8 @@
   },
   "focus": {
     "current": {
-      "en": "Prepare the public semantic search release.",
-      "pl": "Przygotować publiczne wydanie wyszukiwarki semantycznej."
+      "en": "Maintain public semantic search and verify release and recovery.",
+      "pl": "Utrzymywać publiczną wyszukiwarkę i odebrać wdrożenia oraz odzyskiwanie."
     },
     "next": {
       "en": "Accept and release Ask AI separately.",
@@ -91,7 +91,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Search release passed public CI. Ask AI is planned as a separate release after acceptance with live Turnstile, Groq and streaming."
+      "evidence": "Semantic search is public and passed browser acceptance. Ask AI is planned separately after Turnstile, Groq and streaming acceptance."
     },
     {
       "id": "load-failure-tests",
@@ -215,9 +215,9 @@
   ],
   "verification": {
     "worktree": "clean public main shallow clone",
-    "tests": "The public CI run verified the search release images and their integration tests.",
+    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox.",
     "ci": "The public main workflow builds, scans and publishes the attested API and frontend image pair.",
-    "production": "movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25."
+    "production": "Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",

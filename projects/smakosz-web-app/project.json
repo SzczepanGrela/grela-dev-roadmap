@@ -226,7 +226,7 @@
       "hoursMax": 12,
       "daysMin": 1,
       "daysMax": 1.5,
-      "evidence": "Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack."
+      "evidence": "Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope."
     },
     {
       "id": "repository-hygiene",

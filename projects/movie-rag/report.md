@@ -64,7 +64,7 @@ GitHub reports no recognized license, ruleset or environment.
 
 **Documentation · In progress · 55% · difficulty 3/5 · 3–5 h**
 
-Operational backup/restore and licensing documentation remain incomplete.
+Catalogue recovery passed with semantic search. Attribution and licensing documentation remain open.
 
 #### Verify Ask AI Turnstile and separate operation budgets
 
@@ -157,7 +157,7 @@ GitHub reports no recognized license, ruleset or environment.
 
 **Dokumentacja · W toku · 55% · trudność 3/5 · 3–5 h**
 
-Operational backup/restore and licensing documentation remain incomplete.
+Catalogue recovery passed with semantic search. Attribution and licensing documentation remain open.
 
 #### Odebrać Turnstile Ask AI i rozdzielić budżety operacji
 

@@ -67,8 +67,8 @@
   },
   "focus": {
     "current": {
-      "en": "Maintain public semantic search and verify release and recovery.",
-      "pl": "Utrzymywać publiczną wyszukiwarkę i odebrać wdrożenia oraz odzyskiwanie."
+      "en": "Maintain public semantic search and verify protected delivery.",
+      "pl": "Utrzymywać publiczną wyszukiwarkę i odebrać chronione wdrożenia."
     },
     "next": {
       "en": "Accept and release Ask AI separately.",
@@ -142,7 +142,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Operational backup/restore and licensing documentation remain incomplete."
+      "evidence": "Catalogue recovery passed with semantic search. Attribution and licensing documentation remain open."
     },
     {
       "id": "cost-protection",

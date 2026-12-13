@@ -67,12 +67,12 @@
   },
   "focus": {
     "current": {
-      "en": "Accept Ask AI with live Turnstile, Groq and streaming.",
-      "pl": "Odebrać Ask AI z działającym Turnstile, Groq i streamingiem."
+      "en": "Review the legacy MovieRAG stack for retirement.",
+      "pl": "Sprawdzić stary stos MovieRAG przed wycofaniem."
     },
     "next": {
-      "en": "Close the remaining operational checks and publish Ask AI separately.",
-      "pl": "Domknąć pozostałe testy operacyjne i opublikować Ask AI jako osobne wydanie."
+      "en": "Close the remaining operational checks.",
+      "pl": "Domknąć pozostałe testy operacyjne."
     }
   },
   "tasks": [
@@ -91,7 +91,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Semantic search is public and passed browser acceptance. Ask AI is planned separately after Turnstile, Groq and streaming acceptance."
+      "evidence": "Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection."
     },
     {
       "id": "load-failure-tests",
@@ -159,7 +159,7 @@
       "hoursMax": 7,
       "daysMin": 0.5,
       "daysMax": 1,
-      "evidence": "Ask AI has in-memory per-IP and daily limits plus Turnstile; other costly paths and shared state remain. Target, October 25, 2026: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update."
+      "evidence": "Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial."
     },
     {
       "id": "immutable-blue-green",
@@ -215,9 +215,9 @@
   ],
   "verification": {
     "worktree": "clean public main shallow clone",
-    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox.",
-    "ci": "The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.",
-    "production": "Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance."
+    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests.",
+    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.",
+    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",
@@ -328,8 +328,8 @@
         "id": "abuse-protection",
         "status": "partial",
         "evidence": {
-          "en": "movie rag has some mechanisms but does not yet satisfy the complete v2 control. Target, October 25: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback.",
-          "pl": "Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. Cel, 25 października: Zachować historycznie opisaną integrację Turnstile Ask AI; sprawdzić obecną walidację serwera, host/action, odrzucenie replay, awarię dostawcy i odbiór publiczny. Zachować dzienne budżety kosztów, współbieżność i circuit breaker. To cel, nie nowa implementacja ani odczyt produkcji."
+          "en": "Ask AI uses verified Turnstile, shared daily and concurrency limits, replay rejection and a Groq circuit breaker. Broader v2 traffic protection remains partial.",
+          "pl": "Ask AI sprawdza Turnstile, współdzieli limity dzienne i współbieżności, odrzuca ponowne użycie tokenu i uruchamia przerwę po awarii Groq. Szersza ochrona ruchu według standardu v2 pozostaje częściowa."
         },
         "taskIds": [
           "cost-protection"

@@ -260,7 +260,7 @@ pakietu nadrzędnego. Szczegóły VPS i dane dostępu pozostają prywatne.
 *   **Port kontenera:** ustalić z Dockerfile i procesu przy migracji; bez domyślnego mapowania na hosta.
 *   **Docelowe zarządzanie wdrożeniem:** zasób Coolify; nie tworzyć nowego konta aplikacyjnego w grupie docker.
 *   **Zadania Dev:** Dodanie daty do README.md, licencja MIT, schemat przepływu RAG.
-*   **Stan i następny pakiet (M02):** 12 grudnia odebrano [publiczne wyszukiwanie semantyczne](https://movierag.grela.dev/) w Chromium i Firefoxie. Ask AI wydać osobno po odbiorze Turnstile, Groq i streamingu. Odtworzenie katalogu potwierdzono testem wyszukiwania. Produkcyjne wdrożenia i rollback pozostają otwarte.
+*   **Stan i następny pakiet (M02):** 12 grudnia odebrano [publiczne wyszukiwanie semantyczne](https://movierag.grela.dev/) w Chromium i Firefoxie. Ask AI wydać osobno po odbiorze Turnstile, Groq i streamingu. Odtworzenie katalogu potwierdzono testem wyszukiwania. 13 grudnia sprawdzono produkcyjne wdrożenie z CI/CD i rollback. Publiczne wyszukiwanie działało po obu operacjach.
 
 ### 12. `leetcode` (Czerwiec 2026)
 *   **Proponowana nazwa:** `leetcode-solutions`

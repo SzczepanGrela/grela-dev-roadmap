@@ -67,12 +67,12 @@
   },
   "focus": {
     "current": {
-      "en": "Maintain public semantic search and verify protected delivery.",
-      "pl": "Utrzymywać publiczną wyszukiwarkę i odebrać chronione wdrożenia."
+      "en": "Accept Ask AI with live Turnstile, Groq and streaming.",
+      "pl": "Odebrać Ask AI z działającym Turnstile, Groq i streamingiem."
     },
     "next": {
-      "en": "Accept and release Ask AI separately.",
-      "pl": "Odebrać i opublikować Ask AI jako osobne wydanie."
+      "en": "Close the remaining operational checks and publish Ask AI separately.",
+      "pl": "Domknąć pozostałe testy operacyjne i opublikować Ask AI jako osobne wydanie."
     }
   },
   "tasks": [
@@ -168,7 +168,7 @@
         "pl": "Odebrać rolling update z bramką zdrowia i odzyskiwanie w ustalonym zakresie"
       },
       "dimension": "delivery",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 3,
       "difficulty": 5,
@@ -176,7 +176,7 @@
       "hoursMax": 10,
       "daysMin": 0.75,
       "daysMax": 1.25,
-      "evidence": "The workflow publishes images but deploys latest/short tags and globally prunes images without true blue-green. Target revised September 6: implement the delivery step through Coolify using the shared checklist, an immutable GHCR digest and Traefik/Tunnel; preserve data and custom routes. Production migration not verified in this update. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance."
+      "evidence": "Protected production promotion and a rollback to the previous digests passed. Search passed after both operations. Three readiness probes timed out during the switches."
     },
     {
       "id": "service-observability",
@@ -216,7 +216,7 @@
   "verification": {
     "worktree": "clean public main shallow clone",
     "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox.",
-    "ci": "The public main workflow builds, scans and publishes the attested API and frontend image pair.",
+    "ci": "The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.",
     "production": "Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance."
   },
   "media": {
@@ -359,10 +359,10 @@
       },
       {
         "id": "atomic-promotion-rollback",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "The required complete implementation was not found in the audited movie rag source. October 20: downtime is allowed during migration/bootstrap; final managed release/recovery requirements remain. Existing status is not a new runtime acceptance.",
-          "pl": "W audytowanym źródle projektu movie rag nie znaleziono wymaganej kompletnej implementacji. 20 października: przerwa dozwolona na migrację/bootstrap; docelowe wymagania wdrożeń/odzyskiwania pozostają. Status nie oznacza nowego odbioru runtime."
+          "en": "The production promotion and compatible rollback passed. Three readiness probes timed out during the switches.",
+          "pl": "Wdrożenie i powrót do poprzedniego wydania przeszły. Trzy pomiary gotowości przekroczyły limit czasu podczas przełączeń."
         },
         "taskIds": [
           "immutable-blue-green"

@@ -18,8 +18,8 @@ The application is live and mature; remaining work is production polish rather t
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.
-- **Production:** Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance.
+- **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
+- **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch.
 
 ### v2 standard compliance
 
@@ -32,7 +32,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Immutable release | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Deployment access | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Network, TLS and client identity | Partial | movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25. |
-| Abuse protection | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. Target, October 25: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback. |
+| Abuse protection | Partial | Ask AI uses verified Turnstile, shared daily and concurrency limits, replay rejection and a Groq circuit breaker. Broader v2 traffic protection remains partial. |
 | Runtime safety | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Readiness and preflight | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Managed release and recovery | Partial | The production promotion and compatible rollback passed. Three readiness probes timed out during the switches. |
@@ -46,7 +46,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 **Implementation · In progress · 85% · difficulty 4/5 · 3–5 h**
 
-Semantic search is public and passed browser acceptance. Ask AI is planned separately after Turnstile, Groq and streaming acceptance.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection.
 
 #### Add load, cancellation and failure tests
 
@@ -70,7 +70,7 @@ Catalogue recovery passed with semantic search. Attribution and licensing docume
 
 **Delivery · In progress · 55% · difficulty 4/5 · 4–7 h**
 
-Ask AI has in-memory per-IP and daily limits plus Turnstile; other costly paths and shared state remain. Target, October 25, 2026: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update.
+Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial.
 
 #### Accept health-gated rolling releases and scoped recovery
 
@@ -111,8 +111,8 @@ Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktuali
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.
-- **Produkcja:** Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance.
+- **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
+- **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch.
 
 ### Zgodność ze standardem v2
 
@@ -125,7 +125,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Niezmienne wydanie | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Dostęp wdrożeniowy | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Sieć, TLS i tożsamość klienta | Częściowe | Część publicznego HTTPS lub routingu działa, ale pełny zaufany łańcuch sieciowy nie został potwierdzony. |
-| Ochrona przed nadużyciami | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. Cel, 25 października: Zachować historycznie opisaną integrację Turnstile Ask AI; sprawdzić obecną walidację serwera, host/action, odrzucenie replay, awarię dostawcy i odbiór publiczny. Zachować dzienne budżety kosztów, współbieżność i circuit breaker. To cel, nie nowa implementacja ani odczyt produkcji. |
+| Ochrona przed nadużyciami | Częściowe | Ask AI sprawdza Turnstile, współdzieli limity dzienne i współbieżności, odrzuca ponowne użycie tokenu i uruchamia przerwę po awarii Groq. Szersza ochrona ruchu według standardu v2 pozostaje częściowa. |
 | Bezpieczeństwo runtime | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Readiness i preflight | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Zarządzane wydanie i odzyskiwanie | Częściowe | Wdrożenie i powrót do poprzedniego wydania przeszły. Trzy pomiary gotowości przekroczyły limit czasu podczas przełączeń. |
@@ -139,7 +139,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 **Implementacja · W toku · 85% · trudność 4/5 · 3–5 h**
 
-Semantic search is public and passed browser acceptance. Ask AI is planned separately after Turnstile, Groq and streaming acceptance.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection.
 
 #### Dodać testy obciążenia, anulowania i awarii
 
@@ -163,7 +163,7 @@ Catalogue recovery passed with semantic search. Attribution and licensing docume
 
 **Wdrożenie · W toku · 55% · trudność 4/5 · 4–7 h**
 
-Ask AI has in-memory per-IP and daily limits plus Turnstile; other costly paths and shared state remain. Target, October 25, 2026: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update.
+Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial.
 
 #### Odebrać rolling update z bramką zdrowia i odzyskiwanie w ustalonym zakresie
 

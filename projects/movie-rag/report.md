@@ -18,7 +18,7 @@ The application is live and mature; remaining work is production polish rather t
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** The public main workflow builds, scans and publishes the attested API and frontend image pair.
+- **Tests and CI:** The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.
 - **Production:** Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance.
 
 ### v2 standard compliance
@@ -35,7 +35,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Abuse protection | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. Target, October 25: Retain the historically reported Ask AI Turnstile integration; verify current server validation, host/action checks, replay rejection, provider failure and public acceptance. Preserve daily cost caps, concurrency and circuit breaker. This is a target, not a new implementation or production readback. |
 | Runtime safety | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Readiness and preflight | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
-| Managed release and recovery | Missing | The required complete implementation was not found in the audited movie rag source. October 20: downtime is allowed during migration/bootstrap; final managed release/recovery requirements remain. Existing status is not a new runtime acceptance. |
+| Managed release and recovery | Partial | The production promotion and compatible rollback passed. Three readiness probes timed out during the switches. |
 | Coordination and retention | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Observability | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
@@ -74,9 +74,9 @@ Ask AI has in-memory per-IP and daily limits plus Turnstile; other costly paths 
 
 #### Accept health-gated rolling releases and scoped recovery
 
-**Delivery · Planned · 0% · difficulty 5/5 · 6–10 h**
+**Delivery · In progress · 0% · difficulty 5/5 · 6–10 h**
 
-The workflow publishes images but deploys latest/short tags and globally prunes images without true blue-green. Target revised September 6: implement the delivery step through Coolify using the shared checklist, an immutable GHCR digest and Traefik/Tunnel; preserve data and custom routes. Production migration not verified in this update. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance.
+Protected production promotion and a rollback to the previous digests passed. Search passed after both operations. Three readiness probes timed out during the switches.
 
 #### Add backups, telemetry and Groq alerts
 
@@ -111,7 +111,7 @@ Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktuali
 
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** The public main workflow builds, scans and publishes the attested API and frontend image pair.
+- **Testy i CI:** The main workflow built, scanned and attested both images, then passed protected production promotion. A protected rollback restored the previous API and frontend.
 - **Produkcja:** Public semantic search verified over HTTPS on 2026-12-12. Ask AI awaits separate acceptance.
 
 ### Zgodność ze standardem v2
@@ -128,7 +128,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Ochrona przed nadużyciami | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. Cel, 25 października: Zachować historycznie opisaną integrację Turnstile Ask AI; sprawdzić obecną walidację serwera, host/action, odrzucenie replay, awarię dostawcy i odbiór publiczny. Zachować dzienne budżety kosztów, współbieżność i circuit breaker. To cel, nie nowa implementacja ani odczyt produkcji. |
 | Bezpieczeństwo runtime | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Readiness i preflight | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
-| Zarządzane wydanie i odzyskiwanie | Brak | W audytowanym źródle projektu movie rag nie znaleziono wymaganej kompletnej implementacji. 20 października: przerwa dozwolona na migrację/bootstrap; docelowe wymagania wdrożeń/odzyskiwania pozostają. Status nie oznacza nowego odbioru runtime. |
+| Zarządzane wydanie i odzyskiwanie | Częściowe | Wdrożenie i powrót do poprzedniego wydania przeszły. Trzy pomiary gotowości przekroczyły limit czasu podczas przełączeń. |
 | Koordynacja i retencja | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Obserwowalność | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
@@ -167,9 +167,9 @@ Ask AI has in-memory per-IP and daily limits plus Turnstile; other costly paths 
 
 #### Odebrać rolling update z bramką zdrowia i odzyskiwanie w ustalonym zakresie
 
-**Wdrożenie · Planowane · 0% · trudność 5/5 · 6–10 h**
+**Wdrożenie · W toku · 0% · trudność 5/5 · 6–10 h**
 
-The workflow publishes images but deploys latest/short tags and globally prunes images without true blue-green. Target revised September 6: implement the delivery step through Coolify using the shared checklist, an immutable GHCR digest and Traefik/Tunnel; preserve data and custom routes. Production migration not verified in this update. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance.
+Protected production promotion and a rollback to the previous digests passed. Search passed after both operations. Three readiness probes timed out during the switches.
 
 #### Dodać backupy, telemetry i alerty Groq
 

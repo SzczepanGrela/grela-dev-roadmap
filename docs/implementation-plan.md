@@ -82,15 +82,13 @@ GHSA-ch52-4w7c-c8xp i jego łańcucha Astro. Bramka nadal blokuje pozostałe pod
 HIGH/CRITICAL, błędy audytu oraz zmianę sprawdzonego kodu/konfiguracji. Wyjątek
 wygasa 17 października o 00:00 UTC; CI konkretnego commitu pozostaje osobnym dowodem.
 
-## P08 — Bitwarden, hasła z Chrome i klucze
+## P08 — Bitwarden, hasła z Chrome i rotacja sekretów
 
-**5 grudnia 2026, planowane:** osobne wspólne zadanie
-[założenia Bitwardena i migracji haseł oraz kluczy](bitwarden-migration.md).
-Obejmuje konfigurację konta/2FA i dostępu awaryjnego, import haseł z Chrome,
-przeniesienie kluczy SSH/API i klucza odzyskiwania kopii NetFilmxa, sprawdzenie
-logowania/odzyskiwania oraz późniejsze uporządkowanie starych kopii.
-Szczegółowe kroki i kryteria odbioru: **P08.1–P08.5**. To zadanie platformowe,
-bez rozpoczętej migracji lub zmiany procentów i estymat aplikacji.
+**15 grudnia 2026, w toku.** Wspólne zadanie obejmuje konfigurację Bitwardena,
+import haseł z Chrome, przeniesienie i rotację prywatnych kluczy SSH RSA i Ed25519,
+tokenów API oraz haseł usługowych. Obejmuje także zabezpieczenie kluczy
+odzyskiwania i próbne odtworzenie kopii. Zakres i kryteria odbioru
+**P08.1–P08.5** prowadzi [plan migracji Bitwardena](bitwarden-migration.md).
 
 ## Wspólne przyszłe zadanie: porządki repozytoriów
 

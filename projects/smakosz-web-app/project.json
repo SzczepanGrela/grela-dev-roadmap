@@ -7,8 +7,8 @@
     "pl": "Smakosz Web App"
   },
   "summary": {
-    "en": "Restaurant and dish discovery platform with moderation, recommendations and ML operations.",
-    "pl": "Platforma odkrywania restauracji i dań z moderacją, rekomendacjami i operacjami ML."
+    "en": "Engineering thesis on restaurant and dish discovery. The deployed demo supports the sample catalogue and verified accounts. The source retains ML training, recommendations and assisted moderation.",
+    "pl": "Projekt inżynierski do odkrywania restauracji i dań. Publiczne demo udostępnia przykładowy katalog i konta z weryfikacją. Kod źródłowy zachowuje trening ML, rekomendacje i wspomaganie moderacji."
   },
   "repository": {
     "owner": "SzczepanGrela",
@@ -36,22 +36,22 @@
   "hosting": {
     "target": "vps",
     "url": "https://smakosz.grela.dev",
-    "deploymentState": "configured"
+    "deploymentState": "deployed"
   },
   "status": "active",
   "progress": {
-    "implementation": 48,
+    "implementation": 88,
     "quality": 39,
     "documentation": 45,
-    "delivery": 19,
-    "overall": 38
+    "delivery": 69,
+    "overall": 67
   },
   "complexity": 5,
   "forecast": {
-    "remainingHoursMin": 56,
-    "remainingHoursMax": 94,
-    "remainingDaysMin": 7.0,
-    "remainingDaysMax": 11.75,
+    "remainingHoursMin": 41,
+    "remainingHoursMax": 68,
+    "remainingDaysMin": 5.25,
+    "remainingDaysMax": 8.5,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
     "earliest": "2026-10-21",
@@ -66,12 +66,12 @@
   },
   "focus": {
     "current": {
-      "en": "Restore transactional email through SMTP and repair immutable release integrity.",
-      "pl": "Przywrócić e-maile przez SMTP i naprawić spójność niezmiennych wydań."
+      "en": "Finish public demo acceptance for search, account forms and transactional email.",
+      "pl": "Dokończyć odbiór publicznego demo w zakresie wyszukiwania, formularzy konta i maili transakcyjnych."
     },
     "next": {
-      "en": "Select and migrate the canonical domain, then finish safe blue-green promotion.",
-      "pl": "Wybrać i zmigrować domenę kanoniczną, następnie ukończyć bezpieczne blue-green."
+      "en": "Complete the privacy details and align the portfolio case study with the deployed demo.",
+      "pl": "Uzupełnić informacje o prywatności i dopasować opis projektu w portfolio do wdrożonego demo."
     }
   },
   "tasks": [
@@ -90,7 +90,7 @@
       "hoursMax": 8,
       "daysMin": 0.75,
       "daysMax": 1,
-      "evidence": "The application is substantial and operational, with deferred product defects still recorded."
+      "evidence": "The application is substantial and operational, with deferred product defects still recorded. December 21 local candidate passed keyboard search and the catalogue and account form journeys at 390 px and 1440 px. See SmakoszWebApp PR #17."
     },
     {
       "id": "distributed-quality",
@@ -116,7 +116,7 @@
         "pl": "Scalić workflowy i chronić main"
       },
       "dimension": "quality",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 1,
       "difficulty": 3,
@@ -124,7 +124,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Two deployment workflows remain and GitHub returned no ruleset or environment."
+      "evidence": "Two deployment workflows remain and GitHub returned no ruleset or environment. December 21 GitHub readback confirms PR-only main and required unit, client and integration checks. Workflow consolidation is tracked separately in this task."
     },
     {
       "id": "public-documentation",
@@ -141,7 +141,7 @@
       "hoursMax": 8,
       "daysMin": 0.75,
       "daysMax": 1,
-      "evidence": "GitHub reports no recognized license and the public operational architecture remains incomplete."
+      "evidence": "GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open."
     },
     {
       "id": "email-smtp",
@@ -150,15 +150,15 @@
         "pl": "Zastąpić wygasłe Brevo API wysyłką SMTP"
       },
       "dimension": "implementation",
-      "status": "planned",
-      "completion": 0,
+      "status": "done",
+      "completion": 100,
       "weight": 2,
       "difficulty": 3,
-      "hoursMin": 4,
-      "hoursMax": 7,
-      "daysMin": 0.5,
-      "daysMax": 1,
-      "evidence": "Mail delivery is blocked by an expired API key and should move behind an SMTP sender abstraction."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "December production acceptance confirmed the switch to Resend SMTP and verification code delivery from no-reply@mail.smakosz.grela.dev. Later email layout changes have their own acceptance."
     },
     {
       "id": "abuse-and-runtime",
@@ -201,15 +201,15 @@
         "pl": "Wybrać i zmigrować domenę kanoniczną"
       },
       "dimension": "delivery",
-      "status": "planned",
-      "completion": 0,
+      "status": "done",
+      "completion": 100,
       "weight": 2,
       "difficulty": 3,
-      "hoursMin": 4,
-      "hoursMax": 7,
-      "daysMin": 0.5,
-      "daysMax": 1,
-      "evidence": "The planned smakosz.grela.dev hostname does not resolve and callbacks, cookies and old-domain redirects need migration."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "December 17–21 production acceptance confirmed HTTPS catalogue and account routes at smakosz.grela.dev, assets on the new hostname and the historical smakosz.xyz redirect preserving path and query."
     },
     {
       "id": "central-observability-migration",
@@ -218,15 +218,15 @@
         "pl": "Wydzielić monitoring do wspólnego stacku VPS"
       },
       "dimension": "delivery",
-      "status": "planned",
-      "completion": 0,
+      "status": "done",
+      "completion": 100,
       "weight": 3,
       "difficulty": 5,
-      "hoursMin": 7,
-      "hoursMax": 12,
-      "daysMin": 1,
-      "daysMax": 1.5,
-      "evidence": "Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "December 21 confirmed shared Grafana and Prometheus, restored Smakosz dashboards, host metrics, public catalogue probe, independent Better Stack monitor and delivered alert and recovery. The portfolio-wide rollout and Inventory log retention are tracked separately."
     },
     {
       "id": "repository-hygiene",
@@ -248,9 +248,9 @@
   ],
   "verification": {
     "worktree": "clean public main shallow clone",
-    "tests": "Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists.",
-    "ci": "Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists.",
-    "production": "smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address."
+    "tests": "August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 local polish candidate passed 531 unit, 135 client and 180 PostgreSQL integration tests. Chromium verified native Enter submission and the catalogue path using local API fixtures.",
+    "ci": "August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.",
+    "production": "August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. PR #17 local candidate results are recorded separately."
   },
   "media": {
     "screenshot": "assets/screenshots/smakosz-web-app.png",
@@ -301,30 +301,32 @@
     }
   ],
   "audit": {
-    "date": "2026-08-25",
+    "date": "2026-12-21",
     "sources": [
       "audited source tree and git status",
       "GitHub repository, Actions, rulesets and environments API",
       "public DNS and HTTPS checks where applicable",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
-      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates."
+      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
+      "December production SMTP, domain and monitoring acceptance records",
+      "December 21 GitHub main branch rules readback and https://github.com/SzczepanGrela/SmakoszWebApp/pull/17"
     ],
     "notes": {
-      "en": "The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.",
-      "pl": "Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo."
+      "en": "The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis.",
+      "pl": "Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę."
     }
   },
   "compliance": {
     "standardVersion": 3,
     "profile": "vps-web",
-    "assessmentDate": "2026-08-25",
+    "assessmentDate": "2026-12-21",
     "controls": [
       {
         "id": "governance",
         "status": "partial",
         "evidence": {
-          "en": "GitHub returned no active ruleset or environment; remaining elements were assessed from the repository. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates.",
-          "pl": "GitHub nie zwrócił aktywnego rulesetu ani środowiska; pozostałe elementy oceniono z repozytorium. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty."
+          "en": "Main requires pull requests and unit, client and integration checks. The repository hygiene and licensing review remain open.",
+          "pl": "Main wymaga PR oraz testów unit, client i integration. Otwarty pozostaje przegląd higieny repozytorium i licencji."
         },
         "taskIds": [
           "repository-governance",
@@ -368,11 +370,11 @@
         "id": "network-tls-client-ip",
         "status": "partial",
         "evidence": {
-          "en": "smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address.",
-          "pl": "Część publicznego HTTPS lub routingu działa, ale pełny zaufany łańcuch sieciowy nie został potwierdzony."
+          "en": "Production HTTPS, canonical host and direct origin isolation over IPv4 and IPv6 were verified in December. Keep the remaining forwarded-IP policy review with runtime safety.",
+          "pl": "W grudniu potwierdzono produkcyjne HTTPS, domenę kanoniczną i izolację origin po IPv4 i IPv6. Pozostały przegląd polityki przekazywania IP jest częścią kontroli runtime."
         },
         "taskIds": [
-          "domain-migration"
+          "abuse-and-runtime"
         ]
       },
       {
@@ -432,14 +434,12 @@
       },
       {
         "id": "observability",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "smakosz web app has some mechanisms but does not yet satisfy the complete v2 control.",
-          "pl": "Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2."
+          "en": "Shared Grafana and Prometheus collect Smakosz and host metrics. The Better Stack public monitor delivered incident and recovery notifications. Smakosz release failure email was verified in isolation.",
+          "pl": "Wspólna Grafana i Prometheus zbierają metryki Smakosza i hosta. Publiczny monitor Better Stack dostarczył alert i powiadomienie o powrocie. Mail o nieudanym wydaniu Smakosza sprawdzono w izolacji."
         },
-        "taskIds": [
-          "central-observability-migration"
-        ]
+        "taskIds": []
       },
       {
         "id": "web-identity",
@@ -452,10 +452,10 @@
       },
       {
         "id": "web-experience",
-        "status": "unverified",
+        "status": "partial",
         "evidence": {
-          "en": "Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review.",
-          "pl": "Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3."
+          "en": "The December 21 candidate passed the search, dish and restaurant journey, direct navigation, empty and unavailable states, and native Enter submit on six account forms in Chromium at 390 px and 1440 px. The production smoke for this candidate is pending.",
+          "pl": "Kandydat z 21 grudnia przeszedł ścieżkę wyszukiwanie, danie i restauracja, wejścia bezpośrednie, puste wyniki, błąd usługi oraz wysyłanie Enterem sześciu formularzy konta w Chromium przy 390 px i 1440 px. Odbiór tego kandydata na produkcji pozostaje otwarty."
         },
         "taskIds": [
           "product-maintenance"
@@ -463,10 +463,10 @@
       },
       {
         "id": "web-privacy-content",
-        "status": "unverified",
+        "status": "partial",
         "evidence": {
-          "en": "Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review.",
-          "pl": "Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3."
+          "en": "PR #17 replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open.",
+          "pl": "PR #17 zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych."
         },
         "taskIds": [
           "public-documentation"

@@ -1,8 +1,8 @@
 # Smakosz Web App — status report / raport stanu
 
-Audit date / data audytu: **2026-08-25**<br>
-Estimated completion / szacowane ukończenie: **38%**<br>
-Forecast / prognoza: **2026-10-21–2026-11-23**, 56–94 h, low confidence / pewność: low
+Audit date / data audytu: **2026-12-21**<br>
+Estimated completion / szacowane ukończenie: **67%**<br>
+Forecast / prognoza: **2026-10-21–2026-11-23**, 41–68 h, low confidence / pewność: low
 
 > This report is synchronized from `project.json` and the versioned delivery-control catalog. / Raport jest synchronizowany z `project.json` i wersjonowanym katalogiem kontroli wdrożeniowych.
 
@@ -10,16 +10,16 @@ Forecast / prognoza: **2026-10-21–2026-11-23**, 56–94 h, low confidence / pe
 
 ### Purpose and current state
 
-Restaurant and dish discovery platform with moderation, recommendations and ML operations.
+Engineering thesis on restaurant and dish discovery. The deployed demo supports the sample catalogue and verified accounts. The source retains ML training, recommendations and assisted moderation.
 
-The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.
+The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis.
 
 ### Audit evidence
 
 - **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists.
-- **Production:** smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address.
+- **Tests and CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
+- **Production:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. PR #17 local candidate results are recorded separately.
 
 ### v3 standard compliance
 
@@ -29,20 +29,20 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 | Control | Status | Evidence |
 | --- | --- | --- |
-| Repository governance | Partial | GitHub returned no active ruleset or environment; remaining elements were assessed from the repository. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates. |
+| Repository governance | Partial | Main requires pull requests and unit, client and integration checks. The repository hygiene and licensing review remain open. |
 | Quality CI | Partial | Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. |
 | Immutable release | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Deployment access | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
-| Network, TLS and client identity | Partial | smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. |
+| Network, TLS and client identity | Partial | Production HTTPS, canonical host and direct origin isolation over IPv4 and IPv6 were verified in December. Keep the remaining forwarded-IP policy review with runtime safety. |
 | Abuse protection | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. Target, October 25: Review and complete Turnstile on registration/login/reset/resend before exposing those operations, with server validation and negative/public acceptance. Existing integration and current provider configuration are not verified by this planning update. Keep refresh/logout outside the challenge and retain authorization, mail quotas and upload limits. |
 | Runtime safety | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Readiness and preflight | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Managed release and recovery | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. October 20: downtime is allowed during migration/bootstrap; final managed release/recovery requirements remain. Existing status is not a new runtime acceptance. |
 | Coordination and retention | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
-| Observability | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
+| Observability | Complete | Shared Grafana and Prometheus collect Smakosz and host metrics. The Better Stack public monitor delivered incident and recovery notifications. Smakosz release failure email was verified in isolation. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
-| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
-| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
+| Web experience | Partial | The December 21 candidate passed the search, dish and restaurant journey, direct navigation, empty and unavailable states, and native Enter submit on six account forms in Chromium at 390 px and 1440 px. The production smoke for this candidate is pending. |
+| Privacy and content | Partial | PR #17 replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open. |
 
 ### Remaining and active tasks
 
@@ -50,7 +50,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 **Implementation · In progress · 80% · difficulty 5/5 · 5–8 h**
 
-The application is substantial and operational, with deferred product defects still recorded.
+The application is substantial and operational, with deferred product defects still recorded. December 21 local candidate passed keyboard search and the catalogue and account form journeys at 390 px and 1440 px. See SmakoszWebApp PR #17.
 
 #### Expand security and distributed-behavior tests
 
@@ -60,21 +60,21 @@ CI is green, but multi-slot, migration and singleton-worker failure modes need e
 
 #### Consolidate workflows and protect main
 
-**Quality · Planned · 0% · difficulty 3/5 · 2–4 h**
+**Quality · In progress · 0% · difficulty 3/5 · 2–4 h**
 
-Two deployment workflows remain and GitHub returned no ruleset or environment.
+Two deployment workflows remain and GitHub returned no ruleset or environment. December 21 GitHub readback confirms PR-only main and required unit, client and integration checks. Workflow consolidation is tracked separately in this task.
 
 #### Add public README, license and runbook
 
 **Documentation · In progress · 45% · difficulty 3/5 · 5–8 h**
 
-GitHub reports no recognized license and the public operational architecture remains incomplete.
+GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open.
 
 #### Replace expired Brevo API delivery with SMTP
 
-**Implementation · Planned · 0% · difficulty 3/5 · 4–7 h**
+**Implementation · Done · 100% · difficulty 3/5 · 0–0 h**
 
-Mail delivery is blocked by an expired API key and should move behind an SMTP sender abstraction.
+December production acceptance confirmed the switch to Resend SMTP and verification code delivery from no-reply@mail.smakosz.grela.dev. Later email layout changes have their own acceptance.
 
 #### Protect account forms with Turnstile and retain runtime limits
 
@@ -90,15 +90,15 @@ Current workflows use moving configuration and require immutable manifests, migr
 
 #### Select and migrate the canonical domain
 
-**Delivery · Planned · 0% · difficulty 3/5 · 4–7 h**
+**Delivery · Done · 100% · difficulty 3/5 · 0–0 h**
 
-The planned smakosz.grela.dev hostname does not resolve and callbacks, cookies and old-domain redirects need migration.
+December 17–21 production acceptance confirmed HTTPS catalogue and account routes at smakosz.grela.dev, assets on the new hostname and the historical smakosz.xyz redirect preserving path and query.
 
 #### Move monitoring to the shared VPS stack
 
-**Delivery · Planned · 0% · difficulty 5/5 · 7–12 h**
+**Delivery · Done · 100% · difficulty 5/5 · 0–0 h**
 
-Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope.
+December 21 confirmed shared Grafana and Prometheus, restored Smakosz dashboards, host metrics, public catalogue probe, independent Better Stack monitor and delivered alert and recovery. The portfolio-wide rollout and Inventory log retention are tracked separately.
 
 #### Clean tracked files and review history and neutral branch names
 
@@ -123,16 +123,16 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 ### Cel i aktualny stan
 
-Platforma odkrywania restauracji i dań z moderacją, rekomendacjami i operacjami ML.
+Projekt inżynierski do odkrywania restauracji i dań. Publiczne demo udostępnia przykładowy katalog i konta z weryfikacją. Kod źródłowy zachowuje trening ML, rekomendacje i wspomaganie moderacji.
 
-Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo.
+Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę.
 
 ### Dowody audytu
 
 - **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists.
-- **Produkcja:** smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address.
+- **Testy i CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
+- **Produkcja:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. PR #17 local candidate results are recorded separately.
 
 ### Zgodność ze standardem v3
 
@@ -142,20 +142,20 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
-| Zarządzanie repozytorium | Częściowe | GitHub nie zwrócił aktywnego rulesetu ani środowiska; pozostałe elementy oceniono z repozytorium. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty. |
+| Zarządzanie repozytorium | Częściowe | Main wymaga PR oraz testów unit, client i integration. Otwarty pozostaje przegląd higieny repozytorium i licencji. |
 | Quality CI | Częściowe | Quality CI istnieje, ale nie obejmuje całego bieżącego stanu lub części wymaganych kontroli v2. |
 | Niezmienne wydanie | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Dostęp wdrożeniowy | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
-| Sieć, TLS i tożsamość klienta | Częściowe | Część publicznego HTTPS lub routingu działa, ale pełny zaufany łańcuch sieciowy nie został potwierdzony. |
+| Sieć, TLS i tożsamość klienta | Częściowe | W grudniu potwierdzono produkcyjne HTTPS, domenę kanoniczną i izolację origin po IPv4 i IPv6. Pozostały przegląd polityki przekazywania IP jest częścią kontroli runtime. |
 | Ochrona przed nadużyciami | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. Cel, 25 października: Sprawdzić i uzupełnić Turnstile rejestracji/logowania/reset/resend przed udostępnieniem tych operacji, z walidacją serwera i odbiorem negatywnym/publicznym. Ta aktualizacja planu nie weryfikuje istniejącej integracji ani konfiguracji dostawcy. Refresh/logout bez wyzwania; zachować autoryzację, kwoty maili i limity uploadu. |
 | Bezpieczeństwo runtime | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Readiness i preflight | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Zarządzane wydanie i odzyskiwanie | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. 20 października: przerwa dozwolona na migrację/bootstrap; docelowe wymagania wdrożeń/odzyskiwania pozostają. Status nie oznacza nowego odbioru runtime. |
 | Koordynacja i retencja | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
-| Obserwowalność | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
+| Obserwowalność | Gotowe | Wspólna Grafana i Prometheus zbierają metryki Smakosza i hosta. Publiczny monitor Better Stack dostarczył alert i powiadomienie o powrocie. Mail o nieudanym wydaniu Smakosza sprawdzono w izolacji. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
-| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
-| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
+| Obsługa strony | Częściowe | Kandydat z 21 grudnia przeszedł ścieżkę wyszukiwanie, danie i restauracja, wejścia bezpośrednie, puste wyniki, błąd usługi oraz wysyłanie Enterem sześciu formularzy konta w Chromium przy 390 px i 1440 px. Odbiór tego kandydata na produkcji pozostaje otwarty. |
+| Prywatność i treść | Częściowe | PR #17 zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych. |
 
 ### Zadania pozostałe i bieżące
 
@@ -163,7 +163,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 **Implementacja · W toku · 80% · trudność 5/5 · 5–8 h**
 
-The application is substantial and operational, with deferred product defects still recorded.
+The application is substantial and operational, with deferred product defects still recorded. December 21 local candidate passed keyboard search and the catalogue and account form journeys at 390 px and 1440 px. See SmakoszWebApp PR #17.
 
 #### Rozbudować testy bezpieczeństwa i zachowania rozproszonego
 
@@ -173,21 +173,21 @@ CI is green, but multi-slot, migration and singleton-worker failure modes need e
 
 #### Scalić workflowy i chronić main
 
-**Jakość · Planowane · 0% · trudność 3/5 · 2–4 h**
+**Jakość · W toku · 0% · trudność 3/5 · 2–4 h**
 
-Two deployment workflows remain and GitHub returned no ruleset or environment.
+Two deployment workflows remain and GitHub returned no ruleset or environment. December 21 GitHub readback confirms PR-only main and required unit, client and integration checks. Workflow consolidation is tracked separately in this task.
 
 #### Dodać publiczny README, licencję i runbook
 
 **Dokumentacja · W toku · 45% · trudność 3/5 · 5–8 h**
 
-GitHub reports no recognized license and the public operational architecture remains incomplete.
+GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open.
 
 #### Zastąpić wygasłe Brevo API wysyłką SMTP
 
-**Implementacja · Planowane · 0% · trudność 3/5 · 4–7 h**
+**Implementacja · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-Mail delivery is blocked by an expired API key and should move behind an SMTP sender abstraction.
+December production acceptance confirmed the switch to Resend SMTP and verification code delivery from no-reply@mail.smakosz.grela.dev. Later email layout changes have their own acceptance.
 
 #### Chronić formularze kont przez Turnstile i zachować limity runtime
 
@@ -203,15 +203,15 @@ Current workflows use moving configuration and require immutable manifests, migr
 
 #### Wybrać i zmigrować domenę kanoniczną
 
-**Wdrożenie · Planowane · 0% · trudność 3/5 · 4–7 h**
+**Wdrożenie · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-The planned smakosz.grela.dev hostname does not resolve and callbacks, cookies and old-domain redirects need migration.
+December 17–21 production acceptance confirmed HTTPS catalogue and account routes at smakosz.grela.dev, assets on the new hostname and the historical smakosz.xyz redirect preserving path and query.
 
 #### Wydzielić monitoring do wspólnego stacku VPS
 
-**Wdrożenie · Planowane · 0% · trudność 5/5 · 7–12 h**
+**Wdrożenie · Gotowe · 100% · trudność 5/5 · 0–0 h**
 
-Prometheus, Grafana, renderer and Node Exporter are still coupled to the Smakosz stack. Include Inventory Generator health, log retention and verified alert delivery in this workstream, as directed by the owner on December 10, 2026. See Inventory Generator service-observability for its acceptance scope.
+December 21 confirmed shared Grafana and Prometheus, restored Smakosz dashboards, host metrics, public catalogue probe, independent Better Stack monitor and delivered alert and recovery. The portfolio-wide rollout and Inventory log retention are tracked separately.
 
 #### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
 

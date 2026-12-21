@@ -1,5 +1,5 @@
 {
-  "standardVersion": 2,
+  "standardVersion": 3,
   "profiles": {
     "vps-web": {
       "en": "VPS web application",
@@ -94,7 +94,7 @@
     {
       "id": "observability",
       "title": {"en": "Observability", "pl": "Obserwowalność"},
-      "description": {"en": "Useful logs, resource/cost/deployment diagnostics and backup-failure visibility for protected datasets. Proportionate to portfolio use; no numeric uptime SLA.", "pl": "Użyteczne logi, diagnostyka zasobów/kosztów/wdrożeń i widoczność błędów kopii chronionych danych. Zakres proporcjonalny do portfolio, bez liczbowego SLA uptime."},
+      "description": {"en": "One independent external uptime panel for published apps. Record the URL, health condition, recipient, and tested failure and recovery delivery. Use low-cost functional probes, useful logs and resource, deployment, cost and backup diagnostics as applicable.", "pl": "Jeden niezależny panel zewnętrznej dostępności dla opublikowanych aplikacji. Zapisz URL, warunek poprawności, odbiorcę oraz próbę alertu awarii i powrotu do normy. Dobierz tanie sondy funkcjonalne, logi i diagnostykę zasobów, wdrożeń, kosztów oraz kopii."},
       "profiles": ["vps-web", "static-web"]
     },
     {
@@ -102,6 +102,36 @@
       "title": {"en": "Web identity", "pl": "Tożsamość webowa"},
       "description": {"en": "Original or licensed favicon, metadata, accessibility baseline and representative preview.", "pl": "Oryginalny lub licencjonowany favicon, metadane, podstawa dostępności i reprezentatywny podgląd."},
       "profiles": ["vps-web", "static-web"]
+    },
+    {
+      "id": "web-experience",
+      "title": {
+        "en": "Web experience",
+        "pl": "Obsługa strony"
+      },
+      "description": {
+        "en": "Verify a visible primary action, deep links, a useful 404 and the HTTP status, applicable form and error states, and a complete mobile and keyboard journey. See docs/web-quality-standard.md.",
+        "pl": "Sprawdź widoczną główną akcję, głębokie linki, użyteczny widok 404 i kod HTTP, właściwe stany formularzy i błędów oraz pełną ścieżkę na telefonie i klawiaturą. Zobacz docs/web-quality-standard.md."
+      },
+      "profiles": [
+        "vps-web",
+        "static-web"
+      ]
+    },
+    {
+      "id": "web-privacy-content",
+      "title": {
+        "en": "Privacy and content",
+        "pl": "Prywatność i treść"
+      },
+      "description": {
+        "en": "Check actual data collection, storage, trackers and third-party embeds against user-facing information. Verify consent when relevant, asset rights and attribution, supported claims, and explicit labelling of synthetic data.",
+        "pl": "Porównaj z informacją dla użytkownika faktyczne zbieranie i zapisywanie danych, śledzenie oraz osadzenia zewnętrzne. Zweryfikuj zgodę tam, gdzie jest wymagana, prawa do materiałów i atrybucję, twierdzenia oraz oznaczenie danych syntetycznych."
+      },
+      "profiles": [
+        "vps-web",
+        "static-web"
+      ]
     }
   ]
 }

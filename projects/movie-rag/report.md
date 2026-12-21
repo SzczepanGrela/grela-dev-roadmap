@@ -21,9 +21,11 @@ The application is live and mature; remaining work is production polish rather t
 - **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
 - **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **VPS web application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Observability | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -114,9 +118,11 @@ Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktuali
 - **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
 - **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -132,6 +138,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Obserwowalność | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

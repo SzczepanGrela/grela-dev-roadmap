@@ -29,6 +29,7 @@ TASK_STATUSES = {
 def render_language(project: dict, catalog: dict, language: str) -> list[str]:
     is_pl = language == "pl"
     controls = {item["id"]: item for item in catalog["controls"]}
+    version = catalog["standardVersion"]
     statuses = catalog["statuses"]
     profile = catalog["profiles"][project["compliance"]["profile"]][language]
     lines = [
@@ -47,10 +48,13 @@ def render_language(project: dict, catalog: dict, language: str) -> list[str]:
         f"- **Testy i CI:** {project['verification']['ci']}" if is_pl else f"- **Tests and CI:** {project['verification']['ci']}",
         f"- **Produkcja:** {project['verification']['production']}" if is_pl else f"- **Production:** {project['verification']['production']}",
         "",
-        "### Zgodność ze standardem v2" if is_pl else "### v2 standard compliance",
+        f"### Zgodność ze standardem v{version}" if is_pl else f"### v{version} standard compliance",
         "",
         (f"Profil: **{profile}**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu."
          if is_pl else f"Profile: **{profile}**. Statuses reflect only evidence available on the audit date."),
+        "",
+        ("[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md)."
+         if is_pl else "[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md)."),
         "",
         "| Kontrola | Status | Dowód |" if is_pl else "| Control | Status | Evidence |",
         "| --- | --- | --- |",

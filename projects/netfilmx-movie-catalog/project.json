@@ -417,7 +417,7 @@
     }
   },
   "compliance": {
-    "standardVersion": 2,
+    "standardVersion": 3,
     "profile": "vps-web",
     "assessmentDate": "2026-10-29",
     "controls": [
@@ -550,6 +550,28 @@
         "taskIds": [
           "architecture-docs",
           "ui-mobile-credits"
+        ]
+      },
+      {
+        "id": "web-experience",
+        "status": "unverified",
+        "evidence": {
+          "en": "Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review.",
+          "pl": "Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3."
+        },
+        "taskIds": [
+          "ui-mobile-credits"
+        ]
+      },
+      {
+        "id": "web-privacy-content",
+        "status": "unverified",
+        "evidence": {
+          "en": "Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review.",
+          "pl": "Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3."
+        },
+        "taskIds": [
+          "architecture-docs"
         ]
       }
     ]

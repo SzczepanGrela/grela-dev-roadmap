@@ -21,9 +21,11 @@ Next bounded Gemini task is static portfolio engineering, preserving the current
 - **Tests and CI:** No implementation or deploy pipeline was introduced in this coordination task. Qualified static artifact Quality/preview/production is the assigned next work.
 - **Production:** Pages project metadata remains unknown after October 3 authentication failure. No new portfolio deployment accepted; August 25 HTTP 525 is historical evidence.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Managed static hosting**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Managed static hosting**. Statuses reflect only evidence available on
 | Coordination and retention | Missing | The required complete implementation was not found in the audited grela dev source. |
 | Observability | Missing | The required complete implementation was not found in the audited grela dev source. |
 | Web identity | Missing | The required complete implementation was not found in the audited grela dev source. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -120,9 +124,11 @@ Następne ograniczone zadanie Gemini to engineering statycznego portfolio z zach
 - **Testy i CI:** No implementation or deploy pipeline was introduced in this coordination task. Qualified static artifact Quality/preview/production is the assigned next work.
 - **Produkcja:** Pages project metadata remains unknown after October 3 authentication failure. No new portfolio deployment accepted; August 25 HTTP 525 is historical evidence.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Zarządzany hosting statyczny**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -138,6 +144,8 @@ Profil: **Zarządzany hosting statyczny**. Statusy odzwierciedlają wyłącznie 
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
 | Tożsamość webowa | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

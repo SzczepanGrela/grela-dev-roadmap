@@ -12,6 +12,7 @@ The repository is the source of truth for the published interactive roadmap webs
 - bilingual project reports;
 - normalized JSON data validated against JSON Schema;
 - a shared production and rate-limiting standard;
+- [web quality checklist](docs/web-quality-standard.md) for primary actions, errors, accessibility, privacy, content and monitoring;
 - [anti-bot requirements and acceptance by application](docs/anti-bot-standard.md);
 - [portfolio operations: migration downtime, final rolling releases and backups](docs/operating-standard.md), applicable to all current and future repositories;
 - [planned repository hygiene, history review and neutral branch naming](docs/repository-hygiene-standard.md) for every repository;
@@ -59,7 +60,7 @@ Open the local URL printed by Astro (normally `http://127.0.0.1:4321`). A produc
 
 Publiczna, maszynowo czytelna roadmapa i raporty stanu projektów portfolio Szczepana Greli. Repozytorium stanowi źródło prawdy dla opublikowanej interaktywnej strony, przechowuje dwujęzyczne raporty, dane JSON, standard DevOps, prognozy oraz automatyczne screenshoty.
 
-Repozytorium zawiera opublikowany statyczny frontend Astro/React: interaktywną mapę, macierz zgodności ze standardem v2, filtrowanie, PL/EN, jasny i ciemny motyw oraz generowane podstrony projektów.
+Repozytorium zawiera opublikowany statyczny frontend Astro/React: interaktywną mapę, macierz zgodności ze standardem v3, filtrowanie, PL/EN, jasny i ciemny motyw oraz generowane podstrony projektów. [Standard jakości stron](docs/web-quality-standard.md) podaje konkretne kryteria odbioru.
 
 Publiczny plan portfolio i jego bieżące pakiety prac znajdują się w
 [`docs/implementation-plan.md`](docs/implementation-plan.md). Szczegółowe

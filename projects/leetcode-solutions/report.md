@@ -21,9 +21,11 @@ Progress reflects solved exercises, not repository readiness. Planning-only upda
 - **Tests and CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Production:** Not applicable: source solutions remain a repository, not a service.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Source repository**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Source repository**. Statuses reflect only evidence available on the 
 | Coordination and retention | Missing | The required complete implementation was not found in the audited leetcode solutions source. |
 | Observability | Not applicable | The control does not apply to the leetcode solutions project profile. |
 | Web identity | Not applicable | The control does not apply to the leetcode solutions project profile. |
+| Web experience | Not applicable | This project has no public web application in its profile. |
+| Privacy and content | Not applicable | This project has no public web application in its profile. |
 
 ### Remaining and active tasks
 
@@ -99,9 +103,11 @@ Postęp uwzględnia rozwiązane zadania, ale nie gotowość repozytorium. Aktual
 - **Testy i CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Produkcja:** Not applicable: source solutions remain a repository, not a service.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Repozytorium źródłowe**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -117,6 +123,8 @@ Profil: **Repozytorium źródłowe**. Statusy odzwierciedlają wyłącznie dowod
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu leetcode solutions nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu leetcode solutions. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu leetcode solutions. |
+| Obsługa strony | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
+| Prywatność i treść | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
 
 ### Zadania pozostałe i bieżące
 

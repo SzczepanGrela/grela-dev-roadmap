@@ -199,7 +199,7 @@
         "pl": "Podłączyć usługę do centralnego monitoringu"
       },
       "dimension": "delivery",
-      "status": "blocked",
+      "status": "in-progress",
       "completion": 35,
       "weight": 1,
       "difficulty": 3,
@@ -207,7 +207,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending. The owner moved this work to the Smakosz central-observability-migration task. The date depends on that workstream."
+      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending. The owner moved this work to the Smakosz central-observability-migration task. The date depends on that workstream. December 21: shared Grafana and Prometheus monitor both the Inventory homepage and Inventory API. The API probe requires HTTP 200 and JSON status ok. The probe rejected a 200 HTML response. Independent Better Stack coverage, failure/recovery notification evidence and client-IP log retention review remain open."
     },
     {
       "id": "coolify-cd",
@@ -282,7 +282,7 @@
     "worktree": "Reviewed integration of #26/#27/#28 deployed 6971496 without protection bypass. Tooling-only #29 merged at d62e2dc with 51 Python tests and green PR CI. Its ordinary promotion was cancelled before production steps. Protected acceptance subsequently passed canary rejection and controlled production rollback on October 9, returning to exact 6971496. PR #30 merged as 672d160 after green Quality on a25abb1; its source cleanup changes no application runtime behavior. December 10 PR #39 restored the Coolify release contract and upgraded the pinned runtime. PR #40 updates the runtime contract and public metadata.",
     "tests": "Accepted independent browser recovery/migration tests retained. Local CI-image HTTP qualification: 38 baseline + 59 repeat requests at 1 CPU/512 MiB, valid DOCX/CSV/HTML structures, expected 400/413/429, zero OOM. Worst cgroup peak 469.61 MiB, health up to 2.0571 s in a burst; bounded evidence only. December 10 local verification passed 84 .NET and 35 Python tests, isolated health and three exports, and the same-location dual-source edge test.",
     "ci": "https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime. December 10 latest successful protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 passed Quality, image attestation, release preflight and public smoke.",
-    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified."
+    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified. December 21 verified exact running revision 086b6e74fc7629fdf4a5843fc73a451b27f6c20f with the updated home, bilingual privacy page, branded browser HTTP 404, separate API error response and mobile keyboard CSV export."
   },
   "media": {
     "screenshot": "assets/screenshots/inventory-generator.png",
@@ -325,7 +325,7 @@
     }
   ],
   "audit": {
-    "date": "2026-12-10",
+    "date": "2026-12-21",
     "sources": [
       "Merged #26/#27/#28; final main 697149654f7f84dfe8aabe3565838348ef3a8220",
       "Final CI and production https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859",
@@ -351,17 +351,19 @@
       "December 10 security release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48566693403",
       "December 10 app review https://github.com/SzczepanGrela/inventory-generator/pull/40",
       "December 10 scoped Docker/Prometheus readback, isolated runtime/export qualification, CDG IPv4/IPv6 paired edge check and Chromium screenshot capture",
-      "December 10 protected runtime/metadata promotion https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175"
+      "December 10 protected runtime/metadata promotion https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175",
+      "December 21 Inventory UX, 404, privacy and mobile keyboard test PR https://github.com/SzczepanGrela/inventory-generator/pull/43; shared Grafana and Prometheus readback",
+      "December 21 protected production release https://github.com/SzczepanGrela/inventory-generator/actions/runs/50824992109 and public HTTP smoke at 086b6e74fc7629fdf4a5843fc73a451b27f6c20f"
     ],
     "notes": {
-      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint.",
-      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność. Właściciel przeniósł pozostałe prace monitoringowe do etapu Smakosza. Postęp i estymacja pozostają na poziomie przyjętym przy ostatnim odbiorze."
+      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint. December 21 review records the web experience, the privacy notice and the two Inventory checks in shared monitoring. Independent alert delivery and retention review remain open.",
+      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność. Właściciel przeniósł pozostałe prace monitoringowe do etapu Smakosza. Postęp i estymacja pozostają na poziomie przyjętym przy ostatnim odbiorze. Przegląd z 21 grudnia dokumentuje ścieżkę użytkownika, informację o prywatności i dwie sondy Inventory we wspólnym monitoringu. Pozostają test dostarczenia niezależnych alertów i przegląd retencji logów."
     }
   },
   "compliance": {
     "standardVersion": 3,
     "profile": "vps-web",
-    "assessmentDate": "2026-12-10",
+    "assessmentDate": "2026-12-21",
     "controls": [
       {
         "id": "governance",
@@ -457,8 +459,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "Validation logs and health are available. December 10 readback found no Inventory target in Prometheus. Central integration, retention review and notification delivery are open. The owner will address these during the Smakosz monitoring migration.",
-          "pl": "Dostępne są logi walidacji i healthcheck. 10 grudnia w Prometheusie brakowało celu Inventory. Pozostają integracja centralna, przegląd retencji i dostarczanie powiadomień. Właściciel zaplanował te prace na etap migracji monitoringu Smakosza."
+          "en": "Shared Grafana and Prometheus monitor the homepage and the API separately. The API probe requires HTTP 200 and JSON status ok, and rejected an HTML response with HTTP 200. Better Stack coverage, failure and recovery notification evidence and review of client IP log retention are pending.",
+          "pl": "Wspólna Grafana i Prometheus monitorują osobno stronę główną i API. Sonda API wymaga HTTP 200 i statusu ok w JSON. Odrzuciła HTML z HTTP 200. Pozostają monitor w Better Stack, potwierdzenie powiadomień o awarii i powrocie usługi oraz przegląd retencji adresów IP w logach."
         },
         "taskIds": [
           "service-observability"
@@ -475,21 +477,19 @@
       },
       {
         "id": "web-experience",
-        "status": "unverified",
+        "status": "complete",
         "evidence": {
-          "en": "Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review.",
-          "pl": "Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3."
+          "en": "Chromium at 390 px confirmed visible first-product action, keyboard focus and the add/save/export path. HTTP tests covered branded 404 with the correct status, API errors and direct privacy navigation. The public production smoke verified direct links, correct page and API error responses, the desktop theme toggle and one keyboard-driven mobile CSV download.",
+          "pl": "Chromium przy 390 px potwierdził widoczną akcję dodania pierwszego produktu, fokus i ścieżkę dodania, zapisu i eksportu klawiaturą. Testy HTTP objęły własną stronę 404 z poprawnym statusem, błędy API i bezpośredni adres informacji o prywatności. Na produkcji potwierdzono bezpośrednie adresy, poprawne odpowiedzi błędów strony i API, zmianę motywu na komputerze oraz pobranie jednego CSV klawiaturą w widoku mobilnym."
         },
-        "taskIds": [
-          "quality-coverage"
-        ]
+        "taskIds": []
       },
       {
         "id": "web-privacy-content",
-        "status": "unverified",
+        "status": "partial",
         "evidence": {
-          "en": "Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review.",
-          "pl": "Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3."
+          "en": "The bilingual privacy page describes local browser data, information processed during export, logs and external providers. Client IP log retention review is pending.",
+          "pl": "Dwujęzyczna informacja o prywatności opisuje dane lokalne w przeglądarce, dane przetwarzane przy eksporcie, logi i dostawców zewnętrznych. Pozostaje przegląd retencji adresów IP w logach."
         },
         "taskIds": [
           "operations-docs"

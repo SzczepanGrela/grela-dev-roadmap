@@ -19,7 +19,7 @@ The project is technically mature, but public documentation, canonical hosting m
 - **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
 - **Tests and CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
-- **Production:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. PR #17 local candidate results are recorded separately.
+- **Production:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame.
 
 ### v3 standard compliance
 
@@ -41,8 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Observability | Complete | Shared Grafana and Prometheus collect Smakosz and host metrics. The Better Stack public monitor delivered incident and recovery notifications. Smakosz release failure email was verified in isolation. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
-| Web experience | Partial | The December 21 candidate passed the search, dish and restaurant journey, direct navigation, empty and unavailable states, and native Enter submit on six account forms in Chromium at 390 px and 1440 px. The production smoke for this candidate is pending. |
-| Privacy and content | Partial | PR #17 replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open. |
+| Web experience | Complete | Chromium verified search and account form submission at 320, 390 and 1440 px with local fixtures. Production smoke at 390 px passed the search, dish and restaurant journey, direct HTTP 404, the login view with current CSS and the Turnstile frame. Other SPA fallback error views specify noindex. |
+| Privacy and content | Partial | The public demo replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open. |
 
 ### Remaining and active tasks
 
@@ -132,7 +132,7 @@ Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójno
 - **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
 - **Testy i CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
-- **Produkcja:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. PR #17 local candidate results are recorded separately.
+- **Produkcja:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame.
 
 ### Zgodność ze standardem v3
 
@@ -154,8 +154,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Obserwowalność | Gotowe | Wspólna Grafana i Prometheus zbierają metryki Smakosza i hosta. Publiczny monitor Better Stack dostarczył alert i powiadomienie o powrocie. Mail o nieudanym wydaniu Smakosza sprawdzono w izolacji. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
-| Obsługa strony | Częściowe | Kandydat z 21 grudnia przeszedł ścieżkę wyszukiwanie, danie i restauracja, wejścia bezpośrednie, puste wyniki, błąd usługi oraz wysyłanie Enterem sześciu formularzy konta w Chromium przy 390 px i 1440 px. Odbiór tego kandydata na produkcji pozostaje otwarty. |
-| Prywatność i treść | Częściowe | PR #17 zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych. |
+| Obsługa strony | Gotowe | Chromium potwierdził wyszukiwanie i wysyłanie formularzy konta przy 320, 390 i 1440 px z lokalnymi danymi testowymi. Na produkcji przy 390 px sprawdzono wyszukiwanie, danie i restaurację, bezpośredni HTTP 404, logowanie z aktualnym CSS i ramkę Turnstile. Pozostałe widoki błędów SPA ustawiają noindex. |
+| Prywatność i treść | Częściowe | Publiczne demo zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych. |
 
 ### Zadania pozostałe i bieżące
 

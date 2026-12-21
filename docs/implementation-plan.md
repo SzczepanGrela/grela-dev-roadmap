@@ -6,9 +6,19 @@
 > Ten dokument jest długoterminową mapą prac portfolio i publicznym opisem standardu wdrożeń. Kolejność projektów niżej jest katalogiem, nie kolejką zmian na VPS. Stan pojedynczego projektu ma datę w jego `projects/<slug>/report.md`; starszego raportu nie należy traktować jako bieżącego odczytu produkcji.
 
 > [!IMPORTANT]
-> Publiczny plan portfolio jest tutaj. **Bieżąca checklista wykonawcza infrastruktury, jej statusy, zależności i zagnieżdżone kroki** są w prywatnym `grela-dev-infrastructure/docs/current-priorities.md`; ten dokument nie powiela prywatnych adresów ani poświadczeń. Szczegółowe raporty projektów są w `projects/<slug>/`. Zaakceptowany standard limitowania ruchu opisuje [`rate-limiting-standard.md`](rate-limiting-standard.md), a profile i kontrole v2 znajdują się w [`delivery-controls.json`](../standards/delivery-controls.json).
+> Publiczny plan portfolio jest tutaj. **Bieżąca checklista wykonawcza infrastruktury, jej statusy, zależności i zagnieżdżone kroki** są w prywatnym `grela-dev-infrastructure/docs/current-priorities.md`. Szczegółowe raporty projektów są w `projects/<slug>/`. Stosuj [standard limitowania ruchu](rate-limiting-standard.md), [standard jakości stron](web-quality-standard.md) i [katalog kontroli v3](../standards/delivery-controls.json).
 
 ## Stan wdrożeń i najbliższa kolejka
+
+**Kolejka odbioru jakości portfolio, 21 grudnia 2026.** Najpierw uzupełniamy
+zewnętrzne monitorowanie opublikowanych projektów w jednym panelu. Następnie
+odbieramy jakość Smakosza, MovieRAG, NetFilmx i Inventory zgodnie z checklistą
+stron. Redesign frontendu Tic-Tac-Toe prowadzi właściciel. Techniczne wymagania
+publikacji i monitoringu dotyczą również tego projektu. Portfolio `grela.dev`
+publikujemy po odbiorze wybranych demonstracji i case studies. Oceny bez
+nowych dowodów zachowują poprzedni zakres, a nowe kontrole czekają na odbiór.
+
+### Wcześniejsze checkpointy
 
 **Aktualna kolejka, 29 października:** [wydana poprawka SDK i oczekujący test człowieka](2026-10-29-netfilmx-cutover-followup.md).
 Kwalifikowany main 9f67ed88/17a0fcea jest wdrożony i healthy; Invisible, prywatny R2,

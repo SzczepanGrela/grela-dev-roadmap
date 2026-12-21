@@ -189,7 +189,7 @@ main { width: min(100%, 1580px); margin: 0 auto; overflow: hidden; }
 .compliance-toolbar select, .compliance-toolbar button { min-height: 36px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); color: var(--text); font-size: 11px; }
 .compliance-toolbar button { margin-left: auto; cursor: pointer; }.compliance-toolbar button.active { border-color: var(--active); color: var(--active); }
 .compliance-matrix { padding: 25px clamp(22px, 4vw, 68px) 55px; background: var(--surface); }
-.compliance-header, .compliance-row { display: grid; grid-template-columns: minmax(170px, 1.9fr) repeat(12, minmax(38px, 1fr)); align-items: stretch; }
+.compliance-header, .compliance-row { display: grid; grid-template-columns: minmax(170px, 1.9fr) repeat(var(--compliance-control-count), minmax(38px, 1fr)); align-items: stretch; }
 .compliance-header { min-height: 48px; border-bottom: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
 .compliance-header > span, .compliance-header abbr { display: grid; place-items: center; text-decoration: none; }.compliance-header > span { justify-content: start; }
 .compliance-row { min-height: 60px; border-bottom: 1px solid var(--line-soft); }

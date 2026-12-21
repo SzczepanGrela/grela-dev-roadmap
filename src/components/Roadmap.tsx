@@ -20,7 +20,7 @@ const copy = {
     planned: "Planowany", inProgress: "W toku", blocked: "Zablokowany", done: "Gotowy",
     confidence: "Pewność prognozy", source: "Dane pochodzą z audytowanych plików projektu", estimate: "Estymacja na podstawie audytu kodu · 8 h/dzień",
     noResults: "Żaden projekt nie pasuje do filtrów.", reset: "Wyczyść filtry", list: "Pełna lista projektów", selectProject: "Wybierz projekt",
-    compliance: "Zgodność ze standardem", complianceHint: "Audytowalne kontrole v2 dla każdego profilu projektu", allProfiles: "Wszystkie profile",
+    compliance: "Zgodność ze standardem", complianceHint: "Kryteria odbioru dla każdego profilu projektu", allProfiles: "Wszystkie profile",
     gapsOnly: "Tylko braki", showAllControls: "Pokaż wszystkie", complianceReady: "gotowych kontroli", profile: "Profil",
   },
   en: {
@@ -36,7 +36,7 @@ const copy = {
     planned: "Planned", inProgress: "In progress", blocked: "Blocked", done: "Done",
     confidence: "Forecast confidence", source: "Data comes from audited project records", estimate: "Source-audited estimate · 8 hrs/day",
     noResults: "No projects match these filters.", reset: "Reset filters", list: "Complete project list", selectProject: "Select project",
-    compliance: "Standard compliance", complianceHint: "Auditable v2 controls for every project profile", allProfiles: "All profiles",
+    compliance: "Standard compliance", complianceHint: "Acceptance criteria for every project profile", allProfiles: "All profiles",
     gapsOnly: "Gaps only", showAllControls: "Show all", complianceReady: "controls complete", profile: "Profile",
   },
 };
@@ -206,7 +206,7 @@ export default function Roadmap({ projects, standard }: Props) {
     <section className="compliance-section" aria-labelledby="compliance-title">
       <div className="section-heading"><div><span className="section-number">03</span><h2 id="compliance-title">{t.compliance}</h2><p>{t.complianceHint}</p></div><div className="compliance-legend">{(["complete", "partial", "missing", "unverified", "blocked"] as ComplianceStatus[]).map((status) => <span key={status}><i data-compliance-status={status} />{standard.statuses[status][language]}</span>)}</div></div>
       <div className="compliance-toolbar"><label><span>{t.profile}</span><select value={profileFilter} onChange={(event) => setProfileFilter(event.target.value as ProfileFilter)}><option value="all">{t.allProfiles}</option>{Object.entries(standard.profiles).map(([value, label]) => <option value={value} key={value}>{label[language]}</option>)}</select></label><button className={gapsOnly ? "active" : ""} onClick={() => setGapsOnly((value) => !value)}>{gapsOnly ? t.showAllControls : t.gapsOnly}</button></div>
-      <div className="compliance-matrix">
+      <div className="compliance-matrix" style={{ "--compliance-control-count": standard.controls.length } as React.CSSProperties}>
         <div className="compliance-header"><span>{t.projects}</span>{standard.controls.map((control, index) => <abbr title={control.title[language]} key={control.id}>{String(index + 1).padStart(2, "0")}</abbr>)}</div>
         {matrixProjects.map((project) => <div className="compliance-row" key={project.slug}><button className="matrix-project" onClick={() => { selectProject(project.slug); document.querySelector(".project-detail")?.scrollIntoView({ behavior: "smooth" }); }}><strong>{project.name[language]}</strong><small>{standard.profiles[project.compliance.profile][language]}</small></button>{project.compliance.controls.map((control) => { const definition = standard.controls.find((item) => item.id === control.id)!; return <span className="compliance-cell" data-compliance-status={control.status} data-control={definition.title[language]} title={`${definition.title[language]} — ${standard.statuses[control.status][language]}: ${control.evidence[language]}`} aria-label={`${definition.title[language]}: ${standard.statuses[control.status][language]}`} key={control.id}><i /><b>{standard.statuses[control.status][language]}</b></span>; })}</div>)}
       </div>

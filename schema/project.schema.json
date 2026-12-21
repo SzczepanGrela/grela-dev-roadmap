@@ -106,13 +106,13 @@
       "additionalProperties": false,
       "required": ["standardVersion", "profile", "assessmentDate", "controls"],
       "properties": {
-        "standardVersion": {"const": 2},
+        "standardVersion": {"const": 3},
         "profile": {"enum": ["vps-web", "static-web", "desktop", "repository", "developer-tool"]},
         "assessmentDate": {"type": "string", "format": "date"},
         "controls": {
           "type": "array",
-          "minItems": 12,
-          "maxItems": 12,
+          "minItems": 14,
+          "maxItems": 14,
           "items": {"$ref": "#/$defs/complianceControl"}
         }
       }

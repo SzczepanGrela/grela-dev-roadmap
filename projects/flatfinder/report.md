@@ -21,9 +21,11 @@ The report separates the impressive code volume from milestone completion and de
 - **Tests and CI:** The latest two CI runs failed at 28885c2 and a752d73; no ruleset or environment exists.
 - **Production:** flatfinder.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **VPS web application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Missing | The required complete implementation was not found in the audited flatfinder source. |
 | Observability | Missing | The required complete implementation was not found in the audited flatfinder source. |
 | Web identity | Partial | flatfinder has some mechanisms but does not yet satisfy the complete v2 control. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -125,9 +129,11 @@ Raport oddziela dużą ilość kodu od ukończenia milestone'ów i gotowości do
 - **Testy i CI:** The latest two CI runs failed at 28885c2 and a752d73; no ruleset or environment exists.
 - **Produkcja:** flatfinder.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -143,6 +149,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu flatfinder nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Brak | W audytowanym źródle projektu flatfinder nie znaleziono wymaganej kompletnej implementacji. |
 | Tożsamość webowa | Częściowe | Projekt flatfinder ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

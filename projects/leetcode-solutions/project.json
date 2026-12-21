@@ -212,7 +212,7 @@
     }
   },
   "compliance": {
-    "standardVersion": 2,
+    "standardVersion": 3,
     "profile": "repository",
     "assessmentDate": "2026-08-25",
     "controls": [
@@ -330,6 +330,24 @@
         "evidence": {
           "en": "The control does not apply to the leetcode solutions project profile.",
           "pl": "Kontrola nie dotyczy profilu projektu leetcode solutions."
+        },
+        "taskIds": []
+      },
+      {
+        "id": "web-experience",
+        "status": "not-applicable",
+        "evidence": {
+          "en": "This project has no public web application in its profile.",
+          "pl": "Ten profil projektu nie obejmuje publicznej aplikacji webowej."
+        },
+        "taskIds": []
+      },
+      {
+        "id": "web-privacy-content",
+        "status": "not-applicable",
+        "evidence": {
+          "en": "This project has no public web application in its profile.",
+          "pl": "Ten profil projektu nie obejmuje publicznej aplikacji webowej."
         },
         "taskIds": []
       }

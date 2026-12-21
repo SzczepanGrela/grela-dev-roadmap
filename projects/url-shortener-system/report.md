@@ -21,9 +21,11 @@ This is a substantial modernization rather than a simple containerization task. 
 - **Tests and CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Production:** s.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **VPS web application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Missing | The required complete implementation was not found in the audited url shortener system source. |
 | Observability | Missing | The required complete implementation was not found in the audited url shortener system source. |
 | Web identity | Missing | The required complete implementation was not found in the audited url shortener system source. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -126,9 +130,11 @@ To duża modernizacja, a nie tylko konteneryzacja. Aktualizacja wyłącznie plan
 - **Testy i CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Produkcja:** s.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -144,6 +150,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu url shortener system nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Brak | W audytowanym źródle projektu url shortener system nie znaleziono wymaganej kompletnej implementacji. |
 | Tożsamość webowa | Brak | W audytowanym źródle projektu url shortener system nie znaleziono wymaganej kompletnej implementacji. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

@@ -21,9 +21,11 @@ The roadmap must not imply affiliation with Spotify or legal certainty. Planning
 - **Tests and CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Production:** Not applicable: the project is a Windows desktop utility.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Desktop application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Desktop application**. Statuses reflect only evidence available on th
 | Coordination and retention | Missing | The required complete implementation was not found in the audited spotify ad blocker source. |
 | Observability | Not applicable | The control does not apply to the spotify ad blocker project profile. |
 | Web identity | Not applicable | The control does not apply to the spotify ad blocker project profile. |
+| Web experience | Not applicable | This project has no public web application in its profile. |
+| Privacy and content | Not applicable | This project has no public web application in its profile. |
 
 ### Remaining and active tasks
 
@@ -100,9 +104,11 @@ Roadmapa nie może sugerować powiązania ze Spotify ani pewności prawnej. Aktu
 - **Testy i CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Produkcja:** Not applicable: the project is a Windows desktop utility.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -118,6 +124,8 @@ Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody do
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu spotify ad blocker nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu spotify ad blocker. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu spotify ad blocker. |
+| Obsługa strony | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
+| Prywatność i treść | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
 
 ### Zadania pozostałe i bieżące
 

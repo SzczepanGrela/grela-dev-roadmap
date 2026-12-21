@@ -21,9 +21,11 @@ Previous hygiene tasks to remove IDE/executable artifacts are already complete. 
 - **Tests and CI:** The release workflow and required AudioMaster Quality passed. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 - **Production:** Local desktop release archive and SHA256SUMS available. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Desktop application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Desktop application**. Statuses reflect only evidence available on th
 | Coordination and retention | Complete | Both platform checks precede publication. A published version retains the archive and checksum in GitHub Releases. |
 | Observability | Not applicable | The control does not apply to the audio master project profile. |
 | Web identity | Not applicable | The control does not apply to the audio master project profile. |
+| Web experience | Not applicable | This project has no public web application in its profile. |
+| Privacy and content | Not applicable | This project has no public web application in its profile. |
 
 ### Remaining and active tasks
 
@@ -100,9 +104,11 @@ Poprzednie zadania usunięcia artefaktów IDE/exe są już wykonane. Aktualizacj
 - **Testy i CI:** The release workflow and required AudioMaster Quality passed. https://github.com/SzczepanGrela/audio-master/actions/runs/48608934104
 - **Produkcja:** Local desktop release archive and SHA256SUMS available. https://github.com/SzczepanGrela/audio-master/releases/tag/v0.1.0
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -118,6 +124,8 @@ Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody do
 | Koordynacja i retencja | Gotowe | Publikacja wymaga kontroli obu platform. GitHub Releases przechowuje ZIP i sumę kontrolną danej wersji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu audio master. |
+| Obsługa strony | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
+| Prywatność i treść | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
 
 ### Zadania pozostałe i bieżące
 

@@ -63,6 +63,11 @@ with `python3 scripts/sync_reports.py --write`. Preserve stable IDs and dated
 results. Do not mark unchecked tasks passed or invent progress/effort estimates.
 Update shared instructions for future projects as well as individual records.
 
+For web profiles apply the [web quality standard](docs/web-quality-standard.md).
+Record the main user action, deep-link and error behavior, mobile and keyboard
+results, applicable privacy and content checks, and independent uptime
+evidence. The new controls require their own dated verification.
+
 Apply [the anti-bot standard](docs/anti-bot-standard.md) to public account forms,
 anonymous writes and costly browser operations. Record applicability, backend
 token validation and separate negative/public acceptance; green functional CI

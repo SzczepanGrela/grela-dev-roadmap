@@ -21,9 +21,11 @@ The final October 9 bounded canary rolling run passed after two retained incompl
 - **Tests and CI:** https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime. December 10 latest successful protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 passed Quality, image attestation, release preflight and public smoke.
 - **Production:** October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **VPS web application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Complete | Serialized release and scoped retention code retained; bounded overlap accepted. Operator-confirmed test resource deletion, selected container/network absence and post-cleanup health recorded. Full evidence archived; PR #30 retires exercise tooling. Production image retained. |
 | Observability | Partial | Validation logs and health are available. December 10 readback found no Inventory target in Prometheus. Central integration, retention review and notification delivery are open. The owner will address these during the Smakosz monitoring migration. |
 | Web identity | Complete | The deployed metadata and favicon were checked. An attributed preview is available with synthetic data. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -140,9 +144,11 @@ Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch z
 - **Testy i CI:** https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime. December 10 latest successful protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 passed Quality, image attestation, release preflight and public smoke.
 - **Produkcja:** October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -158,6 +164,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Gotowe | Zachowano serializację wdrożeń i retencję; ograniczony overlap przyjęty. Operator potwierdził usunięcie zasobów testowych; zapisano brak kontenerów/sieci i zdrowie po sprzątaniu. Dowody zarchiwizowane, PR #30 usuwa narzędzia ćwiczeń. Obraz produkcyjny zachowany. |
 | Obserwowalność | Częściowe | Dostępne są logi walidacji i healthcheck. 10 grudnia w Prometheusie brakowało celu Inventory. Pozostają integracja centralna, przegląd retencji i dostarczanie powiadomień. Właściciel zaplanował te prace na etap migracji monitoringu Smakosza. |
 | Tożsamość webowa | Gotowe | Sprawdzono wdrożone metadane i favicon. Dostępny jest podgląd z danymi fikcyjnymi i atrybucją. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

@@ -21,9 +21,11 @@ This is close to release-ready and mainly needs packaging polish. Planning-only 
 - **Tests and CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Production:** Not applicable: this is a versioned Codex developer skill.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Developer tool**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Developer tool**. Statuses reflect only evidence available on the aud
 | Coordination and retention | Missing | The required complete implementation was not found in the audited clean commits skill source. |
 | Observability | Not applicable | The control does not apply to the clean commits skill project profile. |
 | Web identity | Not applicable | The control does not apply to the clean commits skill project profile. |
+| Web experience | Not applicable | This project has no public web application in its profile. |
+| Privacy and content | Not applicable | This project has no public web application in its profile. |
 
 ### Remaining and active tasks
 
@@ -99,9 +103,11 @@ Projekt jest blisko wydania i wymaga głównie dopracowania paczki. Aktualizacja
 - **Testy i CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Produkcja:** Not applicable: this is a versioned Codex developer skill.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Narzędzie deweloperskie**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -117,6 +123,8 @@ Profil: **Narzędzie deweloperskie**. Statusy odzwierciedlają wyłącznie dowod
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu clean commits skill nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu clean commits skill. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu clean commits skill. |
+| Obsługa strony | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
+| Prywatność i treść | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
 
 ### Zadania pozostałe i bieżące
 

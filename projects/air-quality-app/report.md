@@ -21,9 +21,11 @@ The local work is valuable but counts as in progress until tested and pushed. Pl
 - **Tests and CI:** Latest CI and deploy workflow succeeded at d627511, but local backend/frontend changes remain unaudited by CI; no ruleset or environment exists.
 - **Production:** air.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **VPS web application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Coordination and retention | Partial | air quality app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Observability | Missing | The required complete implementation was not found in the audited air quality app source. |
 | Web identity | Missing | The required complete implementation was not found in the audited air quality app source. |
+| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
@@ -125,9 +129,11 @@ Lokalna praca jest wartościowa, ale pozostaje w toku do czasu testów i pushu. 
 - **Testy i CI:** Latest CI and deploy workflow succeeded at d627511, but local backend/frontend changes remain unaudited by CI; no ruleset or environment exists.
 - **Produkcja:** air.grela.dev did not resolve in public DNS on 2026-08-25.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -143,6 +149,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Koordynacja i retencja | Częściowe | Projekt air quality app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Obserwowalność | Brak | W audytowanym źródle projektu air quality app nie znaleziono wymaganej kompletnej implementacji. |
 | Tożsamość webowa | Brak | W audytowanym źródle projektu air quality app nie znaleziono wymaganej kompletnej implementacji. |
+| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 

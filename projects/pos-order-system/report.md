@@ -21,9 +21,11 @@ The previous hosting entry was an architectural mismatch and is removed. Plannin
 - **Tests and CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Production:** Not applicable: the project remains a Windows desktop application.
 
-### v2 standard compliance
+### v3 standard compliance
 
 Profile: **Desktop application**. Statuses reflect only evidence available on the audit date.
+
+[Web quality criteria and acceptance tests](../../docs/web-quality-standard.md).
 
 | Control | Status | Evidence |
 | --- | --- | --- |
@@ -39,6 +41,8 @@ Profile: **Desktop application**. Statuses reflect only evidence available on th
 | Coordination and retention | Missing | The required complete implementation was not found in the audited pos order system source. |
 | Observability | Not applicable | The control does not apply to the pos order system project profile. |
 | Web identity | Not applicable | The control does not apply to the pos order system project profile. |
+| Web experience | Not applicable | This project has no public web application in its profile. |
+| Privacy and content | Not applicable | This project has no public web application in its profile. |
 
 ### Remaining and active tasks
 
@@ -100,9 +104,11 @@ Poprzedni plan hostingu był niespójny z architekturą i został usunięty. Akt
 - **Testy i CI:** No GitHub Actions runs, ruleset or environment were found.
 - **Produkcja:** Not applicable: the project remains a Windows desktop application.
 
-### Zgodność ze standardem v2
+### Zgodność ze standardem v3
 
 Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody dostępne w dniu audytu.
+
+[Kryteria i testy odbioru strony](../../docs/web-quality-standard.md).
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
@@ -118,6 +124,8 @@ Profil: **Aplikacja desktopowa**. Statusy odzwierciedlają wyłącznie dowody do
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu pos order system nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Nie dotyczy | Kontrola nie dotyczy profilu projektu pos order system. |
 | Tożsamość webowa | Nie dotyczy | Kontrola nie dotyczy profilu projektu pos order system. |
+| Obsługa strony | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
+| Prywatność i treść | Nie dotyczy | Ten profil projektu nie obejmuje publicznej aplikacji webowej. |
 
 ### Zadania pozostałe i bieżące
 

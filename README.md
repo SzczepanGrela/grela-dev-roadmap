@@ -68,8 +68,7 @@ statusy i zagnieżdżone zadania infrastruktury są w prywatnym
 `grela-dev-infrastructure/docs/current-priorities.md`; raporty projektów mają
 własne daty audytu i nie są automatycznym odczytem bieżącej produkcji.
 
-NetFilmx: [stan z 28–29 października — prywatne media i poprawka SDK aktywne, pozytywny test człowieka oczekuje](docs/2026-10-29-netfilmx-cutover-followup.md).
-Ochrona mediów, pełne CD i backupy nowego wdrożenia mają osobne, nadal otwarte odbiory.
+Aktualny [status NetFilmx](projects/netfilmx-movie-catalog/report.md) obejmuje odbiór katalogu, odtwarzacza i kopii. Historię odtworzenia zachowuje [raport z 5 grudnia](docs/2026-12-05-netfilmx-scheduled-backups.md).
 
 ## License
 

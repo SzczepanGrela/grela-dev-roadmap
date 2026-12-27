@@ -67,12 +67,12 @@
   },
   "focus": {
     "current": {
-      "en": "Qualify the portfolio update for Search and film details, then verify the public release.",
-      "pl": "Odebrać poprawki wyszukiwania i stron filmów, a po wdrożeniu sprawdzić publiczne demo."
+      "en": "Finish the privacy and source attribution review for the public demo.",
+      "pl": "Domknąć przegląd prywatności i atrybucji źródeł w publicznym demie."
     },
     "next": {
-      "en": "Move the uptime check to Better Stack and finish the portfolio checks for privacy and source attribution. Review cast portrait coverage separately.",
-      "pl": "Przenieść sondę dostępności do Better Stack i domknąć odbiór prywatności oraz atrybucji. Osobno sprawdzić dostępność zdjęć obsady."
+      "en": "Review cast portrait coverage and the remaining monitoring checks.",
+      "pl": "Sprawdzić dostępność zdjęć obsady i domknąć pozostałe kontrole monitoringu."
     }
   },
   "tasks": [
@@ -91,7 +91,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. The new design needs public readback after promotion."
+      "evidence": "Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results."
     },
     {
       "id": "load-failure-tests",
@@ -193,7 +193,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "December 22: production /health returned HTTP 200 with database and model ready. Use this path for the Better Stack migration and retain UptimeRobot until the replacement monitor is confirmed. Catalogue recovery has passed separately. Central coverage, provider alerts and backup-failure visibility still need acceptance."
+      "evidence": "December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance."
     },
     {
       "id": "repository-hygiene",
@@ -217,7 +217,7 @@
     "worktree": "clean public main shallow clone",
     "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests.",
     "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.",
-    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production health and four semantic demo searches passed. The previous frontend rendered a not-found page with HTTP 200. MovieRAG PR #8 returns HTTP 404 in local Nginx; production verification is pending."
+    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",

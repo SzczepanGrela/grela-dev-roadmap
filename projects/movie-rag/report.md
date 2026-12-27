@@ -19,7 +19,7 @@ The application is live and mature; remaining work is production polish rather t
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
 - **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
-- **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production health and four semantic demo searches passed. The previous frontend rendered a not-found page with HTTP 200. MovieRAG PR #8 returns HTTP 404 in local Nginx; production verification is pending.
+- **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route.
 
 ### v3 standard compliance
 
@@ -50,7 +50,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 **Implementation · In progress · 85% · difficulty 4/5 · 3–5 h**
 
-Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. The new design needs public readback after promotion.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results.
 
 #### Add load, cancellation and failure tests
 
@@ -86,7 +86,7 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 **Delivery · Planned · 0% · difficulty 4/5 · 3–5 h**
 
-December 22: production /health returned HTTP 200 with database and model ready. Use this path for the Better Stack migration and retain UptimeRobot until the replacement monitor is confirmed. Catalogue recovery has passed separately. Central coverage, provider alerts and backup-failure visibility still need acceptance.
+December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance.
 
 #### Clean tracked files and review history and neutral branch names
 
@@ -116,7 +116,7 @@ Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktuali
 - **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
 - **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
 - **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
-- **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production health and four semantic demo searches passed. The previous frontend rendered a not-found page with HTTP 200. MovieRAG PR #8 returns HTTP 404 in local Nginx; production verification is pending.
+- **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route.
 
 ### Zgodność ze standardem v3
 
@@ -147,7 +147,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 **Implementacja · W toku · 85% · trudność 4/5 · 3–5 h**
 
-Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. The new design needs public readback after promotion.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results.
 
 #### Dodać testy obciążenia, anulowania i awarii
 
@@ -183,7 +183,7 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 **Wdrożenie · Planowane · 0% · trudność 4/5 · 3–5 h**
 
-December 22: production /health returned HTTP 200 with database and model ready. Use this path for the Better Stack migration and retain UptimeRobot until the replacement monitor is confirmed. Catalogue recovery has passed separately. Central coverage, provider alerts and backup-failure visibility still need acceptance.
+December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance.
 
 #### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
 

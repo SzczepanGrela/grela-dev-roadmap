@@ -79,6 +79,14 @@ standardowi jako osobny serwis webowy. [Katalog kontroli](../standards/delivery-
   odbiorcom i celom. Checkbox zgody ma konkretny cel, jeśli dla danego
   przetwarzania właściwą podstawą jest zgoda.
   [RODO, art. 5, 6 i 13](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Przy przeglądzie logów sprawdź konfigurację aplikacji, proxy, CDN i
+  odbiorców eksportowanych logów. Do zwykłej diagnostyki używaj
+  identyfikatora żądania, wyniku, kodu błędu i czasu operacji.
+  Jeżeli IP jest potrzebne wyłącznie do lokalnego limitera, sprawdź, czy
+  zostaje w pamięci. Przy trwałym zapisie IP udokumentuj cel, dostęp,
+  okres przechowywania i usuwanie kopii. Rotacja według rozmiaru ogranicza
+  zajętość dysku. Maksymalny wiek wpisu wymaga osobnego mechanizmu.
+  Potwierdź zachowanie na przykładowym żądaniu i odczycie logów po wdrożeniu.
 - Sprawdź w przeglądarce żądania do trackerów, widgetów, filmów i map,
   ciasteczka oraz `localStorage`. Określ, które mechanizmy są niezbędne
   do żądanej funkcji. Jeśli opcjonalny mechanizm wymaga zgody, potwierdź,

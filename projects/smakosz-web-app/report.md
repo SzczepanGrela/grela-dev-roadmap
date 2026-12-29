@@ -1,6 +1,6 @@
 # Smakosz Web App — status report / raport stanu
 
-Audit date / data audytu: **2026-12-21**<br>
+Audit date / data audytu: **2026-12-29**<br>
 Estimated completion / szacowane ukończenie: **67%**<br>
 Forecast / prognoza: **2026-10-21–2026-11-23**, 41–68 h, low confidence / pewność: low
 
@@ -12,14 +12,14 @@ Forecast / prognoza: **2026-10-21–2026-11-23**, 41–68 h, low confidence / pe
 
 Engineering thesis on restaurant and dish discovery. The deployed demo supports the sample catalogue and verified accounts. The source retains ML training, recommendations and assisted moderation.
 
-The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis.
+The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis. The December 29 review confirmed the updated privacy page in production. December client polish also added the attributed demo hero and browser share fallback in PRs #19 and #20.
 
 ### Audit evidence
 
-- **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
-- **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
+- **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `60e4a934336635716535a585f430619ab21e4f14`
+- **Source state:** The scoped December review includes main protection, demo polish, component releases and the public privacy page. Remaining estimates concern wider tasks.
 - **Tests and CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
-- **Production:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame.
+- **Production:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame. December 29 public Chromium at 390 px confirmed the updated privacy page, controller contact, guest search disclosure and account deletion information.
 
 ### v3 standard compliance
 
@@ -30,7 +30,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Control | Status | Evidence |
 | --- | --- | --- |
 | Repository governance | Partial | Main requires pull requests and unit, client and integration checks. The repository hygiene and licensing review remain open. |
-| Quality CI | Partial | Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. |
+| Quality CI | Partial | On December 29 main still required PRs and status checks. The December 21 production release records CI for individual components. Complete the broader workflow and release checks. |
 | Immutable release | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Deployment access | Partial | smakosz web app has some mechanisms but does not yet satisfy the complete v2 control. |
 | Network, TLS and client identity | Partial | Production HTTPS, canonical host and direct origin isolation over IPv4 and IPv6 were verified in December. Keep the remaining forwarded-IP policy review with runtime safety. |
@@ -42,7 +42,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Observability | Complete | Shared Grafana and Prometheus collect Smakosz and host metrics. The Better Stack public monitor delivered incident and recovery notifications. Smakosz release failure email was verified in isolation. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
 | Web experience | Complete | Chromium verified search and account form submission at 320, 390 and 1440 px with local fixtures. Production smoke at 390 px passed the search, dish and restaurant journey, direct HTTP 404, the login view with current CSS and the Turnstile frame. Other SPA fallback error views specify noindex. |
-| Privacy and content | Partial | The public demo replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open. |
+| Privacy and content | Complete | The running demo explains account actions, guest search storage, retention behavior and infrastructure providers. Production Chromium verified the controller contact and data-use copy at 390 px on December 29. PR #21 records the earlier retention-job readback. |
 
 ### Remaining and active tasks
 
@@ -68,7 +68,7 @@ Two deployment workflows remain and GitHub returned no ruleset or environment. D
 
 **Documentation · In progress · 45% · difficulty 3/5 · 5–8 h**
 
-GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open.
+The December demo rules and privacy page are live. PR #21 describes controller contact, search storage, account deletion, expired codes and sessions: https://github.com/SzczepanGrela/SmakoszWebApp/pull/21. Public Chromium verified the revised page at 390 px on December 29. Wider project documentation and licensing review remain open.
 
 #### Replace expired Brevo API delivery with SMTP
 
@@ -86,7 +86,7 @@ Application limits and forwarded-header handling exist, but distributed state an
 
 **Delivery · In progress · 30% · difficulty 5/5 · 14–24 h**
 
-Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance.
+Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance. December 21 CI published versioned client, API and orchestrator images and Coolify promoted them separately with exact-digest and public smoke verification. Isolated failed-image alert and scoped client rollback passed. Wider release automation remains open.
 
 #### Select and migrate the canonical domain
 
@@ -125,14 +125,14 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Projekt inżynierski do odkrywania restauracji i dań. Publiczne demo udostępnia przykładowy katalog i konta z weryfikacją. Kod źródłowy zachowuje trening ML, rekomendacje i wspomaganie moderacji.
 
-Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę.
+Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę. Przegląd z 29 grudnia potwierdził aktualną informację o prywatności na produkcji. Grudniowy polish klienta objął też przypisane zdjęcie na stronie demo i awaryjne udostępnianie linku w PR-ach #19 i #20.
 
 ### Dowody audytu
 
-- **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `7d75ca159441b6f5f9f335b84f8fbe27361c8fcc`
-- **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
+- **Repozytorium:** `SzczepanGrela/SmakoszWebApp` @ `60e4a934336635716535a585f430619ab21e4f14`
+- **Stan źródła:** The scoped December review includes main protection, demo polish, component releases and the public privacy page. Remaining estimates concern wider tasks.
 - **Testy i CI:** August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.
-- **Produkcja:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame.
+- **Produkcja:** August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame. December 29 public Chromium at 390 px confirmed the updated privacy page, controller contact, guest search disclosure and account deletion information.
 
 ### Zgodność ze standardem v3
 
@@ -143,7 +143,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
 | Zarządzanie repozytorium | Częściowe | Main wymaga PR oraz testów unit, client i integration. Otwarty pozostaje przegląd higieny repozytorium i licencji. |
-| Quality CI | Częściowe | Quality CI istnieje, ale nie obejmuje całego bieżącego stanu lub części wymaganych kontroli v2. |
+| Quality CI | Częściowe | 29 grudnia main nadal wymagał PR-ów i kontroli CI. Odbiór z 21 grudnia dokumentuje CI osobnych komponentów. Pozostaje szerszy odbiór workflow i wydań. |
 | Niezmienne wydanie | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Dostęp wdrożeniowy | Częściowe | Projekt smakosz web app ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Sieć, TLS i tożsamość klienta | Częściowe | W grudniu potwierdzono produkcyjne HTTPS, domenę kanoniczną i izolację origin po IPv4 i IPv6. Pozostały przegląd polityki przekazywania IP jest częścią kontroli runtime. |
@@ -155,7 +155,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Obserwowalność | Gotowe | Wspólna Grafana i Prometheus zbierają metryki Smakosza i hosta. Publiczny monitor Better Stack dostarczył alert i powiadomienie o powrocie. Mail o nieudanym wydaniu Smakosza sprawdzono w izolacji. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
 | Obsługa strony | Gotowe | Chromium potwierdził wyszukiwanie i wysyłanie formularzy konta przy 320, 390 i 1440 px z lokalnymi danymi testowymi. Na produkcji przy 390 px sprawdzono wyszukiwanie, danie i restaurację, bezpośredni HTTP 404, logowanie z aktualnym CSS i ramkę Turnstile. Pozostałe widoki błędów SPA ustawiają noindex. |
-| Prywatność i treść | Częściowe | Publiczne demo zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych. |
+| Prywatność i treść | Gotowe | Działające demo opisuje czynności na koncie, zapisywanie zapytań gości, retencję i dostawców. 29 grudnia Chromium przy 390 px potwierdził kontakt do administratora i informacje o danych. PR #21 dokumentuje wcześniejszy odczyt zadań retencji. |
 
 ### Zadania pozostałe i bieżące
 
@@ -181,7 +181,7 @@ Two deployment workflows remain and GitHub returned no ruleset or environment. D
 
 **Dokumentacja · W toku · 45% · trudność 3/5 · 5–8 h**
 
-GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open.
+The December demo rules and privacy page are live. PR #21 describes controller contact, search storage, account deletion, expired codes and sessions: https://github.com/SzczepanGrela/SmakoszWebApp/pull/21. Public Chromium verified the revised page at 390 px on December 29. Wider project documentation and licensing review remain open.
 
 #### Zastąpić wygasłe Brevo API wysyłką SMTP
 
@@ -199,7 +199,7 @@ Application limits and forwarded-header handling exist, but distributed state an
 
 **Wdrożenie · W toku · 30% · trudność 5/5 · 14–24 h**
 
-Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance.
+Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance. December 21 CI published versioned client, API and orchestrator images and Coolify promoted them separately with exact-digest and public smoke verification. Isolated failed-image alert and scoped client rollback passed. Wider release automation remains open.
 
 #### Wybrać i zmigrować domenę kanoniczną
 

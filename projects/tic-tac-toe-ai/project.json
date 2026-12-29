@@ -39,18 +39,18 @@
   },
   "status": "maintenance",
   "progress": {
-    "implementation": 95,
+    "implementation": 100,
     "quality": 75,
     "documentation": 100,
     "delivery": 84,
-    "overall": 89
+    "overall": 91
   },
   "complexity": 3,
   "forecast": {
-    "remainingHoursMin": 11,
-    "remainingHoursMax": 21,
-    "remainingDaysMin": 1.5,
-    "remainingDaysMax": 2.75,
+    "remainingHoursMin": 9,
+    "remainingHoursMax": 17,
+    "remainingDaysMin": 1.25,
+    "remainingDaysMax": 2.25,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
     "earliest": "2026-10-08",
@@ -69,8 +69,8 @@
       "pl": "Wykorzystać udokumentowany wzorzec wdrożenia TTT przy kolejnej aplikacji; zachować osobne zadania izolacji edge w jednym centrum, hardeningu i monitoringu."
     },
     "next": {
-      "en": "After the October UTC allowance reset, finish Jev K=9 evaluation and decide public activation; preserve the accepted release process.",
-      "pl": "Po październikowym resecie budżetu UTC zakończyć ocenę Jev K=9 i zdecydować o publicznej aktywacji; zachować zaakceptowany proces wydań."
+      "en": "Preserve the accepted release and budget controls. Keep the public monitor in Better Stack and review the new frontend after the owner redesign.",
+      "pl": "Zachować odebrany proces wydań i limity kosztów. Utrzymać publiczny monitor w Better Stack i sprawdzić frontend po redesignie właściciela."
     }
   },
   "tasks": [
@@ -200,7 +200,7 @@
         "pl": "Dodać metryki 429, opóźnień i wdrożeń"
       },
       "dimension": "delivery",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 1,
       "difficulty": 3,
@@ -208,7 +208,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "No central metrics or alerts cover rate rejections, AI saturation and rollback failures. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA."
+      "evidence": "The shared Grafana and Prometheus dashboard and independent Better Stack monitor cover the public demo. Technical metrics and alerts for rate rejection, saturation, release and backup failure retain their scope."
     },
     {
       "id": "coolify-cd",
@@ -251,15 +251,15 @@
         "pl": "Zakończyć ocenę Jev i zdecydować o aktywacji"
       },
       "dimension": "implementation",
-      "status": "blocked",
-      "completion": 85,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Adapter, durable spending ledger, backups and isolated restore accepted; all variants through 9×9 K=8 evaluated. K=9 waits for the October UTC evaluation allowance. Public activation is a separate decision; Jev remains disabled. No extra paid evaluation is part of dependency maintenance."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "September 29 final K=9 results, public experimental activation and sampled human play, an incremental series and replay passed. Accounting persisted across the redeploy. See https://github.com/SzczepanGrela/tic-tac-toe-ai/pull/44. This acceptance applies to the bounded September checks."
     },
     {
       "id": "repository-hygiene",
@@ -322,7 +322,7 @@
     }
   ],
   "audit": {
-    "date": "2026-09-29",
+    "date": "2026-12-29",
     "sources": [
       "Public Tic-Tac-Toe PRs #9, #15–24 and #26–35; protected release run 36082090397",
       "Dated private operator acceptance: managed health/rollback/serialization September 16–18; ledger/backup/restore September 21",
@@ -339,11 +339,12 @@
       "Operator-approved September 29 documentation plan and scoped process-local TTT limiter decision",
       "TTT PRs #37/#38; successful main Quality/protected release 36508939688 at c031f55; selected operator runtime and backup metadata September 29",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
-      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates."
+      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
+      "September activation closeout https://github.com/SzczepanGrela/tic-tac-toe-ai/pull/44; December 21 shared and external monitoring evidence; December 29 homepage HTTP 200"
     ],
     "notes": {
-      "en": "September 29 closes the documentation and scoped rolling-budget decision. TTT is a reusable delivery example with named exceptions; same-location edge isolation, hardening, monitoring and final Jev activation remain separate. Dates and scope are preserved; no full-server audit is implied. Other project audits retain their own dates. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.",
-      "pl": "29 września domknięto porządkowanie dokumentacji i decyzję o limitach podczas rolling update. TTT jest wzorcem wdrożenia z jawnymi wyjątkami; izolacja edge w jednym centrum, hardening, monitoring i końcowa aktywacja Jev pozostają osobno. Zachowano daty i zakres dowodów; nie wykonano pełnego audytu serwera. Pozostałe projekty zachowują własne daty audytu. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo."
+      "en": "September 29 closes the documentation and scoped rolling-budget decision. TTT is a reusable delivery example with named exceptions; same-location edge isolation, hardening, monitoring and final Jev activation remain separate. Dates and scope are preserved; no full-server audit is implied. Other project audits retain their own dates. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. The December 29 reconciliation closes the previously verified September Jev activation task. The portfolio redesign remains owner-led; current monitoring evidence applies to availability.",
+      "pl": "29 września domknięto porządkowanie dokumentacji i decyzję o limitach podczas rolling update. TTT jest wzorcem wdrożenia z jawnymi wyjątkami; izolacja edge w jednym centrum, hardening, monitoring i końcowa aktywacja Jev pozostają osobno. Zachowano daty i zakres dowodów; nie wykonano pełnego audytu serwera. Pozostałe projekty zachowują własne daty audytu. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 29 grudnia zamyka potwierdzoną we wrześniu aktywację Jev. Redesign do portfolio prowadzi właściciel. Aktualne dowody dotyczą monitorowania dostępności."
     }
   },
   "compliance": {
@@ -449,10 +450,10 @@
       },
       {
         "id": "observability",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "The required complete implementation was not found in the audited tic tac toe ai source.",
-          "pl": "W audytowanym źródle projektu tic tac toe ai nie znaleziono wymaganej kompletnej implementacji."
+          "en": "Shared monitoring and Better Stack covered public uptime in December. Remaining technical diagnostics and alerts are tracked separately.",
+          "pl": "W grudniu wspólny monitoring i Better Stack obejmowały dostępność publiczną. Pozostałe metryki i alerty techniczne są osobno zaplanowane."
         },
         "taskIds": [
           "service-observability"

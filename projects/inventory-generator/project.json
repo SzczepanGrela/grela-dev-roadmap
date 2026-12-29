@@ -41,26 +41,26 @@
     "implementation": 100,
     "quality": 100,
     "documentation": 100,
-    "delivery": 94,
-    "overall": 98
+    "delivery": 100,
+    "overall": 100
   },
   "complexity": 3,
   "forecast": {
-    "remainingHoursMin": 2,
-    "remainingHoursMax": 4,
-    "remainingDaysMin": 0.25,
-    "remainingDaysMax": 0.5,
+    "remainingHoursMin": 0,
+    "remainingHoursMax": 0,
+    "remainingDaysMin": 0,
+    "remainingDaysMax": 0,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
-    "earliest": "2026-12-11",
-    "latest": "2026-12-23",
-    "confidence": "low"
+    "earliest": "2026-12-29",
+    "latest": "2026-12-29",
+    "confidence": "high"
   },
   "estimation": {
-    "date": "2026-12-10",
+    "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "c9608790321f7db5595db307020a181ae756d8ee",
-    "sourceState": "December review of source, protected release, Docker readback and public edge and browser samples. Remaining task estimates retain their previous scope. Planning window through December 23 depends on coordinating shared monitoring and confirming the notification destination. The calendar bounds are the previous provisional estimate. The owner will schedule the remaining work with Smakosz."
+    "sourceRevision": "f9ed6e9b9811f591a2a08e470b1a737973fe0ac7",
+    "sourceState": "The December review records public production checks, monitoring acceptance, Docker log readback and the Cloudflare dashboard review. All tasks in the current Inventory scope are complete."
   },
   "focus": {
     "current": {
@@ -68,8 +68,8 @@
       "pl": "Strona główna i API są monitorowane. Wydanie z 28 grudnia usunęło adresy IP z logów eksportu. Publiczne próby healthchecku, informacji o prywatności i eksportu CSV przeszły."
     },
     "next": {
-      "en": "Verify Cloudflare log export and retention settings once they can be read.",
-      "pl": "Sprawdzić eksport i retencję logów w Cloudflare po uzyskaniu dostępu do odczytu tych ustawień."
+      "en": "Maintain the production demo and its existing monitoring.",
+      "pl": "Utrzymywać produkcyjne demo i działający monitoring."
     }
   },
   "tasks": [
@@ -199,15 +199,15 @@
         "pl": "Podłączyć usługę do centralnego monitoringu"
       },
       "dimension": "delivery",
-      "status": "in-progress",
-      "completion": 35,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending. The owner moved this work to the Smakosz central-observability-migration task. The date depends on that workstream. December 21: shared Grafana and Prometheus monitor both the Inventory homepage and Inventory API. The API probe requires HTTP 200 and JSON status ok. The probe rejected a 200 HTML response. The owner confirmed the independent Better Stack /api/health monitor is Up and accepted it without a synthetic failure/recovery email test. December 28: Docker log rotation is size-based. Protected release f9ed6e9 removed client IPs from export logs and retains in-memory rate limiting. The public CSV smoke generated a log with a request ID. Cloudflare log export and retention settings could not be read."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "Validation logs now use bounded reason codes/counts, with three integration regressions checking submitted names do not appear. Duration/outcome hooks retained. Central integration, delivered alerts and client-IP retention review remain separate acceptance work. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA. December 10 Prometheus readback confirmed four healthy existing targets and no Inventory target. Shared integration, retention review and delivery to an agreed destination are pending. The owner moved this work to the Smakosz central-observability-migration task. The date depends on that workstream. December 21: shared Grafana and Prometheus monitor both the Inventory homepage and Inventory API. The API probe requires HTTP 200 and JSON status ok. The probe rejected a 200 HTML response. The owner confirmed the independent Better Stack /api/health monitor is Up and accepted it without a synthetic failure/recovery email test. December 28: Docker log rotation is size-based. Protected release f9ed6e9 removed client IPs from export logs and retains in-memory rate limiting. The public CSV smoke generated a log with a request ID. The December 29 dashboard review showed activation prompts for zone Logpush and full Log Explorer. Cloudflare's standard sampled HTTP analytics can display source IP addresses."
     },
     {
       "id": "coolify-cd",
@@ -325,7 +325,7 @@
     }
   ],
   "audit": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "sources": [
       "Merged #26/#27/#28; final main 697149654f7f84dfe8aabe3565838348ef3a8220",
       "Final CI and production https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859",
@@ -356,11 +356,12 @@
       "December 21 protected production release https://github.com/SzczepanGrela/inventory-generator/actions/runs/50824992109 and public HTTP smoke at 086b6e74fc7629fdf4a5843fc73a451b27f6c20f",
       "December 21 owner confirmation of Inventory Better Stack status Up and acceptance without a synthetic incident or recovery email test",
       "December 28 export log privacy patch and integration regression https://github.com/SzczepanGrela/inventory-generator/pull/45; live Docker and proxy logging readback",
-      "December 28 protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/52344316002; public health, bilingual privacy page and CSV smoke at f9ed6e9b9811f591a2a08e470b1a737973fe0ac7"
+      "December 28 protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/52344316002; public health, bilingual privacy page and CSV smoke at f9ed6e9b9811f591a2a08e470b1a737973fe0ac7",
+      "December 29 owner-provided Cloudflare dashboard evidence for zone Logpush, Log Explorer activation and sampled HTTP request analytics"
     ],
     "notes": {
-      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint. December 21 review records the web experience, the privacy notice and the two Inventory checks in shared monitoring. The owner confirmed that the independent Better Stack monitor is Up and accepted the health check without a synthetic incident or recovery email test. The December 28 VPS readback confirmed size-based log rotation. Protected release f9ed6e9 removed client IPs from export logs. Public health, privacy and CSV checks passed. Cloudflare log export and retention settings remain unverified.",
-      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność. Właściciel przeniósł pozostałe prace monitoringowe do etapu Smakosza. Postęp i estymacja pozostają na poziomie przyjętym przy ostatnim odbiorze. Przegląd z 21 grudnia dokumentuje ścieżkę użytkownika, informację o prywatności i dwie sondy Inventory we wspólnym monitoringu. Właściciel potwierdził status Up niezależnego monitora Better Stack i odebrał healthcheck bez próbnego alarmu i maila o powrocie usługi. Przegląd VPS z 28 grudnia potwierdził rotację logów według rozmiaru. Chronione wydanie f9ed6e9 usunęło IP z logów eksportu. Publiczne próby healthchecku, informacji o prywatności i eksportu CSV przeszły. Ustawienia eksportu i retencji logów w Cloudflare pozostają do sprawdzenia."
+      "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint. December 21 review records the web experience, the privacy notice and the two Inventory checks in shared monitoring. The owner confirmed that the independent Better Stack monitor is Up and accepted the health check without a synthetic incident or recovery email test. The December 28 VPS readback confirmed size-based log rotation. Protected release f9ed6e9 removed client IPs from export logs. Public health, privacy and CSV checks passed. The December 29 dashboard review showed activation prompts for zone Logpush and full Log Explorer. Cloudflare's standard sampled HTTP analytics can display source IP addresses.",
+      "pl": "Końcowa ograniczona próba rolling canary 9 października przeszła po dwóch zachowanych próbach niepełnych. Sprawdzono wszystkie osiem struktur CSV/HTML/DOCX, zdrową nową instancję i prawidłowe wyłączenie starej. Zdrowie publicznego Inventory i sąsiada: po 51 sukcesów, maksima 0,174565/0,183307 s. Łączna próbkowana pamięć canary 423,16 MiB; minimum dostępnego RAM hosta 4519,71 MiB; najwyższe load1 2,7041. CPU osiągnęło 93,79%, lecz nie przekroczyło warunku ponad 85% przez ponad 15 s. Zapisane liczniki OOM były zerowe. Odbiór dotyczy zmierzonego krótkiego rolling, nie dowolnego stałego obciążenia, stałych replik, dokańczania aktywnego żądania po SIGTERM ani gwarancji zerowego downtime. Nie wyjaśnia wstecz wcześniejszej niejednoznacznej próby i ostrzeżenia runnera rollbacku. Zasoby testowe usunięte, dowody zachowane, sprzątanie źródeł scalone w PR #30 11 października. D02.3a-f są przyjęte; nie potrzeba kolejnego testu obciążenia. Wspólne zadania platformy pozostają osobne, z wcześniejszymi estymacjami; z sum odjęto ukończone zadania dokumentacji i rolling. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Aktualizacja 10 grudnia zapisuje chronione CD, odbiór IP w jednym centrum, porządki repo i podgląd. Wcześniejsze obserwacje zachowują daty. Grudniowe okno planowania pozostałych prac ma niską pewność. Właściciel przeniósł pozostałe prace monitoringowe do etapu Smakosza. Postęp i estymacja pozostają na poziomie przyjętym przy ostatnim odbiorze. Przegląd z 21 grudnia dokumentuje ścieżkę użytkownika, informację o prywatności i dwie sondy Inventory we wspólnym monitoringu. Właściciel potwierdził status Up niezależnego monitora Better Stack i odebrał healthcheck bez próbnego alarmu i maila o powrocie usługi. Przegląd VPS z 28 grudnia potwierdził rotację logów według rozmiaru. Chronione wydanie f9ed6e9 usunęło IP z logów eksportu. Publiczne próby healthchecku, informacji o prywatności i eksportu CSV przeszły. Przegląd panelu 29 grudnia pokazał ekrany aktywacji Logpush dla strefy i pełnego Log Explorer. Standardowa próbkowana analityka HTTP w Cloudflare może pokazywać źródłowe adresy IP."
     }
   },
   "compliance": {
@@ -460,14 +461,12 @@
       },
       {
         "id": "observability",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "Shared Grafana and Prometheus monitor the homepage and the API separately. The API probe requires HTTP 200 and JSON status ok, and rejected an HTML response with HTTP 200. The owner confirmed that the Better Stack /api/health monitor is Up and accepted it without a synthetic failure/recovery email test. The VPS uses size-based log rotation. The December 28 release was verified to log the request ID for a public export. Cloudflare log export and retention settings remain unverified.",
-          "pl": "Wspólna Grafana i Prometheus monitorują osobno stronę główną i API. Sonda API wymaga HTTP 200 i statusu ok w JSON. Odrzuciła HTML z HTTP 200. Właściciel potwierdził status Up monitora /api/health w Better Stack i odebrał go bez testu maili o awarii i powrocie usługi. Na VPS-ie logi są rotowane według rozmiaru. W wydaniu z 28 grudnia potwierdzono identyfikator żądania w logu publicznego eksportu. Ustawienia eksportu i retencji logów w Cloudflare pozostają do sprawdzenia."
+          "en": "Shared Grafana and Prometheus monitor the homepage and the API separately. The API probe requires HTTP 200 and JSON status ok, and rejected an HTML response with HTTP 200. The owner confirmed that the Better Stack /api/health monitor is Up and accepted it without a synthetic failure/recovery email test. The VPS uses size-based log rotation. The December 28 release was verified to log the request ID for a public export. The December 29 dashboard review showed activation prompts for zone Logpush and full Log Explorer. Cloudflare's standard sampled HTTP analytics can display source IP addresses.",
+          "pl": "Wspólna Grafana i Prometheus monitorują osobno stronę główną i API. Sonda API wymaga HTTP 200 i statusu ok w JSON. Odrzuciła HTML z HTTP 200. Właściciel potwierdził status Up monitora /api/health w Better Stack i odebrał go bez testu maili o awarii i powrocie usługi. Na VPS-ie logi są rotowane według rozmiaru. W wydaniu z 28 grudnia potwierdzono identyfikator żądania w logu publicznego eksportu. Przegląd panelu 29 grudnia pokazał ekrany aktywacji Logpush dla strefy i pełnego Log Explorer. Standardowa próbkowana analityka HTTP w Cloudflare może pokazywać źródłowe adresy IP."
         },
-        "taskIds": [
-          "service-observability"
-        ]
+        "taskIds": []
       },
       {
         "id": "web-identity",
@@ -489,14 +488,12 @@
       },
       {
         "id": "web-privacy-content",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "The bilingual privacy page describes local browser data, export processing and external providers. The December 28 production check confirmed the updated description of in-memory IP use and export logs. Cloudflare log export and retention settings remain unverified.",
-          "pl": "Dwujęzyczna informacja o prywatności opisuje dane w przeglądarce, przetwarzanie przy eksporcie oraz dostawców. Na produkcji 28 grudnia potwierdzono aktualny opis używania IP w pamięci i logów eksportu. Ustawienia eksportu i retencji logów w Cloudflare pozostają do sprawdzenia."
+          "en": "The bilingual privacy page describes local browser data, export processing and external providers. The December 28 production check confirmed the updated description of in-memory IP use and export logs. The December 29 dashboard review showed activation prompts for zone Logpush and full Log Explorer. Cloudflare's standard sampled HTTP analytics can display source IP addresses.",
+          "pl": "Dwujęzyczna informacja o prywatności opisuje dane w przeglądarce, przetwarzanie przy eksporcie oraz dostawców. Na produkcji 28 grudnia potwierdzono aktualny opis używania IP w pamięci i logów eksportu. Przegląd panelu 29 grudnia pokazał ekrany aktywacji Logpush dla strefy i pełnego Log Explorer. Standardowa próbkowana analityka HTTP w Cloudflare może pokazywać źródłowe adresy IP."
         },
-        "taskIds": [
-          "operations-docs"
-        ]
+        "taskIds": []
       }
     ]
   }

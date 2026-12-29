@@ -43,16 +43,16 @@
   "progress": {
     "implementation": 85,
     "quality": 35,
-    "documentation": 55,
+    "documentation": 100,
     "delivery": 16,
-    "overall": 53
+    "overall": 60
   },
   "complexity": 5,
   "forecast": {
-    "remainingHoursMin": 28,
-    "remainingHoursMax": 47,
-    "remainingDaysMin": 3.5,
-    "remainingDaysMax": 6.0,
+    "remainingHoursMin": 25,
+    "remainingHoursMax": 42,
+    "remainingDaysMin": 3.25,
+    "remainingDaysMax": 5.25,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
     "earliest": "2026-12-11",
@@ -62,17 +62,17 @@
   "estimation": {
     "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "2925018d2f82832752c5c6599c2e2f0df0d84089",
-    "sourceState": "The scoped December review includes the search release, protected delivery and user-confirmed Better Stack migration. Remaining wider task estimates keep their previous basis."
+    "sourceRevision": "ed7d4b47eba54e5623f038ec137fd4e3f2ba8366",
+    "sourceState": "December 29 source, protected release, UX/privacy, production smoke and container log review. Broader operational tasks retain the previous estimates."
   },
   "focus": {
     "current": {
-      "en": "Finish the privacy and source attribution review for the public demo.",
-      "pl": "Domknąć przegląd prywatności i atrybucji źródeł w publicznym demie."
+      "en": "The public demo acceptance passed. MovieRAG has a privacy notice, per-film source links and a Better Stack v1 README badge.",
+      "pl": "Odbiór publicznego demo przeszedł. MovieRAG ma informację o prywatności, źródła na kartach filmów i badge Better Stack v1 w README."
     },
     "next": {
-      "en": "Finish the public demo acceptance by checking cast photo availability, mobile and keyboard error paths, and privacy and attribution. Record the remaining monitoring checks.",
-      "pl": "Domknąć odbiór demo. Sprawdzić dostępność zdjęć obsady, widok mobilny, obsługę błędów klawiaturą oraz prywatność i atrybucję. Uzupełnić pozostałe punkty monitoringu."
+      "en": "Verify technical alerts and the applicable edge controls. Choose the code license and audit repository history. Cast portraits are an optional ingestion feature.",
+      "pl": "Potwierdzić alerty techniczne i właściwe reguły edge. Wybrać licencję kodu i sprawdzić historię repozytorium. Zdjęcia obsady wymagają osobnego importu."
     }
   },
   "tasks": [
@@ -91,7 +91,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results."
+      "evidence": "Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results. December 29 public keyboard search and film browsing accepted. Isolated browser checks retained Ask AI busy-state handling and delayed verification until submit."
     },
     {
       "id": "load-failure-tests",
@@ -108,7 +108,7 @@
       "hoursMax": 8,
       "daysMin": 0.75,
       "daysMax": 1,
-      "evidence": "Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. Public-chain and sustained-load scenarios remain."
+      "evidence": "Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. Public-chain and sustained-load scenarios remain. December 29 isolated Chromium and Firefox passed the empty, HTTP 429 and 503 search states and the package served a real 404. Sustained-load testing remains separate."
     },
     {
       "id": "repository-governance",
@@ -125,7 +125,7 @@
       "hoursMax": 3,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "December 22 GitHub readback: `main` requires a pull request and the Quality gate. The production environment requires a reviewer. The repository license choice and source attribution remain open."
+      "evidence": "Main requires PR and Quality. Production requires a reviewer. Public source attribution has been updated. Code license selection remains open."
     },
     {
       "id": "operations-docs",
@@ -134,15 +134,15 @@
         "pl": "Dokończyć atrybucję, backupy i runbook"
       },
       "dimension": "documentation",
-      "status": "in-progress",
-      "completion": 55,
+      "status": "done",
+      "completion": 100,
       "weight": 2,
       "difficulty": 3,
-      "hoursMin": 3,
-      "hoursMax": 5,
-      "daysMin": 0.5,
-      "daysMax": 0.75,
-      "evidence": "Catalogue recovery passed with semantic search. Attribution and licensing documentation remain open."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "One-time catalogue snapshot and isolated recovery were accepted. The operations runbook records the snapshot policy. December 29 verified the published privacy notice and film source attribution. The code license has a separate task."
     },
     {
       "id": "cost-protection",
@@ -159,7 +159,7 @@
       "hoursMax": 7,
       "daysMin": 0.5,
       "daysMax": 1,
-      "evidence": "Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial."
+      "evidence": "Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial. December 29 effective production limits were 10 requests per IP per hour, 300 daily Ask AI admissions and two concurrent admissions. Edge configuration readback was unavailable to the connector."
     },
     {
       "id": "immutable-blue-green",
@@ -176,7 +176,7 @@
       "hoursMax": 10,
       "daysMin": 0.75,
       "daysMax": 1.25,
-      "evidence": "Protected production promotion and a rollback to the previous digests passed. Search passed after both operations. Three readiness probes timed out during the switches."
+      "evidence": "Protected production promotion and a rollback to the previous digests passed. Search passed after both operations. Three readiness probes timed out during the switches. December 29 protected release passed and the public frontend/API pair matched ed7d4b4. The earlier rollout and rollback timings retain their scope."
     },
     {
       "id": "service-observability",
@@ -193,7 +193,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance."
+      "evidence": "December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance. December 29 verified the Better Stack v1 badge and structured access logging with size-based rotation. Provider and alert delivery acceptance remain open. The one-time snapshot does not need a recurring freshness check."
     },
     {
       "id": "repository-hygiene",
@@ -202,7 +202,7 @@
         "pl": "Uporządkować śledzone pliki, historię i neutralne nazwy branchy"
       },
       "dimension": "quality",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 1,
       "difficulty": 3,
@@ -210,14 +210,14 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation."
+      "evidence": "Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation. December 29 tracked-path inventory found no dumps, private key filenames, dependency directories or non-template dotenv files. The reviewed ignore rules cover frontend dependencies, Python virtual environments and the deployment dotenv. History review remains open."
     }
   ],
   "verification": {
     "worktree": "clean public main shallow clone",
-    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests.",
-    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.",
-    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route."
+    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state.",
+    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570.",
+    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",
@@ -259,11 +259,13 @@
       "public DNS and HTTPS checks where applicable",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
       "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
-      "December production UI acceptance https://github.com/SzczepanGrela/movie-rag/pull/8; December 29 public /health and GitHub rules readback"
+      "December production UI acceptance https://github.com/SzczepanGrela/movie-rag/pull/8; December 29 public /health and GitHub rules readback",
+      "December 29 demo privacy, keyboard, attribution and access log changes https://github.com/SzczepanGrela/movie-rag/pull/9",
+      "December 29 protected release https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570; independently sampled public revision ed7d4b47eba54e5623f038ec137fd4e3f2ba8366 and local Chromium/Firefox acceptance"
     ],
     "notes": {
-      "en": "The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks.",
-      "pl": "Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania."
+      "en": "The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request.",
+      "pl": "Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania."
     }
   },
   "compliance": {
@@ -384,8 +386,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "The owner moved the public /health monitor to Better Stack and removed UptimeRobot. Up was seen in December. Incident and recovery email, provider alerts and backup-failure visibility retain their separate scope.",
-          "pl": "Właściciel przeniósł publiczny monitor /health do Better Stack i usunął UptimeRobot. W grudniu odczytano stan Up. Osobno pozostają maile incydentu i powrotu, alerty dostawcy i widoczność błędów kopii."
+          "en": "Better Stack /health is Up with a v1 README badge. Size-based application log rotation and structured diagnostics were verified. Incident, recovery and provider alert delivery remain to confirm.",
+          "pl": "Monitor /health w Better Stack ma status Up, a README ma badge v1. Potwierdzono diagnostykę w logach i rotację według rozmiaru. Dostarczenie alertów awarii, powrotu i błędów dostawcy pozostaje do sprawdzenia."
         },
         "taskIds": [
           "service-observability"
@@ -402,26 +404,21 @@
       },
       {
         "id": "web-experience",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "Production Chromium passed the search example, matching passage, cast profile link and return to results. The candidate passed at 320 and 1440 px with simulated API failures. Complete the remaining production mobile, keyboard and error checks.",
-          "pl": "Na produkcji Chromium potwierdził przykład wyszukiwania, pasujący fragment, link obsady i powrót do wyników. Kandydat przeszedł próby przy 320 i 1440 px, również z symulowaną awarią API. Pozostają próby produkcyjne na telefonie, klawiaturą i ze stanami błędów."
+          "en": "Chromium and Firefox at 320 px verified keyboard focus, empty/429/503 states, fallback and data navigation with fixtures. The public mobile smoke passed search, detail, sources, Back, privacy and HTTP 404. Earlier live Ask AI acceptance is retained.",
+          "pl": "Chromium i Firefox przy 320 px potwierdziły fokus, stany pusty/429/503, obsługę błędu i nawigację na danych testowych. Publiczny test mobilny potwierdził wyszukiwanie, szczegóły, źródła, powrót, prywatność i HTTP 404. Zachowano wcześniejszy odbiór Ask AI."
         },
-        "taskIds": [
-          "search-explain",
-          "load-failure-tests"
-        ]
+        "taskIds": []
       },
       {
         "id": "web-privacy-content",
-        "status": "unverified",
+        "status": "complete",
         "evidence": {
-          "en": "Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review.",
-          "pl": "Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3."
+          "en": "The public notice describes search, browser history, Cloudflare and Groq. Access logs omit source IP and query parameters. Film pages link to TMDB and available Wikipedia sources with attribution and license.",
+          "pl": "Publiczna informacja opisuje wyszukiwanie, historię przeglądarki, Cloudflare i Groq. Logi aplikacji pomijają źródłowe IP i parametry zapytania. Karty filmów linkują do TMDB i dostępnych źródeł Wikipedii z atrybucją i licencją."
         },
-        "taskIds": [
-          "operations-docs"
-        ]
+        "taskIds": []
       }
     ]
   }

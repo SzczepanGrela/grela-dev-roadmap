@@ -1,8 +1,8 @@
 # grela.dev Portfolio — status report / raport stanu
 
-Audit date / data audytu: **2026-10-07**<br>
-Estimated completion / szacowane ukończenie: **11%**<br>
-Forecast / prognoza: **2026-10-08–2026-10-23**, 35–62 h, low confidence / pewność: low
+Audit date / data audytu: **2026-12-29**<br>
+Estimated completion / szacowane ukończenie: **43%**<br>
+Forecast / prognoza: **2026-10-08–2026-10-23**, 21–38 h, low confidence / pewność: low
 
 > This report is synchronized from `project.json` and the versioned delivery-control catalog. / Raport jest synchronizowany z `project.json` i wersjonowanym katalogiem kontroli wdrożeniowych.
 
@@ -12,14 +12,14 @@ Forecast / prognoza: **2026-10-08–2026-10-23**, 35–62 h, low confidence / pe
 
 Personal portfolio currently represented by design explorations rather than a production-ready site.
 
-Next bounded Gemini task is static portfolio engineering, preserving the current design. Use Vite/React, compile JSX, locked local assets and real responsive/browser tests. Read-only Cloudflare access cannot currently enumerate Pages; operator configuration follows a concrete candidate. No backend, application limiter or Coolify deployment is planned. Inventory corrective review was accepted October 7; Gemini may begin. Portfolio source/Pages evidence remains dated October 3; no new implementation is claimed. Delivery timing depends on candidate and operator availability. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.
+Next bounded Gemini task is static portfolio engineering, preserving the current design. Use Vite/React, compile JSX, locked local assets and real responsive/browser tests. Read-only Cloudflare access cannot currently enumerate Pages; operator configuration follows a concrete candidate. No backend, application limiter or Coolify deployment is planned. Inventory corrective review was accepted October 7; Gemini may begin. Portfolio source/Pages evidence remains dated October 3; no new implementation is claimed. Delivery timing depends on candidate and operator availability. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. The built static site and passing candidate CI supersede the October prototype-only status. Public domain and launch are pending.
 
 ### Audit evidence
 
-- **Repozytorium:** `SzczepanGrela/grela-dev` @ `2b3e09330e50e6c291e5696a97ec8430d1ef2935`
-- **Source state:** Clean source reviewed October 3; integrated Portfolio.html selected over auxiliary prototypes. No production application implementation performed by coordinator. October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Tests and CI:** No implementation or deploy pipeline was introduced in this coordination task. Qualified static artifact Quality/preview/production is the assigned next work.
-- **Production:** Pages project metadata remains unknown after October 3 authentication failure. No new portfolio deployment accepted; August 25 HTTP 525 is historical evidence.
+- **Repozytorium:** `SzczepanGrela/grela-dev` @ `3643680c2e766448af213acaa48c90c743ec0121`
+- **Source state:** December 29 review of the merged Vite source and open PR #3 with passing Quality. The remaining work is final content and release acceptance; unrevised task estimates keep their previous basis.
+- **Tests and CI:** Quality builds and uploads a revision-stamped static artifact. Main workflow dispatch runs the production Pages upload and checks the published revision.
+- **Production:** No public launch was accepted. On December 29 the apex had no working resolution and www returned HTTP 530.
 
 ### v3 standard compliance
 
@@ -29,9 +29,9 @@ Profile: **Managed static hosting**. Statuses reflect only evidence available on
 
 | Control | Status | Evidence |
 | --- | --- | --- |
-| Repository governance | Missing | Production build/main/environment governance remains to implement; previous GitHub observations retain their dates. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates. |
-| Quality CI | Missing | Reviewed source has no build package/tests/workflow; add qualified static and browser checks. |
-| Immutable release | Missing | The required complete implementation was not found in the audited grela dev source. |
+| Repository governance | Partial | GitHub has a production environment. The December 29 main branch readback found no enforced branch rules. Complete governance before the production launch. |
+| Quality CI | Partial | The candidate Quality job passed lint, unit, build and browser tests. Final release qualification is pending. |
+| Immutable release | Partial | The Pages workflow publishes the artifact built and checked by the same run and verifies its revision. Its production path is awaiting acceptance. |
 | Deployment access | Not applicable | The control does not apply to the grela dev project profile. |
 | Network, TLS and client identity | Unverified | No newly accepted Pages/domain TLS state; failed metadata access does not prove absence. |
 | Abuse protection | Partial | Static-only scope; assess managed platform/cache/asset costs. No dynamic app limiter is planned. Target, October 25: Static pages do not require Turnstile. Any future contact form must add widget plus backend Siteverify, submission quotas and negative/public acceptance before publication. This condition does not add a form or backend to the current static portfolio scope. |
@@ -41,22 +41,22 @@ Profile: **Managed static hosting**. Statuses reflect only evidence available on
 | Coordination and retention | Missing | The required complete implementation was not found in the audited grela dev source. |
 | Observability | Missing | The required complete implementation was not found in the audited grela dev source. |
 | Web identity | Missing | The required complete implementation was not found in the audited grela dev source. |
-| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Web experience | Partial | The candidate has preview images and explicit demo actions. Chromium and Firefox passed CI. Finish cross-device checks on the final preview and the public site. |
 | Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
 
 #### Build the portfolio from existing prototypes
 
-**Implementation · In progress · 20% · difficulty 4/5 · 14–24 h**
+**Implementation · Done · 100% · difficulty 4/5 · 0–0 h**
 
-October 3 clean source contains integrated Portfolio.html and reference explorations. Port existing PL/EN/themes/filters/hash details to Vite/React with local locked dependencies; remove runtime Babel/CDN development React/debug UI. Preserve design; no backend/Coolify.
+The Vite/React conversion with local dependencies is merged in PR #1. Main has the static build, routes, tests and a Pages workflow. The December 29 check confirmed the separate three-demo candidate and its green Quality check.
 
 #### Add build, accessibility and browser tests
 
-**Quality · Planned · 0% · difficulty 3/5 · 6–10 h**
+**Quality · In progress · 0% · difficulty 3/5 · 6–10 h**
 
-No package/build/tests at reviewed source. Add reproducible build and real browser checks for keyboard/mobile/reduced-motion/language/themes/filter/deep-link/unknown-route behavior before release.
+Portfolio PR #3 passed Quality with lint, tests, build, Chromium and Firefox. Review the final project selection, previews, demo links, keyboard/mobile and production behavior before publishing.
 
 #### Add Quality, a ruleset and Pages environment
 
@@ -68,19 +68,19 @@ Add PR Quality, protected main and protected production for trusted artifact pro
 
 **Documentation · In progress · 20% · difficulty 3/5 · 2–4 h**
 
-No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content.
+No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content. The Smakosz case study is merged in PR #2. PR #3 prepares the first three case-study/demo entries and previews. Review the final content and consider an Inventory case study.
 
 #### Deploy Cloudflare Pages preview and production
 
-**Delivery · Planned · 0% · difficulty 4/5 · 4–7 h**
+**Delivery · In progress · 0% · difficulty 4/5 · 4–7 h**
 
-Prepare Pages Direct Upload CI: one tested artifact with source SHA/checksum to preview and protected production. October 3 project-metadata read failed authentication, so current Pages project state is unknown, not absent. Target, October 25, 2026: Static pages do not require Turnstile. Any future contact form must add widget plus backend Siteverify, submission quotas and negative/public acceptance before publication. This condition does not add a form or backend to the current static portfolio scope. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update.
+The GitHub workflow builds a revision-stamped artifact and enables publishing only on manual main workflow dispatch to production. Candidate Quality passed and publish was skipped as designed. Pages domain, accepted production credential scope and live release remain open.
 
 #### Repair domain, TLS and rollback
 
 **Delivery · In progress · 15% · difficulty 3/5 · 2–4 h**
 
-Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change.
+Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change. On December 29 the public apex did not resolve and www returned HTTP 530. Configure HTTPS and the intended redirect as part of the production launch.
 
 #### Add availability and deployment monitoring
 
@@ -115,14 +115,14 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Portfolio osobiste istniejące obecnie jako eksploracje designu, nie gotowa strona produkcyjna.
 
-Następne ograniczone zadanie Gemini to engineering statycznego portfolio z zachowaniem designu. Vite/React, kompilacja JSX, lokalne assety/lock i rzeczywiste testy responsive/browser. Odczyt Pages jest obecnie niedostępny; operator konfiguruje po przygotowaniu kandydata. Nie planujemy backendu, limitera aplikacyjnego ani Coolify. Przegląd poprawek Inventory przyjęto 7 października; Gemini może zacząć. Dowody źródeł/Pages pozostają z 3 października; nie deklarujemy nowej implementacji. Termin wdrożenia zależy od kandydata i operatora. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo.
+Następne ograniczone zadanie Gemini to engineering statycznego portfolio z zachowaniem designu. Vite/React, kompilacja JSX, lokalne assety/lock i rzeczywiste testy responsive/browser. Odczyt Pages jest obecnie niedostępny; operator konfiguruje po przygotowaniu kandydata. Nie planujemy backendu, limitera aplikacyjnego ani Coolify. Przegląd poprawek Inventory przyjęto 7 października; Gemini może zacząć. Dowody źródeł/Pages pozostają z 3 października; nie deklarujemy nowej implementacji. Termin wdrożenia zależy od kandydata i operatora. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Zbudowana strona statyczna i zielone CI kandydata zastępują październikowy status prototypu. Otwarte są domena i publikacja.
 
 ### Dowody audytu
 
-- **Repozytorium:** `SzczepanGrela/grela-dev` @ `2b3e09330e50e6c291e5696a97ec8430d1ef2935`
-- **Stan źródła:** Clean source reviewed October 3; integrated Portfolio.html selected over auxiliary prototypes. No production application implementation performed by coordinator. October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
-- **Testy i CI:** No implementation or deploy pipeline was introduced in this coordination task. Qualified static artifact Quality/preview/production is the assigned next work.
-- **Produkcja:** Pages project metadata remains unknown after October 3 authentication failure. No new portfolio deployment accepted; August 25 HTTP 525 is historical evidence.
+- **Repozytorium:** `SzczepanGrela/grela-dev` @ `3643680c2e766448af213acaa48c90c743ec0121`
+- **Stan źródła:** December 29 review of the merged Vite source and open PR #3 with passing Quality. The remaining work is final content and release acceptance; unrevised task estimates keep their previous basis.
+- **Testy i CI:** Quality builds and uploads a revision-stamped static artifact. Main workflow dispatch runs the production Pages upload and checks the published revision.
+- **Produkcja:** No public launch was accepted. On December 29 the apex had no working resolution and www returned HTTP 530.
 
 ### Zgodność ze standardem v3
 
@@ -132,9 +132,9 @@ Profil: **Zarządzany hosting statyczny**. Statusy odzwierciedlają wyłącznie 
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
-| Zarządzanie repozytorium | Brak | Build/main/environment wymagają implementacji; stare obserwacje GitHuba zachowują datę. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty. |
-| Quality CI | Brak | Źródło nie ma package/build/testów/workflow; dodać bramki static/browser. |
-| Niezmienne wydanie | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
+| Zarządzanie repozytorium | Częściowe | GitHub ma środowisko production. Odczyt z 29 grudnia nie wykazał egzekwowanych reguł main. Uzupełnić ochronę repozytorium przed publikacją. |
+| Quality CI | Częściowe | Quality kandydata obejmuje zaliczony lint, testy, build i przeglądarki. Pozostaje odbiór końcowego wydania. |
+| Niezmienne wydanie | Częściowe | Workflow Pages publikuje artefakt zbudowany i sprawdzony w tym samym przebiegu oraz weryfikuje rewizję. Ścieżka produkcyjna czeka na odbiór. |
 | Dostęp wdrożeniowy | Nie dotyczy | Kontrola nie dotyczy profilu projektu grela dev. |
 | Sieć, TLS i tożsamość klienta | Niezweryfikowane | Brak nowego odbioru Pages/domeny TLS; błąd dostępu do metadanych nie dowodzi braku projektu. |
 | Ochrona przed nadużyciami | Częściowe | Zakres static-only; ocenić koszty platformy/cache/assetów. Limiter dynamicznej aplikacji nie jest planowany. Cel, 25 października: Strony statyczne nie wymagają Turnstile. Przyszły formularz kontaktowy musi przed publikacją mieć widget, backend Siteverify, kwoty wysyłki i odbiór negatywny/publiczny. Ten warunek nie dodaje formularza ani backendu do obecnego statycznego zakresu portfolio. |
@@ -144,22 +144,22 @@ Profil: **Zarządzany hosting statyczny**. Statusy odzwierciedlają wyłącznie 
 | Koordynacja i retencja | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
 | Obserwowalność | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
 | Tożsamość webowa | Brak | W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji. |
-| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Obsługa strony | Częściowe | Kandydat ma zrzuty projektów i akcje otwarcia demo. Chromium i Firefox przeszły CI. Pozostają próby końcowego podglądu i publicznej strony na różnych urządzeniach. |
 | Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
 
 #### Zbudować portfolio z istniejących prototypów
 
-**Implementacja · W toku · 20% · trudność 4/5 · 14–24 h**
+**Implementacja · Gotowe · 100% · trudność 4/5 · 0–0 h**
 
-October 3 clean source contains integrated Portfolio.html and reference explorations. Port existing PL/EN/themes/filters/hash details to Vite/React with local locked dependencies; remove runtime Babel/CDN development React/debug UI. Preserve design; no backend/Coolify.
+The Vite/React conversion with local dependencies is merged in PR #1. Main has the static build, routes, tests and a Pages workflow. The December 29 check confirmed the separate three-demo candidate and its green Quality check.
 
 #### Dodać testy buildu, dostępności i przeglądarki
 
-**Jakość · Planowane · 0% · trudność 3/5 · 6–10 h**
+**Jakość · W toku · 0% · trudność 3/5 · 6–10 h**
 
-No package/build/tests at reviewed source. Add reproducible build and real browser checks for keyboard/mobile/reduced-motion/language/themes/filter/deep-link/unknown-route behavior before release.
+Portfolio PR #3 passed Quality with lint, tests, build, Chromium and Firefox. Review the final project selection, previews, demo links, keyboard/mobile and production behavior before publishing.
 
 #### Dodać Quality, ruleset i environment Pages
 
@@ -171,19 +171,19 @@ Add PR Quality, protected main and protected production for trusted artifact pro
 
 **Dokumentacja · W toku · 20% · trudność 3/5 · 2–4 h**
 
-No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content.
+No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content. The Smakosz case study is merged in PR #2. PR #3 prepares the first three case-study/demo entries and previews. Review the final content and consider an Inventory case study.
 
 #### Wdrożyć preview i produkcję Cloudflare Pages
 
-**Wdrożenie · Planowane · 0% · trudność 4/5 · 4–7 h**
+**Wdrożenie · W toku · 0% · trudność 4/5 · 4–7 h**
 
-Prepare Pages Direct Upload CI: one tested artifact with source SHA/checksum to preview and protected production. October 3 project-metadata read failed authentication, so current Pages project state is unknown, not absent. Target, October 25, 2026: Static pages do not require Turnstile. Any future contact form must add widget plus backend Siteverify, submission quotas and negative/public acceptance before publication. This condition does not add a form or backend to the current static portfolio scope. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update.
+The GitHub workflow builds a revision-stamped artifact and enables publishing only on manual main workflow dispatch to production. Candidate Quality passed and publish was skipped as designed. Pages domain, accepted production credential scope and live release remain open.
 
 #### Naprawić domenę, TLS i rollback
 
 **Wdrożenie · W toku · 15% · trudność 3/5 · 2–4 h**
 
-Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change.
+Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change. On December 29 the public apex did not resolve and www returned HTTP 530. Configure HTTPS and the intended redirect as part of the production launch.
 
 #### Dodać monitoring dostępności i wdrożeń
 

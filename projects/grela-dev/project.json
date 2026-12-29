@@ -32,22 +32,22 @@
   "hosting": {
     "target": "static-pages",
     "url": "https://grela.dev",
-    "deploymentState": "degraded"
+    "deploymentState": "not-started"
   },
   "status": "active",
   "progress": {
-    "implementation": 20,
+    "implementation": 100,
     "quality": 0,
     "documentation": 13,
     "delivery": 5,
-    "overall": 11
+    "overall": 43
   },
   "complexity": 4,
   "forecast": {
-    "remainingHoursMin": 35,
-    "remainingHoursMax": 62,
-    "remainingDaysMin": 4.5,
-    "remainingDaysMax": 7.75,
+    "remainingHoursMin": 21,
+    "remainingHoursMax": 38,
+    "remainingDaysMin": 2.75,
+    "remainingDaysMax": 4.75,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
     "earliest": "2026-10-08",
@@ -55,19 +55,19 @@
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-10-03",
+    "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "2b3e09330e50e6c291e5696a97ec8430d1ef2935",
-    "sourceState": "Clean source reviewed October 3; integrated Portfolio.html selected over auxiliary prototypes. No production application implementation performed by coordinator. October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate."
+    "sourceRevision": "3643680c2e766448af213acaa48c90c743ec0121",
+    "sourceState": "December 29 review of the merged Vite source and open PR #3 with passing Quality. The remaining work is final content and release acceptance; unrevised task estimates keep their previous basis."
   },
   "focus": {
     "current": {
-      "en": "Gemini may start: Inventory corrective review accepted October 7. Port the existing Portfolio.html design into Vite/React.",
-      "pl": "Gemini może zacząć: przegląd poprawek Inventory przyjęty 7 października. Przenieść obecny Portfolio.html do Vite/React."
+      "en": "The static Vite/React site is built. PR #3 passed CI and shows MovieRAG, NetFilmx and Smakosz in its candidate.",
+      "pl": "Statyczna strona Vite/React jest zbudowana. Kandydat w PR #3 przeszedł CI i pokazuje MovieRAG, NetFilmx oraz Smakosza."
     },
     "next": {
-      "en": "Local compiled assets, browser/accessibility tests, qualified Pages artifact preview and protected production.",
-      "pl": "Lokalne skompilowane assety, browser/accessibility i kwalifikowany artefakt Pages z chronioną produkcją."
+      "en": "Review the final selection, add or queue the Inventory case study, then accept the Pages preview and publish the site with its domain and uptime monitor.",
+      "pl": "Odebrać ostateczną listę projektów, przygotować lub zaplanować case study Inventory, a potem odebrać podgląd Pages i opublikować stronę z domeną oraz monitorem."
     }
   },
   "tasks": [
@@ -78,15 +78,15 @@
         "pl": "Zbudować portfolio z istniejących prototypów"
       },
       "dimension": "implementation",
-      "status": "in-progress",
-      "completion": 20,
+      "status": "done",
+      "completion": 100,
       "weight": 4,
       "difficulty": 4,
-      "hoursMin": 14,
-      "hoursMax": 24,
-      "daysMin": 1.75,
-      "daysMax": 3.0,
-      "evidence": "October 3 clean source contains integrated Portfolio.html and reference explorations. Port existing PL/EN/themes/filters/hash details to Vite/React with local locked dependencies; remove runtime Babel/CDN development React/debug UI. Preserve design; no backend/Coolify."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "The Vite/React conversion with local dependencies is merged in PR #1. Main has the static build, routes, tests and a Pages workflow. The December 29 check confirmed the separate three-demo candidate and its green Quality check."
     },
     {
       "id": "portfolio-quality",
@@ -95,7 +95,7 @@
         "pl": "Dodać testy buildu, dostępności i przeglądarki"
       },
       "dimension": "quality",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 2,
       "difficulty": 3,
@@ -103,7 +103,7 @@
       "hoursMax": 10,
       "daysMin": 0.75,
       "daysMax": 1.25,
-      "evidence": "No package/build/tests at reviewed source. Add reproducible build and real browser checks for keyboard/mobile/reduced-motion/language/themes/filter/deep-link/unknown-route behavior before release."
+      "evidence": "Portfolio PR #3 passed Quality with lint, tests, build, Chromium and Firefox. Review the final project selection, previews, demo links, keyboard/mobile and production behavior before publishing."
     },
     {
       "id": "repository-governance",
@@ -137,7 +137,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content."
+      "evidence": "No maintained production README/license/content process in reviewed source. Verify asset/third-party licenses and operator biography/CV links; document build/deploy/rollback without invented content. The Smakosz case study is merged in PR #2. PR #3 prepares the first three case-study/demo entries and previews. Review the final content and consider an Inventory case study."
     },
     {
       "id": "cloudflare-pages",
@@ -146,7 +146,7 @@
         "pl": "Wdrożyć preview i produkcję Cloudflare Pages"
       },
       "dimension": "delivery",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 3,
       "difficulty": 4,
@@ -154,7 +154,7 @@
       "hoursMax": 7,
       "daysMin": 0.5,
       "daysMax": 1.0,
-      "evidence": "Prepare Pages Direct Upload CI: one tested artifact with source SHA/checksum to preview and protected production. October 3 project-metadata read failed authentication, so current Pages project state is unknown, not absent. Target, October 25, 2026: Static pages do not require Turnstile. Any future contact form must add widget plus backend Siteverify, submission quotas and negative/public acceptance before publication. This condition does not add a form or backend to the current static portfolio scope. See docs/anti-bot-standard.md. Existing effort/progress estimates are historical; no re-estimation or implementation credit in this update."
+      "evidence": "The GitHub workflow builds a revision-stamped artifact and enables publishing only on manual main workflow dispatch to production. Candidate Quality passed and publish was skipped as designed. Pages domain, accepted production credential scope and live release remain open."
     },
     {
       "id": "domain-tls",
@@ -171,7 +171,7 @@
       "hoursMax": 4,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change."
+      "evidence": "Historical August 25 HTTP 525 remains dated history. October 3 selected DNS readback does not establish a working Pages site. Coordinate domain binding/TLS/rollback and preserve existing mail records; no VPS ingress change. On December 29 the public apex did not resolve and www returned HTTP 530. Configure HTTPS and the intended redirect as part of the production launch."
     },
     {
       "id": "static-observability",
@@ -226,10 +226,10 @@
     }
   ],
   "verification": {
-    "worktree": "Clean 2b3e093 reviewed October 3; integrated Portfolio.html is the selected base.",
-    "tests": "No reproducible package/build/tests yet; existing design behavior is not browser/accessibility acceptance.",
-    "ci": "No implementation or deploy pipeline was introduced in this coordination task. Qualified static artifact Quality/preview/production is the assigned next work.",
-    "production": "Pages project metadata remains unknown after October 3 authentication failure. No new portfolio deployment accepted; August 25 HTTP 525 is historical evidence."
+    "worktree": "Reviewed merged Vite source and open PR #3 at 3643680. The candidate adds captured previews and opens demos in a new tab.",
+    "tests": "Candidate Quality reports lint, Vitest, static build and Chromium and Firefox browser checks passing. Final release checks remain open.",
+    "ci": "Quality builds and uploads a revision-stamped static artifact. Main workflow dispatch runs the production Pages upload and checks the published revision.",
+    "production": "No public launch was accepted. On December 29 the apex had no working resolution and www returned HTTP 530."
   },
   "media": {
     "screenshot": "assets/screenshots/grela-dev.png",
@@ -264,18 +264,19 @@
     }
   ],
   "audit": {
-    "date": "2026-10-07",
+    "date": "2026-12-29",
     "sources": [
       "Local clean source 2b3e093 and Portfolio.html/reference files, October 3",
       "Read-only selected Cloudflare DNS and failed Pages metadata query, October 3",
       "Operator approved Gemini portfolio assignment after Inventory corrections, October 3",
       "October 7 Inventory corrective acceptance unblocks the previously assigned portfolio work; portfolio source/Pages observations retain October 3 dates",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
-      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates."
+      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
+      "December 29 apex and www checks; merged Vite foundation PR #1 and verified candidate status https://github.com/SzczepanGrela/grela-dev/pull/3"
     ],
     "notes": {
-      "en": "Next bounded Gemini task is static portfolio engineering, preserving the current design. Use Vite/React, compile JSX, locked local assets and real responsive/browser tests. Read-only Cloudflare access cannot currently enumerate Pages; operator configuration follows a concrete candidate. No backend, application limiter or Coolify deployment is planned. Inventory corrective review was accepted October 7; Gemini may begin. Portfolio source/Pages evidence remains dated October 3; no new implementation is claimed. Delivery timing depends on candidate and operator availability. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.",
-      "pl": "Następne ograniczone zadanie Gemini to engineering statycznego portfolio z zachowaniem designu. Vite/React, kompilacja JSX, lokalne assety/lock i rzeczywiste testy responsive/browser. Odczyt Pages jest obecnie niedostępny; operator konfiguruje po przygotowaniu kandydata. Nie planujemy backendu, limitera aplikacyjnego ani Coolify. Przegląd poprawek Inventory przyjęto 7 października; Gemini może zacząć. Dowody źródeł/Pages pozostają z 3 października; nie deklarujemy nowej implementacji. Termin wdrożenia zależy od kandydata i operatora. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo."
+      "en": "Next bounded Gemini task is static portfolio engineering, preserving the current design. Use Vite/React, compile JSX, locked local assets and real responsive/browser tests. Read-only Cloudflare access cannot currently enumerate Pages; operator configuration follows a concrete candidate. No backend, application limiter or Coolify deployment is planned. Inventory corrective review was accepted October 7; Gemini may begin. Portfolio source/Pages evidence remains dated October 3; no new implementation is claimed. Delivery timing depends on candidate and operator availability. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. The built static site and passing candidate CI supersede the October prototype-only status. Public domain and launch are pending.",
+      "pl": "Następne ograniczone zadanie Gemini to engineering statycznego portfolio z zachowaniem designu. Vite/React, kompilacja JSX, lokalne assety/lock i rzeczywiste testy responsive/browser. Odczyt Pages jest obecnie niedostępny; operator konfiguruje po przygotowaniu kandydata. Nie planujemy backendu, limitera aplikacyjnego ani Coolify. Przegląd poprawek Inventory przyjęto 7 października; Gemini może zacząć. Dowody źródeł/Pages pozostają z 3 października; nie deklarujemy nowej implementacji. Termin wdrożenia zależy od kandydata i operatora. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Zbudowana strona statyczna i zielone CI kandydata zastępują październikowy status prototypu. Otwarte są domena i publikacja."
     }
   },
   "compliance": {
@@ -285,22 +286,21 @@
     "controls": [
       {
         "id": "governance",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "Production build/main/environment governance remains to implement; previous GitHub observations retain their dates. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates.",
-          "pl": "Build/main/environment wymagają implementacji; stare obserwacje GitHuba zachowują datę. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty."
+          "en": "GitHub has a production environment. The December 29 main branch readback found no enforced branch rules. Complete governance before the production launch.",
+          "pl": "GitHub ma środowisko production. Odczyt z 29 grudnia nie wykazał egzekwowanych reguł main. Uzupełnić ochronę repozytorium przed publikacją."
         },
         "taskIds": [
-          "repository-governance",
-          "repository-hygiene"
+          "repository-governance"
         ]
       },
       {
         "id": "quality-ci",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "Reviewed source has no build package/tests/workflow; add qualified static and browser checks.",
-          "pl": "Źródło nie ma package/build/testów/workflow; dodać bramki static/browser."
+          "en": "The candidate Quality job passed lint, unit, build and browser tests. Final release qualification is pending.",
+          "pl": "Quality kandydata obejmuje zaliczony lint, testy, build i przeglądarki. Pozostaje odbiór końcowego wydania."
         },
         "taskIds": [
           "portfolio-quality"
@@ -308,10 +308,10 @@
       },
       {
         "id": "immutable-release",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "The required complete implementation was not found in the audited grela dev source.",
-          "pl": "W audytowanym źródle projektu grela dev nie znaleziono wymaganej kompletnej implementacji."
+          "en": "The Pages workflow publishes the artifact built and checked by the same run and verifies its revision. Its production path is awaiting acceptance.",
+          "pl": "Workflow Pages publikuje artefakt zbudowany i sprawdzony w tym samym przebiegu oraz weryfikuje rewizję. Ścieżka produkcyjna czeka na odbiór."
         },
         "taskIds": [
           "cloudflare-pages"
@@ -415,13 +415,14 @@
       },
       {
         "id": "web-experience",
-        "status": "unverified",
+        "status": "partial",
         "evidence": {
-          "en": "Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review.",
-          "pl": "Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3."
+          "en": "The candidate has preview images and explicit demo actions. Chromium and Firefox passed CI. Finish cross-device checks on the final preview and the public site.",
+          "pl": "Kandydat ma zrzuty projektów i akcje otwarcia demo. Chromium i Firefox przeszły CI. Pozostają próby końcowego podglądu i publicznej strony na różnych urządzeniach."
         },
         "taskIds": [
-          "portfolio-quality"
+          "portfolio-quality",
+          "web-identity"
         ]
       },
       {

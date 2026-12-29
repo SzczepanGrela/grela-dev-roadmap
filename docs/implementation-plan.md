@@ -10,15 +10,29 @@
 
 ## Stan wdrożeń i najbliższa kolejka
 
-**Kolejka odbioru jakości portfolio, 21 grudnia 2026.** Najpierw uzupełniamy
-zewnętrzne monitorowanie opublikowanych projektów w jednym panelu. Następnie
-odbieramy jakość Smakosza, MovieRAG, NetFilmx i Inventory zgodnie z checklistą
-stron. Redesign frontendu Tic-Tac-Toe prowadzi właściciel. Techniczne wymagania
-publikacji i monitoringu dotyczą również tego projektu. Portfolio `grela.dev`
-publikujemy po odbiorze wybranych demonstracji i case studies. Oceny bez
-nowych dowodów zachowują poprzedni zakres, a nowe kontrole czekają na odbiór.
+**Kolejka publikacji portfolio, 29 grudnia 2026.** Publiczne adresy pięciu
+dem i publicznej roadmapy odpowiedziały kodem 200. Każdy projekt zachowuje
+własny zakres odbioru. Pojedynczy odczyt HTTP potwierdza dostępność w chwili próby.
+
+| Projekt | Odbiór i następny krok |
+| --- | --- |
+| [Inventory](../projects/inventory-generator/report.md) | 100% w obecnym zakresie. Eksport, informacja o prywatności, limity, retencja logów i monitoring odebrane. Przygotować case study i rozważyć dołączenie Inventory do pierwszej listy projektów. |
+| [Smakosz](../projects/smakosz-web-app/report.md) | Demo produkcyjne po polishu. Zaktualizowana prywatność z kontaktem oraz zasadami przechowywania danych potwierdzona na produkcji. Szersze prace repozytorium i utrzymania zachowują swój zakres. |
+| [MovieRAG](../projects/movie-rag/report.md) | Wyszukiwanie i szczegóły filmów są publiczne, a właściciel przeniósł uptime do Better Stack i usunął monitor UptimeRobot. Przy odbiorze prezentacji sprawdzić dostępność materiałów obsady, widok mobilny i prywatność. |
+| [NetFilmx](../projects/netfilmx-movie-catalog/report.md) | Katalog dziewięciu filmów i zwykłe odtwarzanie odebrane. Otwarte są testy na fizycznych urządzeniach, synchronizacja napisów Sintel i potwierdzenie monitora. Chroniony automatyczny deploy i zgodny rollback mają własny odbiór. |
+| [Tic-Tac-Toe](../projects/tic-tac-toe-ai/report.md) | Publiczne demo działa. Redesign prowadzi właściciel, a odbiór po redesignie pozostaje osobny. |
+| [`grela.dev`](../projects/grela-dev/report.md) | Otwarty [PR #3](https://github.com/SzczepanGrela/grela-dev/pull/3) z zielonym CI prezentuje MovieRAG, NetFilmx i Smakosza. Ustalić pierwszą listę projektów, przejść case studies i przyciski demo na telefonie oraz desktopie, potem odebrać artefakt i opublikować stronę. CV i aktualizacja profili zawodowych po publikacji. |
+
+**Jedna lista dostępności.** Better Stack obejmuje już Smakosza, Tic-Tac-Toe,
+Inventory i MovieRAG według odbiorów. Potwierdzić monitor NetFilmx i publicznej
+roadmapy oraz dodać `grela.dev` po publikacji. W README publicznych dem dodać
+dynamiczny **badge Better Stack v1** po potwierdzeniu właściwego monitora.
+Zadanie pozostaje otwarte dla repozytoriów bez zweryfikowanego badge'a.
 
 ### Wcześniejsze checkpointy
+
+Poniższe wyniki i kolejki opisują stan w podanych datach. Bieżące odbiory
+i pozostałe działania są zebrane w tabeli powyżej i w kartach projektów.
 
 **Aktualna kolejka, 29 października:** [wydana poprawka SDK i oczekujący test człowieka](2026-10-29-netfilmx-cutover-followup.md).
 Kwalifikowany main 9f67ed88/17a0fcea jest wdrożony i healthy; Invisible, prywatny R2,

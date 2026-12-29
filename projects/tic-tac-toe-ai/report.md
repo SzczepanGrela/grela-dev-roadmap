@@ -1,8 +1,8 @@
 # Tic-Tac-Toe AI — status report / raport stanu
 
-Audit date / data audytu: **2026-09-29**<br>
-Estimated completion / szacowane ukończenie: **89%**<br>
-Forecast / prognoza: **2026-10-08–2026-11-02**, 11–21 h, low confidence / pewność: low
+Audit date / data audytu: **2026-12-29**<br>
+Estimated completion / szacowane ukończenie: **91%**<br>
+Forecast / prognoza: **2026-10-08–2026-11-02**, 9–17 h, low confidence / pewność: low
 
 > This report is synchronized from `project.json` and the versioned delivery-control catalog. / Raport jest synchronizowany z `project.json` i wersjonowanym katalogiem kontroli wdrożeniowych.
 
@@ -12,7 +12,7 @@ Forecast / prognoza: **2026-10-08–2026-11-02**, 11–21 h, low confidence / pe
 
 Browser game with 3×3, 5×5 and 9×9 boards, local and agent play, and streamed series. MCTS supports 5×5; the optional Jev provider remains disabled pending its final evaluation and activation decision. Training modules remain in the repository.
 
-September 29 closes the documentation and scoped rolling-budget decision. TTT is a reusable delivery example with named exceptions; same-location edge isolation, hardening, monitoring and final Jev activation remain separate. Dates and scope are preserved; no full-server audit is implied. Other project audits retain their own dates. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.
+September 29 closes the documentation and scoped rolling-budget decision. TTT is a reusable delivery example with named exceptions; same-location edge isolation, hardening, monitoring and final Jev activation remain separate. Dates and scope are preserved; no full-server audit is implied. Other project audits retain their own dates. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. The December 29 reconciliation closes the previously verified September Jev activation task. The portfolio redesign remains owner-led; current monitoring evidence applies to availability.
 
 ### Audit evidence
 
@@ -39,7 +39,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Readiness and preflight | Complete | Image probe, managed candidate-health gate and rejected-candidate test accepted; stable preflight and full post-promotion smoke are separate. Optional provider failure does not fail local readiness. |
 | Managed release and recovery | Complete | Managed rolling and automatic restoration of the previous attested digest after forced public revision failure passed September 16–17. A September 28 public MCTS series also completed across old-container SIGTERM. No claim of blue-green slots. October 20: downtime is allowed during migration/bootstrap; final managed release/recovery requirements remain. Existing status is not a new runtime acceptance. |
 | Coordination and retention | Complete | Per-production serialization and two-container capacity acceptance passed September 17; app-scoped retention preserves rollback. September 29 operator decision: accept process-local request buckets for one normal process and brief managed-rolling overlap. No shared counter installed. Revisit before permanent replicas, multiple workers, strict quotas or measured overload; Jev paid accounting remains durable and separate. |
-| Observability | Missing | The required complete implementation was not found in the audited tic tac toe ai source. |
+| Observability | Partial | Shared monitoring and Better Stack covered public uptime in December. Remaining technical diagnostics and alerts are tracked separately. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
 | Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
 | Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
@@ -90,9 +90,9 @@ September 16–17: candidate health, failed-smoke rollback, serialization and ov
 
 #### Add 429, latency and deployment metrics
 
-**Delivery · Planned · 0% · difficulty 3/5 · 3–5 h**
+**Delivery · In progress · 0% · difficulty 3/5 · 3–5 h**
 
-No central metrics or alerts cover rate rejections, AI saturation and rollback failures. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA.
+The shared Grafana and Prometheus dashboard and independent Better Stack monitor cover the public demo. Technical metrics and alerts for rate rejection, saturation, release and backup failure retain their scope.
 
 #### Automate promotion of the CI-tested digest
 
@@ -108,9 +108,9 @@ September 11 operator readback confirms non-root, cap-drop ALL, init, CPU/RAM li
 
 #### Finish Jev evaluation and decide activation
 
-**Implementation · Blocked · 85% · difficulty 3/5 · 2–4 h**
+**Implementation · Done · 100% · difficulty 3/5 · 0–0 h**
 
-Adapter, durable spending ledger, backups and isolated restore accepted; all variants through 9×9 K=8 evaluated. K=9 waits for the October UTC evaluation allowance. Public activation is a separate decision; Jev remains disabled. No extra paid evaluation is part of dependency maintenance.
+September 29 final K=9 results, public experimental activation and sampled human play, an incremental series and replay passed. Accounting persisted across the redeploy. See https://github.com/SzczepanGrela/tic-tac-toe-ai/pull/44. This acceptance applies to the bounded September checks.
 
 #### Clean tracked files and review history and neutral branch names
 
@@ -134,7 +134,7 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Gra przeglądarkowa z planszami 3×3, 5×5 i 9×9, grą lokalną i agentami oraz przyrostowymi seriami. MCTS obsługuje 5×5; opcjonalny Jev pozostaje wyłączony do zakończenia oceny i decyzji o aktywacji. Moduły treningowe pozostają w repozytorium.
 
-29 września domknięto porządkowanie dokumentacji i decyzję o limitach podczas rolling update. TTT jest wzorcem wdrożenia z jawnymi wyjątkami; izolacja edge w jednym centrum, hardening, monitoring i końcowa aktywacja Jev pozostają osobno. Zachowano daty i zakres dowodów; nie wykonano pełnego audytu serwera. Pozostałe projekty zachowują własne daty audytu. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo.
+29 września domknięto porządkowanie dokumentacji i decyzję o limitach podczas rolling update. TTT jest wzorcem wdrożenia z jawnymi wyjątkami; izolacja edge w jednym centrum, hardening, monitoring i końcowa aktywacja Jev pozostają osobno. Zachowano daty i zakres dowodów; nie wykonano pełnego audytu serwera. Pozostałe projekty zachowują własne daty audytu. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 29 grudnia zamyka potwierdzoną we wrześniu aktywację Jev. Redesign do portfolio prowadzi właściciel. Aktualne dowody dotyczą monitorowania dostępności.
 
 ### Dowody audytu
 
@@ -161,7 +161,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Readiness i preflight | Gotowe | Probe obrazu, bramka zdrowia kandydata i test odrzucenia odebrane; stabilny preflight oddzielono od pełnego smoke po promocji. Awaria opcjonalnego dostawcy nie wyłącza gotowości lokalnej gry. |
 | Zarządzane wydanie i odzyskiwanie | Gotowe | Zarządzany rolling i przywrócenie poprzedniego atestowanego digestu po wymuszonym błędzie publicznej rewizji przeszły 16–17 września. 28 września publiczna seria MCTS zakończyła się również po SIGTERM starego kontenera. Nie deklarujemy slotów blue-green. 20 października: przerwa dozwolona na migrację/bootstrap; docelowe wymagania wdrożeń/odzyskiwania pozostają. Status nie oznacza nowego odbioru runtime. |
 | Koordynacja i retencja | Gotowe | Serializacja production i odbiór pojemności dla dwóch kontenerów przeszły 17 września; retencja aplikacji zachowuje rollback. Decyzja operatora z 29 września: akceptujemy lokalne liczniki żądań dla jednego procesu i krótkiego overlap podczas rolling update. Nie wdrożono wspólnego licznika. Wrócić do decyzji przed stałymi replikami, wieloma workerami, ścisłymi kwotami lub przy przeciążeniu; trwały budżet płatnego Jev pozostaje osobny. |
-| Obserwowalność | Brak | W audytowanym źródle projektu tic tac toe ai nie znaleziono wymaganej kompletnej implementacji. |
+| Obserwowalność | Częściowe | W grudniu wspólny monitoring i Better Stack obejmowały dostępność publiczną. Pozostałe metryki i alerty techniczne są osobno zaplanowane. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
 | Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
 | Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
@@ -212,9 +212,9 @@ September 16–17: candidate health, failed-smoke rollback, serialization and ov
 
 #### Dodać metryki 429, opóźnień i wdrożeń
 
-**Wdrożenie · Planowane · 0% · trudność 3/5 · 3–5 h**
+**Wdrożenie · W toku · 0% · trudność 3/5 · 3–5 h**
 
-No central metrics or alerts cover rate rejections, AI saturation and rollback failures. Final-operation backup-failure visibility remains applicable to protected datasets; no numeric uptime SLA.
+The shared Grafana and Prometheus dashboard and independent Better Stack monitor cover the public demo. Technical metrics and alerts for rate rejection, saturation, release and backup failure retain their scope.
 
 #### Zautomatyzować promocję digestu sprawdzonego w CI
 
@@ -230,9 +230,9 @@ September 11 operator readback confirms non-root, cap-drop ALL, init, CPU/RAM li
 
 #### Zakończyć ocenę Jev i zdecydować o aktywacji
 
-**Implementacja · Zablokowane · 85% · trudność 3/5 · 2–4 h**
+**Implementacja · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-Adapter, durable spending ledger, backups and isolated restore accepted; all variants through 9×9 K=8 evaluated. K=9 waits for the October UTC evaluation allowance. Public activation is a separate decision; Jev remains disabled. No extra paid evaluation is part of dependency maintenance.
+September 29 final K=9 results, public experimental activation and sampled human play, an incremental series and replay passed. Accounting persisted across the redeploy. See https://github.com/SzczepanGrela/tic-tac-toe-ai/pull/44. This acceptance applies to the bounded September checks.
 
 #### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
 

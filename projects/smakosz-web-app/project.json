@@ -59,19 +59,19 @@
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-08-25",
+    "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "7d75ca159441b6f5f9f335b84f8fbe27361c8fcc",
-    "sourceState": "clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate."
+    "sourceRevision": "60e4a934336635716535a585f430619ab21e4f14",
+    "sourceState": "The scoped December review includes main protection, demo polish, component releases and the public privacy page. Remaining estimates concern wider tasks."
   },
   "focus": {
     "current": {
-      "en": "Complete the privacy details and verify the revised transactional email in an inbox.",
-      "pl": "Uzupełnić informacje o prywatności i sprawdzić nowy wygląd maila transakcyjnego w skrzynce."
+      "en": "The demo, search and account flows are live. The revised privacy page was verified on December 29.",
+      "pl": "Demo, wyszukiwanie i funkcje konta są dostępne. Zaktualizowaną informację o prywatności potwierdzono 29 grudnia."
     },
     "next": {
-      "en": "Complete the privacy details and align the portfolio case study with the deployed demo.",
-      "pl": "Uzupełnić informacje o prywatności i dopasować opis projektu w portfolio do wdrożonego demo."
+      "en": "Use the accepted demo and current case study for the portfolio. Keep repository hygiene and broader delivery work tracked separately.",
+      "pl": "Wykorzystać odebrane demo i aktualne case study w portfolio. Zachować osobną listę prac nad repozytorium i wdrożeniami."
     }
   },
   "tasks": [
@@ -141,7 +141,7 @@
       "hoursMax": 8,
       "daysMin": 0.75,
       "daysMax": 1,
-      "evidence": "GitHub reports no recognized license and the public operational architecture remains incomplete. December 21 found placeholder legal copy in the live demo. PR #17 supplies deployment-specific data-use information and demo rules. Controller contact and deployed retention details remain open."
+      "evidence": "The December demo rules and privacy page are live. PR #21 describes controller contact, search storage, account deletion, expired codes and sessions: https://github.com/SzczepanGrela/SmakoszWebApp/pull/21. Public Chromium verified the revised page at 390 px on December 29. Wider project documentation and licensing review remain open."
     },
     {
       "id": "email-smtp",
@@ -192,7 +192,7 @@
       "hoursMax": 24,
       "daysMin": 1.75,
       "daysMax": 3,
-      "evidence": "Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance."
+      "evidence": "Current workflows use moving configuration and require immutable manifests, migration gates and real rollback. October 20 clarification: migration/first routing may use downtime; final scope includes health-gated rolling, functional smoke, scoped rollback and necessary-data backups/recovery. Stable ID and historical progress/effort retained; no new live acceptance. December 21 CI published versioned client, API and orchestrator images and Coolify promoted them separately with exact-digest and public smoke verification. Isolated failed-image alert and scoped client rollback passed. Wider release automation remains open."
     },
     {
       "id": "domain-migration",
@@ -250,7 +250,7 @@
     "worktree": "clean public main shallow clone",
     "tests": "August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 local polish candidate passed 531 unit, 135 client and 180 PostgreSQL integration tests. Chromium verified native Enter submission and the catalogue path using local API fixtures.",
     "ci": "August 25 baseline. Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists. December 21 main ruleset requires pull requests and unit, client and integration checks.",
-    "production": "August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame."
+    "production": "August 25 baseline. smakosz.grela.dev did not resolve; running Smakosz containers were previously verified on the VPS under another/current address. December 17–21 verified the Coolify production environment, HTTPS catalogue and account delivery on smakosz.grela.dev. December 21 browser baseline exercised the catalogue at 390 px and 1440 px. Portal polish from 4c09fa81974a827939b8bc59d15d941a60261a80 is active. The client includes the verified stylesheet follow-up d97cb7548dd5dd6801e1f68388657ca1551a804f. The public mobile smoke passed search, dish and restaurant navigation, HTTP 404, privacy, CSP and the Turnstile frame. December 29 public Chromium at 390 px confirmed the updated privacy page, controller contact, guest search disclosure and account deletion information."
   },
   "media": {
     "screenshot": "assets/screenshots/smakosz-web-app.png",
@@ -301,7 +301,7 @@
     }
   ],
   "audit": {
-    "date": "2026-12-21",
+    "date": "2026-12-29",
     "sources": [
       "audited source tree and git status",
       "GitHub repository, Actions, rulesets and environments API",
@@ -310,11 +310,12 @@
       "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
       "December production SMTP, domain and monitoring acceptance records",
       "December 21 GitHub main branch rules readback and https://github.com/SzczepanGrela/SmakoszWebApp/pull/17",
-      "December 21 production verification for PR #17 and stylesheet follow-up https://github.com/SzczepanGrela/SmakoszWebApp/pull/18; client published in https://github.com/SzczepanGrela/SmakoszWebApp/actions/runs/50845941108"
+      "December 21 production verification for PR #17 and stylesheet follow-up https://github.com/SzczepanGrela/SmakoszWebApp/pull/18; client published in https://github.com/SzczepanGrela/SmakoszWebApp/actions/runs/50845941108",
+      "December 29 public privacy page in Chromium and main branch protection readback; privacy PR https://github.com/SzczepanGrela/SmakoszWebApp/pull/21"
     ],
     "notes": {
-      "en": "The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis.",
-      "pl": "Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę."
+      "en": "The project is technically mature, but public documentation, canonical hosting metadata, release integrity and ownership of the existing observability stack require work. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 21 reconciled production domain, mail, shared monitoring and the protected main readback. The remaining estimates retain their previous planning basis. The December 29 review confirmed the updated privacy page in production. December client polish also added the attributed demo hero and browser share fallback in PRs #19 and #20.",
+      "pl": "Projekt jest technicznie dojrzały, ale dokumentacja, metadane hostingu, spójność wydań i odpowiedzialność za istniejący stack obserwowalności wymagają pracy. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. Przegląd z 21 grudnia uzgodnił stan domeny, poczty, wspólnego monitoringu i ochrony main. Pozostałe szacunki zachowują wcześniejszą podstawę. Przegląd z 29 grudnia potwierdził aktualną informację o prywatności na produkcji. Grudniowy polish klienta objął też przypisane zdjęcie na stronie demo i awaryjne udostępnianie linku w PR-ach #19 i #20."
     }
   },
   "compliance": {
@@ -338,11 +339,12 @@
         "id": "quality-ci",
         "status": "partial",
         "evidence": {
-          "en": "Both public CI/CD workflows succeeded at 7d75ca1; no ruleset or GitHub environment exists.",
-          "pl": "Quality CI istnieje, ale nie obejmuje całego bieżącego stanu lub części wymaganych kontroli v2."
+          "en": "On December 29 main still required PRs and status checks. The December 21 production release records CI for individual components. Complete the broader workflow and release checks.",
+          "pl": "29 grudnia main nadal wymagał PR-ów i kontroli CI. Odbiór z 21 grudnia dokumentuje CI osobnych komponentów. Pozostaje szerszy odbiór workflow i wydań."
         },
         "taskIds": [
-          "distributed-quality"
+          "distributed-quality",
+          "cicd-repair"
         ]
       },
       {
@@ -462,14 +464,12 @@
       },
       {
         "id": "web-privacy-content",
-        "status": "partial",
+        "status": "complete",
         "evidence": {
-          "en": "The public demo replaces placeholder text in the demo with factual data-use notes and demo rules. Controller contact, retention and remaining public content checks are still open.",
-          "pl": "Publiczne demo zastępuje tekst zastępczy w demie informacją o danych i zasadach demo. Pozostają kontakt do administratora, retencja i pozostałe sprawdzenia treści publicznych."
+          "en": "The running demo explains account actions, guest search storage, retention behavior and infrastructure providers. Production Chromium verified the controller contact and data-use copy at 390 px on December 29. PR #21 records the earlier retention-job readback.",
+          "pl": "Działające demo opisuje czynności na koncie, zapisywanie zapytań gości, retencję i dostawców. 29 grudnia Chromium przy 390 px potwierdził kontakt do administratora i informacje o danych. PR #21 dokumentuje wcześniejszy odczyt zadań retencji."
         },
-        "taskIds": [
-          "public-documentation"
-        ]
+        "taskIds": []
       }
     ]
   }

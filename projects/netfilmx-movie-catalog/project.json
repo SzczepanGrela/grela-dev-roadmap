@@ -59,15 +59,15 @@
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-10-16",
+    "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "a357fd455d217cf873d8b3b0b8bdc8d341a737af",
-    "sourceState": "October 17 bounded review of clean HLS candidate a357fd4 and matching draft PR #1. This source/evidence update does not re-estimate effort: October 16 UI/mobile/credits 16–32 h and earlier task ranges/calendar retain their dates and low confidence. Candidate is not production. October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate. October 27: only the completed repository-governance task is removed from remaining work (2–3 h); aggregate scores/totals are recalculated. Other per-task estimates and calendar dates remain historical, not a current delivery promise."
+    "sourceRevision": "3b23836169a1d611a0b716598cc7ca895a734b4a",
+    "sourceState": "December evidence covers the public nine-film release, sampled UI and ordinary playback, and backup execution. Wider task estimates keep their previous basis."
   },
   "focus": {
     "current": {
-      "en": "December 22: production 69155c0 includes patched .NET dependencies and film details that fit at 320 px. Tears of Steel navigation and bilingual credits passed in Chromium and Firefox. The scheduled encrypted backup succeeded on the host and off-site. December 5 isolated restore and November 23 playback acceptance remain recorded.",
-      "pl": "22 grudnia: produkcja 69155c0 zawiera poprawki bezpieczeństwa .NET i widok filmu mieszczący się przy 320 px. Ścieżka Tears of Steel i dwujęzyczna atrybucja przeszły w Chromium i Firefoksie. Szyfrowana kopia z harmonogramu powstała na serwerze i poza nim. Zachowano dowody odtworzenia z 5 grudnia i odbioru odtwarzania z 23 listopada."
+      "en": "The live nine-film catalogue and playback were accepted within the recorded scope. A scheduled encrypted copy and earlier isolated restore passed.",
+      "pl": "Odebrano działający katalog dziewięciu filmów i zwykłe odtwarzanie w sprawdzonym zakresie. Przeszła zaplanowana szyfrowana kopia i wcześniejsze odtworzenie w izolacji."
     },
     "next": {
       "en": "Confirm the NetFilmx Better Stack monitor and physical-device playback. Verify Sintel subtitle timing separately. Complete protected CI deployment, rolling and rollback acceptance before enabling automatic deployment.",
@@ -349,7 +349,7 @@
     }
   ],
   "audit": {
-    "date": "2026-11-05",
+    "date": "2026-12-29",
     "sources": [
       "Draft PR #1 f4aca03ec70af427cd3da82912d88ea1b87aec20; coordinator subtitle source/results review October 15",
       "CI/CD https://github.com/SzczepanGrela/netfilmx-movie-catalog/actions/runs/38704058532 and Dependency audit 38704058491; head-bound logs inspected",
@@ -409,11 +409,12 @@
       "docs/2026-11-05-netfilmx-player-assets.md",
       "docs/2026-11-05-netfilmx-loading-overlay.md",
       "docs/2026-11-14-netfilmx-player-controls.md",
-      "docs/2026-11-16-netfilmx-credits-presentation.md"
+      "docs/2026-11-16-netfilmx-credits-presentation.md",
+      "December 29 public readiness HTTP 200; December catalogue release https://github.com/SzczepanGrela/netfilmx-movie-catalog/pull/13 and December 28 owner playback confirmation"
     ],
     "notes": {
-      "en": "2026-12-28: owner confirmed playback on 3b23836; public catalogue and license links passed on December 27. The playback result written as pending below is historical. October 29: SDK-corrected main 9f67ed88/digest 17a0fcea is deployed healthy; Invisible and private R2/Worker active, signing-key mount RO and catalogue retained. Source/main CI, provenance/SPDX/tree parity and public/negative smoke pass. Real production SDK initializes; headless 600010 rejection obtains no grant. Positive human Firefox playback is requested and pending, so protection is not accepted. See docs/2026-10-29-netfilmx-cutover-followup.md. Complete positive real-provider/human playback, seek/captions, valid-grant warm-cache denials and actual Workers Free CPU/quota checks. Do not repeat the deployed SDK correction or reopen R2. Admin deferred; uploads/transcoding and both CI flags false. Then accept actual CI caller/access/contract, compatible rolling/rollback and new PG/keys/configuration backup recovery before automatic promotion.",
-      "pl": "2026-12-28: właściciel potwierdził odtwarzanie na 3b23836. Publiczny katalog i licencje przeszły sprawdzenie 27 grudnia. Poniższy zapis o oczekiwaniu na próbę odtwarzania ma charakter historyczny. 29 października: poprawka SDK main 9f67ed88/digest 17a0fcea wdrożona healthy; Invisible i prywatny R2/Worker aktywne, mount klucza RO i katalog zachowane. CI PR/main, provenance/SPDX/zgodność drzewa i public/negative smoke przeszły. Produkcyjny SDK inicjalizuje się, ale headless jest odrzucany kodem 600010 bez grantu. Zlecony pozytywny test człowieka w Firefox oczekuje; ochrona nieodebrana. Zobacz docs/2026-10-29-netfilmx-cutover-followup.md. Odebrać pozytywny test dostawcy/człowieka, seek/napisy, odmowy na rozgrzanym cache i rzeczywiste limity Workers Free/CPU. Nie powtarzać wdrożonej poprawki SDK ani nie otwierać R2. Admin odłożony; uploads/transkodowanie i obie flagi CI false. Następnie odebrać rzeczywistego callera/dostęp/kontrakt CI, zgodny rolling/rollback i backup/odzyskiwanie nowego PG/kluczy/konfiguracji przed automatyczną promocją."
+      "en": "2026-12-28: owner confirmed playback on 3b23836; public catalogue and license links passed on December 27. The playback result written as pending below is historical. October 29: SDK-corrected main 9f67ed88/digest 17a0fcea is deployed healthy; Invisible and private R2/Worker active, signing-key mount RO and catalogue retained. Source/main CI, provenance/SPDX/tree parity and public/negative smoke pass. Real production SDK initializes; headless 600010 rejection obtains no grant. Positive human Firefox playback is requested and pending, so protection is not accepted. See docs/2026-10-29-netfilmx-cutover-followup.md. Complete positive real-provider/human playback, seek/captions, valid-grant warm-cache denials and actual Workers Free CPU/quota checks. Do not repeat the deployed SDK correction or reopen R2. Admin deferred; uploads/transcoding and both CI flags false. Then accept actual CI caller/access/contract, compatible rolling/rollback and new PG/keys/configuration backup recovery before automatic promotion. December 29 confirmed public readiness. Ordinary playback was accepted December 28; the device matrix and Sintel timing remain open.",
+      "pl": "2026-12-28: właściciel potwierdził odtwarzanie na 3b23836. Publiczny katalog i licencje przeszły sprawdzenie 27 grudnia. Poniższy zapis o oczekiwaniu na próbę odtwarzania ma charakter historyczny. 29 października: poprawka SDK main 9f67ed88/digest 17a0fcea wdrożona healthy; Invisible i prywatny R2/Worker aktywne, mount klucza RO i katalog zachowane. CI PR/main, provenance/SPDX/zgodność drzewa i public/negative smoke przeszły. Produkcyjny SDK inicjalizuje się, ale headless jest odrzucany kodem 600010 bez grantu. Zlecony pozytywny test człowieka w Firefox oczekuje; ochrona nieodebrana. Zobacz docs/2026-10-29-netfilmx-cutover-followup.md. Odebrać pozytywny test dostawcy/człowieka, seek/napisy, odmowy na rozgrzanym cache i rzeczywiste limity Workers Free/CPU. Nie powtarzać wdrożonej poprawki SDK ani nie otwierać R2. Admin odłożony; uploads/transkodowanie i obie flagi CI false. Następnie odebrać rzeczywistego callera/dostęp/kontrakt CI, zgodny rolling/rollback i backup/odzyskiwanie nowego PG/kluczy/konfiguracji przed automatyczną promocją. 29 grudnia potwierdzono publiczną gotowość. Zwykłe odtwarzanie odebrano 28 grudnia. Testy na fizycznych urządzeniach i synchronizacja Sintel pozostają otwarte."
     }
   },
   "compliance": {
@@ -531,10 +532,10 @@
       },
       {
         "id": "observability",
-        "status": "missing",
+        "status": "partial",
         "evidence": {
-          "en": "No accepted central or delivered worker/release/backup alerts.",
-          "pl": "Brak odebranych centralnych/dostarczonych alertów workera/wydania/backupów."
+          "en": "Shared monitoring covers the public homepage. Public /health/ready returned HTTP 200 on December 29. Verify the independent Better Stack monitor and technical alert coverage.",
+          "pl": "Wspólny monitoring obejmuje publiczną stronę główną. 29 grudnia /health/ready zwrócił HTTP 200. Pozostaje potwierdzenie niezależnego monitora Better Stack i alertów technicznych."
         },
         "taskIds": [
           "service-observability"

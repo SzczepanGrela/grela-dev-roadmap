@@ -1,6 +1,6 @@
 # MovieRAG — status report / raport stanu
 
-Audit date / data audytu: **2026-08-25**<br>
+Audit date / data audytu: **2026-12-29**<br>
 Estimated completion / szacowane ukończenie: **53%**<br>
 Forecast / prognoza: **2026-12-11–2027-02-15**, 28–47 h, low confidence / pewność: low
 
@@ -12,12 +12,12 @@ Forecast / prognoza: **2026-12-11–2027-02-15**, 28–47 h, low confidence / pe
 
 Semantic and agentic movie search over plots, scenes, themes and cast.
 
-The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.
+The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks.
 
 ### Audit evidence
 
-- **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
-- **Source state:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
+- **Repozytorium:** `SzczepanGrela/movie-rag` @ `2925018d2f82832752c5c6599c2e2f0df0d84089`
+- **Source state:** The scoped December review includes the search release, protected delivery and user-confirmed Better Stack migration. Remaining wider task estimates keep their previous basis.
 - **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
 - **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route.
 
@@ -29,8 +29,8 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 | Control | Status | Evidence |
 | --- | --- | --- |
-| Repository governance | Partial | GitHub returned no active ruleset or environment; remaining elements were assessed from the repository. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates. |
-| Quality CI | Complete | Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists. |
+| Repository governance | Partial | December 29 readback confirms main requires pull requests and CI and blocks deletion and force pushes. The production environment exists. Wider repository hygiene remains open. |
+| Quality CI | Complete | Protected production workflows build, scan and attest tested images and verify the promotion. The December 29 readback shows active rules for main and a production environment. |
 | Immutable release | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Deployment access | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Network, TLS and client identity | Partial | movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25. |
@@ -39,9 +39,9 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Readiness and preflight | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Managed release and recovery | Partial | The production promotion and compatible rollback passed. Three readiness probes timed out during the switches. |
 | Coordination and retention | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
-| Observability | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
+| Observability | Partial | The owner moved the public /health monitor to Better Stack and removed UptimeRobot. Up was seen in December. Incident and recovery email, provider alerts and backup-failure visibility retain their separate scope. |
 | Web identity | Complete | The audit verified full implementation of web-identity. |
-| Web experience | Unverified | Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review. |
+| Web experience | Partial | Production Chromium passed the search example, matching passage, cast profile link and return to results. The candidate passed at 320 and 1440 px with simulated API failures. Complete the remaining production mobile, keyboard and error checks. |
 | Privacy and content | Unverified | Data collection and browser storage, third-party services, asset rights and public claims are awaiting a v3 review. |
 
 ### Remaining and active tasks
@@ -84,7 +84,7 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 #### Add backups, telemetry and Groq alerts
 
-**Delivery · Planned · 0% · difficulty 4/5 · 3–5 h**
+**Delivery · In progress · 0% · difficulty 4/5 · 3–5 h**
 
 December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance.
 
@@ -109,12 +109,12 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Semantyczne i agentowe wyszukiwanie filmów po fabule, scenach, motywach i obsadzie.
 
-Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo.
+Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania.
 
 ### Dowody audytu
 
-- **Repozytorium:** `SzczepanGrela/movie-rag` @ `8f525098c70afddaa0a0aba847fb3881956649cf`
-- **Stan źródła:** clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate.
+- **Repozytorium:** `SzczepanGrela/movie-rag` @ `2925018d2f82832752c5c6599c2e2f0df0d84089`
+- **Stan źródła:** The scoped December review includes the search release, protected delivery and user-confirmed Better Stack migration. Remaining wider task estimates keep their previous basis.
 - **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend.
 - **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route.
 
@@ -126,8 +126,8 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
-| Zarządzanie repozytorium | Częściowe | GitHub nie zwrócił aktywnego rulesetu ani środowiska; pozostałe elementy oceniono z repozytorium. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty. |
-| Quality CI | Gotowe | GitHub Actions potwierdza zielony, proporcjonalny zestaw kontroli jakości dla audytowanego commitu. |
+| Zarządzanie repozytorium | Częściowe | Odczyt z 29 grudnia potwierdza, że main wymaga PR-ów i CI oraz blokuje usunięcie i force push. Istnieje środowisko production. Pozostają szersze porządki repozytorium. |
+| Quality CI | Gotowe | Chronione workflow budują, skanują i atestują przetestowane obrazy oraz weryfikują promocję. Odczyt z 29 grudnia potwierdził reguły main i środowisko production. |
 | Niezmienne wydanie | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Dostęp wdrożeniowy | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Sieć, TLS i tożsamość klienta | Częściowe | Część publicznego HTTPS lub routingu działa, ale pełny zaufany łańcuch sieciowy nie został potwierdzony. |
@@ -136,9 +136,9 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Readiness i preflight | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Zarządzane wydanie i odzyskiwanie | Częściowe | Wdrożenie i powrót do poprzedniego wydania przeszły. Trzy pomiary gotowości przekroczyły limit czasu podczas przełączeń. |
 | Koordynacja i retencja | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
-| Obserwowalność | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
+| Obserwowalność | Częściowe | Właściciel przeniósł publiczny monitor /health do Better Stack i usunął UptimeRobot. W grudniu odczytano stan Up. Osobno pozostają maile incydentu i powrotu, alerty dostawcy i widoczność błędów kopii. |
 | Tożsamość webowa | Gotowe | Audyt potwierdził pełną realizację kontroli „web-identity”. |
-| Obsługa strony | Niezweryfikowane | Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3. |
+| Obsługa strony | Częściowe | Na produkcji Chromium potwierdził przykład wyszukiwania, pasujący fragment, link obsady i powrót do wyników. Kandydat przeszedł próby przy 320 i 1440 px, również z symulowaną awarią API. Pozostają próby produkcyjne na telefonie, klawiaturą i ze stanami błędów. |
 | Prywatność i treść | Niezweryfikowane | Zbieranie danych, zapis w przeglądarce, usługi zewnętrzne, prawa do materiałów i publiczne deklaracje czekają na odbiór według v3. |
 
 ### Zadania pozostałe i bieżące
@@ -181,7 +181,7 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 #### Dodać backupy, telemetry i alerty Groq
 
-**Wdrożenie · Planowane · 0% · trudność 4/5 · 3–5 h**
+**Wdrożenie · W toku · 0% · trudność 4/5 · 3–5 h**
 
 December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance.
 

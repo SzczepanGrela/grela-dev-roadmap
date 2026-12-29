@@ -60,10 +60,10 @@
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-08-25",
+    "date": "2026-12-29",
     "mode": "source-audited",
-    "sourceRevision": "8f525098c70afddaa0a0aba847fb3881956649cf",
-    "sourceState": "clean public main shallow clone October 20 phase clarification only: bootstrap downtime accepted; final rolling and required-data backups retained. No new source audit, acceptance or effort/calendar estimate."
+    "sourceRevision": "2925018d2f82832752c5c6599c2e2f0df0d84089",
+    "sourceState": "The scoped December review includes the search release, protected delivery and user-confirmed Better Stack migration. Remaining wider task estimates keep their previous basis."
   },
   "focus": {
     "current": {
@@ -71,8 +71,8 @@
       "pl": "Domknąć przegląd prywatności i atrybucji źródeł w publicznym demie."
     },
     "next": {
-      "en": "Review cast portrait coverage and the remaining monitoring checks.",
-      "pl": "Sprawdzić dostępność zdjęć obsady i domknąć pozostałe kontrole monitoringu."
+      "en": "Finish the public demo acceptance by checking cast photo availability, mobile and keyboard error paths, and privacy and attribution. Record the remaining monitoring checks.",
+      "pl": "Domknąć odbiór demo. Sprawdzić dostępność zdjęć obsady, widok mobilny, obsługę błędów klawiaturą oraz prywatność i atrybucję. Uzupełnić pozostałe punkty monitoringu."
     }
   },
   "tasks": [
@@ -185,7 +185,7 @@
         "pl": "Dodać backupy, telemetry i alerty Groq"
       },
       "dimension": "delivery",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 2,
       "difficulty": 4,
@@ -252,17 +252,18 @@
     }
   ],
   "audit": {
-    "date": "2026-08-25",
+    "date": "2026-12-29",
     "sources": [
       "audited source tree and git status",
       "GitHub repository, Actions, rulesets and environments API",
       "public DNS and HTTPS checks where applicable",
       "2026-10-17 owner planning request: repository-hygiene standard for every repository; no new source/history/branch scan or execution. docs/repository-hygiene-standard.md",
-      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates."
+      "October 25, 2026 operator-approved anti-bot roadmap standard: docs/anti-bot-standard.md. Scope/planning update only; no new app/provider changes, no completed anti-bot acceptance or revised effort estimates.",
+      "December production UI acceptance https://github.com/SzczepanGrela/movie-rag/pull/8; December 29 public /health and GitHub rules readback"
     ],
     "notes": {
-      "en": "The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review.",
-      "pl": "Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo."
+      "en": "The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks.",
+      "pl": "Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania."
     }
   },
   "compliance": {
@@ -274,8 +275,8 @@
         "id": "governance",
         "status": "partial",
         "evidence": {
-          "en": "GitHub returned no active ruleset or environment; remaining elements were assessed from the repository. October 17 target addition: repository hygiene and neutral branch naming remain unverified; existing findings retain their original dates.",
-          "pl": "GitHub nie zwrócił aktywnego rulesetu ani środowiska; pozostałe elementy oceniono z repozytorium. Cel dopisany 17 października: porządki repo i neutralne nazwy branchy niezweryfikowane; wcześniejsze ustalenia zachowują własne daty."
+          "en": "December 29 readback confirms main requires pull requests and CI and blocks deletion and force pushes. The production environment exists. Wider repository hygiene remains open.",
+          "pl": "Odczyt z 29 grudnia potwierdza, że main wymaga PR-ów i CI oraz blokuje usunięcie i force push. Istnieje środowisko production. Pozostają szersze porządki repozytorium."
         },
         "taskIds": [
           "repository-governance",
@@ -286,8 +287,8 @@
         "id": "quality-ci",
         "status": "complete",
         "evidence": {
-          "en": "Latest CI/CD runs succeeded; GHCR images exist but use latest/short SHA deployment; no ruleset or environment exists.",
-          "pl": "GitHub Actions potwierdza zielony, proporcjonalny zestaw kontroli jakości dla audytowanego commitu."
+          "en": "Protected production workflows build, scan and attest tested images and verify the promotion. The December 29 readback shows active rules for main and a production environment.",
+          "pl": "Chronione workflow budują, skanują i atestują przetestowane obrazy oraz weryfikują promocję. Odczyt z 29 grudnia potwierdził reguły main i środowisko production."
         },
         "taskIds": []
       },
@@ -383,8 +384,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "movie rag has some mechanisms but does not yet satisfy the complete v2 control.",
-          "pl": "Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2."
+          "en": "The owner moved the public /health monitor to Better Stack and removed UptimeRobot. Up was seen in December. Incident and recovery email, provider alerts and backup-failure visibility retain their separate scope.",
+          "pl": "Właściciel przeniósł publiczny monitor /health do Better Stack i usunął UptimeRobot. W grudniu odczytano stan Up. Osobno pozostają maile incydentu i powrotu, alerty dostawcy i widoczność błędów kopii."
         },
         "taskIds": [
           "service-observability"
@@ -401,13 +402,14 @@
       },
       {
         "id": "web-experience",
-        "status": "unverified",
+        "status": "partial",
         "evidence": {
-          "en": "Primary action, direct links, HTTP error handling and mobile and keyboard journeys are awaiting a v3 review.",
-          "pl": "Główna akcja, bezpośrednie linki, błędy HTTP i ścieżki mobilne oraz klawiaturowe czekają na odbiór według v3."
+          "en": "Production Chromium passed the search example, matching passage, cast profile link and return to results. The candidate passed at 320 and 1440 px with simulated API failures. Complete the remaining production mobile, keyboard and error checks.",
+          "pl": "Na produkcji Chromium potwierdził przykład wyszukiwania, pasujący fragment, link obsady i powrót do wyników. Kandydat przeszedł próby przy 320 i 1440 px, również z symulowaną awarią API. Pozostają próby produkcyjne na telefonie, klawiaturą i ze stanami błędów."
         },
         "taskIds": [
-          "search-explain"
+          "search-explain",
+          "load-failure-tests"
         ]
       },
       {

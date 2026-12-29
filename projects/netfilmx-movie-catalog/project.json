@@ -66,12 +66,12 @@
   },
   "focus": {
     "current": {
-      "en": "The nine-film catalogue and ordinary playback are accepted. The Sintel media review found late caption cues and measured no added HLS audio shift in nine sampled windows.",
-      "pl": "Odebrano katalog dziewięciu filmów i zwykłe odtwarzanie. W Sintel wykryto spóźnione kwestie napisów. W dziewięciu próbkach HLS nie stwierdzono dodatkowego przesunięcia dźwięku."
+      "en": "Nine films and ordinary playback are accepted. The revised Sintel subtitles are staged in private R2. Chromium and Firefox verified all ten revised tracks.",
+      "pl": "Odebrano katalog dziewięciu filmów i zwykłe odtwarzanie. Poprawione napisy Sintel są przygotowane w prywatnym R2. Chromium i Firefox sprawdziły wszystkie dziesięć ścieżek."
     },
     "next": {
-      "en": "Review individual late Sintel cues, confirm physical-device playback and verify Better Stack monitoring. Qualify protected deployment, rolling and rollback before enabling automatic deployment.",
-      "pl": "Sprawdzić poszczególne spóźnione kwestie Sintel, potwierdzić odtwarzanie na fizycznym telefonie i zweryfikować Better Stack. Przed włączeniem automatycznego wdrażania odebrać chronione CI, rolling update i rollback."
+      "en": "Deploy the matching app and Worker for the verified Sintel corrections. Confirm physical-device playback and Better Stack monitoring. Qualify protected automatic deployment separately.",
+      "pl": "Wdrożyć zgodną parę aplikacji i Workera z poprawionymi napisami Sintel. Potwierdzić odtwarzanie na fizycznym telefonie i monitoring Better Stack. Osobno odebrać chronione automatyczne wdrożenia."
     }
   },
   "tasks": [
@@ -90,7 +90,7 @@
       "hoursMax": 18,
       "daysMin": 1.25,
       "daysMax": 2.25,
-      "evidence": "At a357fd4 all seven retained originals use the shared FFmpegService for H.264/AAC adaptive HLS: 20 variants without upscaling, maximum 1920x1080 bounding box, first audio/AAC stereo. Theora ending/SAR and player readiness/quality switching corrected. Ten Sintel WebVTTs, persistent relations/import and source-retaining upload handling preserved. October 18 superseding acceptance at 6f57dbb activates exactly seven HLS and ten VTT references, byte-identical approved proposal; real CLI import/restart and actual-player public-media results accepted locally. Historical two-MP4 proposal is not used. Production migration/import and catalogue launch were accepted October 24; October 27 confirms retained 7 videos/10 subtitles. Remaining i18n and later upload/transcoding gates stay open; do not repeat accepted media work. October 28 selected runtime readback still has seven videos/ten subtitles; no media qualification, transfer or transcoding was repeated. December 29: ten production Sintel VTT tracks share all 26 cue start timings. Speech leads several cues by around one second. Nine sampled HLS audio windows align with the local MP4. Review cue timings individually."
+      "evidence": "At a357fd4 all seven retained originals use the shared FFmpegService for H.264/AAC adaptive HLS: 20 variants without upscaling, maximum 1920x1080 bounding box, first audio/AAC stereo. Theora ending/SAR and player readiness/quality switching corrected. Ten Sintel WebVTTs, persistent relations/import and source-retaining upload handling preserved. October 18 superseding acceptance at 6f57dbb activates exactly seven HLS and ten VTT references, byte-identical approved proposal; real CLI import/restart and actual-player public-media results accepted locally. Historical two-MP4 proposal is not used. Production migration/import and catalogue launch were accepted October 24; October 27 confirms retained 7 videos/10 subtitles. Remaining i18n and later upload/transcoding gates stay open; do not repeat accepted media work. October 28 selected runtime readback still has seven videos/ten subtitles; no media qualification, transfer or transcoding was repeated. December 29: ten production Sintel VTT tracks share all 26 cue start timings. Speech leads several cues by around one second. Nine sampled HLS audio windows align with the local MP4. Review cue timings individually. Caption correction PR #16 advances 20 reviewed cue starts per language. All 10 versioned files passed R2 readback and loaded in Chromium/Firefox with the expected 26 cues. Activation is pending."
     },
     {
       "id": "ui-mobile-credits",

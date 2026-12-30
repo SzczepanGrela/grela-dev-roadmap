@@ -67,12 +67,12 @@
   },
   "focus": {
     "current": {
-      "en": "The public demo passed acceptance. Isolated tests covered concurrent search, provider failure and database recovery. The repository review retired the SSH deployment scripts and added checks for tracked files and model notices.",
-      "pl": "Publiczne demo przeszło odbiór. W izolacji sprawdziliśmy równoległe wyszukiwanie, awarię dostawcy i powrót bazy do pracy. Po przeglądzie repozytorium usunęliśmy stare skrypty SSH i dodaliśmy kontrole plików oraz informacji o modelu."
+      "en": "The public demo passed acceptance. Isolated tests covered concurrent search, provider failure and database recovery. The repository review retired the SSH deployment scripts and added checks for tracked files and model notices. Release c817d70 serves the model terms and software notices from About.",
+      "pl": "Publiczne demo przeszło odbiór. W izolacji sprawdziliśmy równoległe wyszukiwanie, awarię dostawcy i powrót bazy do pracy. Po przeglądzie repozytorium usunęliśmy stare skrypty SSH i dodaliśmy kontrole plików oraz informacji o modelu. W wydaniu c817d70 sekcja About udostępnia warunki modelu i licencje komponentów."
     },
     "next": {
-      "en": "Verify the notices in the public release, review earlier API images and choose a code license. Test public proxy limits, cancellation and delivery of technical alerts. Cast portraits are optional.",
-      "pl": "Sprawdzić informacje o licencjach po wdrożeniu, przejrzeć starsze obrazy API i wybrać licencję kodu. Zweryfikować limity i anulowanie żądań przez publiczne proxy oraz dostarczanie alertów technicznych. Zdjęcia obsady pozostają opcjonalne."
+      "en": "Review earlier API images and choose a code license. Test public proxy limits, cancellation and delivery of technical alerts. Cast portraits are optional.",
+      "pl": "Przejrzeć starsze obrazy API i wybrać licencję kodu. Zweryfikować limity i anulowanie żądań przez publiczne proxy oraz dostarczanie alertów technicznych. Zdjęcia obsady pozostają opcjonalne."
     }
   },
   "tasks": [
@@ -216,8 +216,8 @@
   "verification": {
     "worktree": "December 30 isolated evaluation worktree from ed7d4b4, testing the pinned December 29 release images. Repository checks ran separately in a fresh worktree from 9d7b7fc and a clean clone of 2556004.",
     "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state. December 30 backend suite (77 passed) and isolated search, SSE, admission and database recovery checks passed. The catalogue was synthetic. Groq and Turnstile used local HTTP fixtures. The December 30 repository change passed Python, release, Compose and frontend checks. Chromium and Firefox verified the built footer link, anchored section and three software notices at 320 and 1440 px.",
-    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071.",
-    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed."
+    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071. The December 30 main workflow verified provenance and promoted both images through production review.",
+    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed. December 30 protected promotion completed. Both /health and /release.json reported c817d70. The workflow verified semantic search. The initial footer lookup timed out during promotion. After completion, Chromium at 1440 px and Firefox at 320 px followed Model terms from Privacy to /about#terms, verified all three notice files (HTTP 200 and expected content) and found no horizontal overflow."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",
@@ -264,7 +264,8 @@
       "December 29 protected release https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570; independently sampled public revision ed7d4b47eba54e5623f038ec137fd4e3f2ba8366 and local Chromium/Firefox acceptance",
       "December 30 isolated release test and reproduction steps https://github.com/SzczepanGrela/movie-rag/pull/10",
       "December 30 repository inventory, clean checkout and model notices https://github.com/SzczepanGrela/movie-rag/pull/11",
-      "December 30 PR release-pair tests and scans https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071"
+      "December 30 PR release-pair tests and scans https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071",
+      "December 30 protected production release https://github.com/SzczepanGrela/movie-rag/actions/runs/52835565707 and public readback at https://movierag.grela.dev/about#terms"
     ],
     "notes": {
       "en": "On October 17 the initial cleanup budget was 2–4 hours, excluding a possible history rewrite. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. The December 30 repository review closed the routine cleanup task and removed its 2–4 hours from the remaining total. Historical calendar dates were retained. No branches were renamed or commits rewritten.",

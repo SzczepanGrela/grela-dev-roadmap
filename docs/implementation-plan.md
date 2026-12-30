@@ -16,7 +16,7 @@ własny zakres odbioru. Pojedynczy odczyt HTTP potwierdza dostępność w chwili
 
 | Projekt | Odbiór i następny krok |
 | --- | --- |
-| [Inventory](../projects/inventory-generator/report.md) | 100% w obecnym zakresie. Eksport, informacja o prywatności, limity, retencja logów i monitoring odebrane. Przygotować case study i rozważyć dołączenie Inventory do pierwszej listy projektów. |
+| [Inventory](../projects/inventory-generator/report.md) | 100% w obecnym zakresie. Eksport, informacja o prywatności, limity, retencja logów i monitoring odebrane. 30 grudnia przygotowano [opis projektu z przykładowym spisem](https://github.com/SzczepanGrela/inventory-generator/blob/main/docs/case-study.md#polski) po polsku i angielsku. Do ustalenia pozostaje miejsce Inventory w pierwszym wydaniu portfolio. |
 | [Smakosz](../projects/smakosz-web-app/report.md) | Demo produkcyjne po polishu. Zaktualizowana prywatność z kontaktem oraz zasadami przechowywania danych potwierdzona na produkcji. Szersze prace repozytorium i utrzymania zachowują swój zakres. |
 | [MovieRAG](../projects/movie-rag/report.md) | Demo odebrane w zakresie wyszukiwania, obsługi telefonu i klawiatury, prywatności i źródeł. Better Stack ma aktywny monitor i badge v1 w README. Techniczne alerty, reguły edge i licencja kodu mają osobne zadania. |
 | [NetFilmx](../projects/netfilmx-movie-catalog/report.md) | Katalog dziewięciu filmów i zwykłe odtwarzanie odebrane. Poprawione napisy Sintel są na produkcji. Otwarte są próba na fizycznym telefonie i potwierdzenie monitora. Chroniony automatyczny deploy i zgodny rollback mają własny odbiór. |

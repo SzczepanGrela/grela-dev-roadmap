@@ -38,6 +38,14 @@ src/                     Astro pages, shared styles and interactive React roadma
 public/                  Static site assets such as the original favicon
 ```
 
+## Link a case study
+
+Once the write-up is public, set `repository.caseStudy.en` and
+`repository.caseStudy.pl` in the [project record](projects/inventory-generator/project.json).
+Use GitHub links to Markdown on the project's default branch. Each link can
+target a language heading in the same file. Omit the field for projects
+without a write-up. Run `python3 scripts/sync_reports.py --write` after edits.
+
 ## Validate the data
 
 ```bash

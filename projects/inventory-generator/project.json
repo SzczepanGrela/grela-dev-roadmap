@@ -18,7 +18,11 @@
     "ownerId": 115424220,
     "repositoryId": 808164658,
     "defaultBranch": "main",
-    "visibility": "public"
+    "visibility": "public",
+    "caseStudy": {
+      "en": "https://github.com/SzczepanGrela/inventory-generator/blob/main/docs/case-study.md#english",
+      "pl": "https://github.com/SzczepanGrela/inventory-generator/blob/main/docs/case-study.md#polski"
+    }
   },
   "classification": {
     "kind": "web",
@@ -64,12 +68,12 @@
   },
   "focus": {
     "current": {
-      "en": "The public homepage and API have monitoring coverage. The December 28 release removed client IPs from export logs. Public health, privacy and CSV checks passed.",
-      "pl": "Strona główna i API są monitorowane. Wydanie z 28 grudnia usunęło adresy IP z logów eksportu. Publiczne próby healthchecku, informacji o prywatności i eksportu CSV przeszły."
+      "en": "The case study includes a six-row packing list you can import. It explains how the editor recovers saved work and why the API limits concurrent report generation.",
+      "pl": "Opis projektu zawiera przykładowy spis sprzętu do wczytania. Wyjaśnia, jak edytor odzyskuje dane i dlaczego serwer ogranicza liczbę jednocześnie generowanych raportów."
     },
     "next": {
-      "en": "Maintain the production demo and its existing monitoring.",
-      "pl": "Utrzymywać produkcyjne demo i działający monitoring."
+      "en": "Maintain the live demo and monitor. Decide whether to feature Inventory in the first portfolio release.",
+      "pl": "Utrzymywać demo i monitoring. Zdecydować, czy Inventory trafi do pierwszego wydania portfolio."
     }
   },
   "tasks": [
@@ -280,9 +284,9 @@
   ],
   "verification": {
     "worktree": "Reviewed integration of #26/#27/#28 deployed 6971496 without protection bypass. Tooling-only #29 merged at d62e2dc with 51 Python tests and green PR CI. Its ordinary promotion was cancelled before production steps. Protected acceptance subsequently passed canary rejection and controlled production rollback on October 9, returning to exact 6971496. PR #30 merged as 672d160 after green Quality on a25abb1; its source cleanup changes no application runtime behavior. December 10 PR #39 restored the Coolify release contract and upgraded the pinned runtime. PR #40 updates the runtime contract and public metadata.",
-    "tests": "Accepted independent browser recovery/migration tests retained. Local CI-image HTTP qualification: 38 baseline + 59 repeat requests at 1 CPU/512 MiB, valid DOCX/CSV/HTML structures, expected 400/413/429, zero OOM. Worst cgroup peak 469.61 MiB, health up to 2.0571 s in a burst; bounded evidence only. December 10 local verification passed 84 .NET and 35 Python tests, isolated health and three exports, and the same-location dual-source edge test.",
+    "tests": "Accepted independent browser recovery/migration tests retained. Local CI-image HTTP qualification: 38 baseline + 59 repeat requests at 1 CPU/512 MiB, valid DOCX/CSV/HTML structures, expected 400/413/429, zero OOM. Worst cgroup peak 469.61 MiB, health up to 2.0571 s in a burst; bounded evidence only. December 10 local verification passed 84 .NET and 35 Python tests, isolated health and three exports, and the same-location dual-source edge test. December 30 local checks on f9ed6e9 with the sample from PR #46 matched five headers and all six rows across CSV, DOCX and HTML in Chromium and Firefox. The JSON backup preserved all supplied column settings and rows.",
     "ci": "https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859: 84 .NET (zero skips), 34 Python, 12 browser suites; Container, fixable HIGH/CRITICAL scan, attestation, Quality, release preflight and Production all pass. Cleanup PR Quality also passes: https://github.com/SzczepanGrela/inventory-generator/actions/runs/38096117190; production job skipped on PR. Post-merge run 38102609591 passed all Quality and release-verification jobs; Production was cancelled while waiting for environment approval, preserving the deployed runtime. December 10 latest successful protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/48577745175 passed Quality, image attestation, release preflight and public smoke.",
-    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified. December 21 verified exact running revision 086b6e74fc7629fdf4a5843fc73a451b27f6c20f with the updated home, bilingual privacy page, branded browser HTTP 404, separate API error response and mobile keyboard CSV export."
+    "production": "October 9 controlled rollback promoted qualified d62e2dc, then restored exact 697149654f7f84dfe8aabe3565838348ef3a8220 after the deliberate post-smoke failure. Both retirements followed successor health; final exports passed. Supplied operator monitor: 122/122 HTTP 200 per app, Inventory max 0.109637 s, neighbour max 0.134085 s. One independent runner probe failed for unknown reason. This does not prove uninterrupted service or rolling-load capacity. A separate final October 9 canary run accepts bounded rolling-load capacity with all eight structures, normal retirement and final public revisions verified. No new production promotion was part of that load run. October 10 post-cleanup selected operator checks confirm healthy Inventory 6971496 and the neighbouring app, absent test network and retained proxy production connections. Panel resource/destination/project deletion is operator-confirmed; no direct panel API readback is claimed. December 10 public health and exact running revision c9608790321f7db5595db307020a181ae756d8ee were verified. December 21 verified exact running revision 086b6e74fc7629fdf4a5843fc73a451b27f6c20f with the updated home, bilingual privacy page, branded browser HTTP 404, separate API error response and mobile keyboard CSV export. December 28 release f9ed6e9 removed IP addresses from export logs. The public health endpoint still returned this revision during the December 30 case study review."
   },
   "media": {
     "screenshot": "assets/screenshots/inventory-generator.png",
@@ -325,7 +329,7 @@
     }
   ],
   "audit": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "sources": [
       "Merged #26/#27/#28; final main 697149654f7f84dfe8aabe3565838348ef3a8220",
       "Final CI and production https://github.com/SzczepanGrela/inventory-generator/actions/runs/37574806859",
@@ -357,7 +361,8 @@
       "December 21 owner confirmation of Inventory Better Stack status Up and acceptance without a synthetic incident or recovery email test",
       "December 28 export log privacy patch and integration regression https://github.com/SzczepanGrela/inventory-generator/pull/45; live Docker and proxy logging readback",
       "December 28 protected release https://github.com/SzczepanGrela/inventory-generator/actions/runs/52344316002; public health, bilingual privacy page and CSV smoke at f9ed6e9b9811f591a2a08e470b1a737973fe0ac7",
-      "December 29 owner-provided Cloudflare dashboard evidence for zone Logpush, Log Explorer activation and sampled HTTP request analytics"
+      "December 29 owner-provided Cloudflare dashboard evidence for zone Logpush, Log Explorer activation and sampled HTTP request analytics",
+      "December 30 bilingual case study, sample import and export checks in Chromium and Firefox https://github.com/SzczepanGrela/inventory-generator/pull/46"
     ],
     "notes": {
       "en": "The final October 9 bounded canary rolling run passed after two retained incomplete attempts. All eight CSV/HTML/DOCX structures, healthy replacement and normal baseline retirement were verified. Public Inventory and neighbour health: 51 successes each, maxima 0.174565/0.183307 s. Combined sampled canary memory 423.16 MiB; minimum available host RAM 4519.71 MiB; maximum load1 2.7041. CPU peaked at 93.79% but did not breach the sustained >85% for >15 s guard. Recorded cgroup OOM counters were zero. This accepts the measured brief rolling scope, not arbitrary sustained capacity, permanent replicas, active-request drain after SIGTERM or guaranteed zero downtime. The prior ambiguous attempt and rollback-runner warning are not retroactively explained. Scoped resources are retired, evidence archived and source cleanup merged in PR #30 on October 11. D02.3a-f are accepted; no further load test is required. Remaining shared platform tasks stay separate; their older effort estimates are retained while completed documentation/rolling tasks are removed from remaining totals. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 10 update records protected CD, same-colo acceptance, repository hygiene and web preview evidence. Earlier observations retain their dates. The December calendar is a low-confidence planning window for the remaining work. The owner moved the remaining monitoring work to the Smakosz monitoring migration. Completion and effort remain at the measured checkpoint. December 21 review records the web experience, the privacy notice and the two Inventory checks in shared monitoring. The owner confirmed that the independent Better Stack monitor is Up and accepted the health check without a synthetic incident or recovery email test. The December 28 VPS readback confirmed size-based log rotation. Protected release f9ed6e9 removed client IPs from export logs. Public health, privacy and CSV checks passed. The December 29 dashboard review showed activation prompts for zone Logpush and full Log Explorer. Cloudflare's standard sampled HTTP analytics can display source IP addresses.",

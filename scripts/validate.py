@@ -49,6 +49,17 @@ def validate_project(path: Path, standard: dict) -> tuple[dict, list[str]]:
         if set(data.get(field, {})) != {"en", "pl"}:
             errors.append(f"{path}: {field} must contain exactly en and pl")
 
+    repo = data.get("repository", {})
+    if "caseStudy" in repo:
+        links = repo["caseStudy"]
+        prefix = f"{repo.get('url')}/blob/{repo.get('defaultBranch')}/"
+        if not isinstance(links, dict) or set(links) != {"en", "pl"} or not all(
+            isinstance(link, str) and link.startswith(prefix)
+            and urlparse(link).path.endswith(".md") and ".." not in urlparse(link).path.split("/")
+            for link in links.values()
+        ):
+            errors.append(f"{path}: caseStudy needs en and pl Markdown links in the project repository")
+
     tasks = data.get("tasks", [])
     task_ids = [task.get("id") for task in tasks]
     if len(task_ids) != len(set(task_ids)):

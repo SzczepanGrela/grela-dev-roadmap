@@ -48,6 +48,7 @@ export interface RoadmapProject {
     repositoryId: number;
     defaultBranch: string;
     visibility: string;
+    caseStudy?: Localized;
   };
   classification: {
     kind: string;

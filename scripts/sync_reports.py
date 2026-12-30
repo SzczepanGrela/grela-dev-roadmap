@@ -32,6 +32,8 @@ def render_language(project: dict, catalog: dict, language: str) -> list[str]:
     version = catalog["standardVersion"]
     statuses = catalog["statuses"]
     profile = catalog["profiles"][project["compliance"]["profile"]][language]
+    study = project["repository"].get("caseStudy")
+    study_label = "Opis projektu" if is_pl else "Case study"
     lines = [
         "## Polski" if is_pl else "## English",
         "",
@@ -39,6 +41,7 @@ def render_language(project: dict, catalog: dict, language: str) -> list[str]:
         "",
         project["summary"][language],
         "",
+        *([f"[{study_label}]({study[language]})", ""] if study else []),
         project["audit"]["notes"][language],
         "",
         "### Dowody audytu" if is_pl else "### Audit evidence",

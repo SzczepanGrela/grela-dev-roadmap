@@ -66,8 +66,8 @@
       "pl": "Statyczna strona Vite/React jest zbudowana. Kandydat w PR #3 przeszedł CI i pokazuje MovieRAG, NetFilmx oraz Smakosza."
     },
     "next": {
-      "en": "Review the final selection, add or queue the Inventory case study, then accept the Pages preview and publish the site with its domain and uptime monitor.",
-      "pl": "Odebrać ostateczną listę projektów, przygotować lub zaplanować case study Inventory, a potem odebrać podgląd Pages i opublikować stronę z domeną oraz monitorem."
+      "en": "Decide whether to include the completed Inventory case study. Review the final selection and Pages preview before approving the domain launch and enabling uptime checks.",
+      "pl": "Zdecydować, czy włączyć gotowe case study Inventory. Sprawdzić wybrane projekty i podgląd Pages przed zatwierdzeniem publikacji w domenie i włączeniem monitoringu."
     }
   },
   "tasks": [

@@ -23,7 +23,8 @@
         "ownerId": {"const": 115424220},
         "repositoryId": {"type": "integer", "minimum": 1},
         "defaultBranch": {"enum": ["main", "master"]},
-        "visibility": {"const": "public"}
+        "visibility": {"const": "public"},
+        "caseStudy": {"$ref": "#/$defs/localized"}
       }
     },
     "classification": {

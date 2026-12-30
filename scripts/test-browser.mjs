@@ -62,6 +62,14 @@ try {
   assert(await page.locator(".compliance-row").count() === 3, "desktop profile filter must contain three projects");
   await page.locator(".compliance-toolbar select").selectOption("all");
 
+  const study = "https://github.com/SzczepanGrela/inventory-generator/blob/main/docs/case-study.md";
+  await page.locator(".matrix-project").filter({ hasText: "Inventory Generator" }).click();
+  const link = page.locator(".project-links a").filter({ hasText: /Opis projektu|Case study/i });
+  assert(await link.getAttribute("href") === study + "#polski", "Inventory should link to the Polish case study");
+  assert(await link.getAttribute("target") === "_blank", "the case study should open in a separate tab");
+  await page.locator(".language-switch button").filter({ hasText: "EN" }).click();
+  assert(await link.getAttribute("href") === study + "#english", "switching languages should update the case study");
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "networkidle" });
   const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -69,7 +77,15 @@ try {
   assert(await page.locator(".compliance-row").count() === 14, "mobile matrix must retain all projects");
   assert(await page.locator(".compliance-cell b").first().isVisible(), "mobile controls must show textual statuses");
 
+  assert(await link.isVisible() && await link.getAttribute("href") === study + "#english",
+    "the mobile Inventory card must keep the English link on reload");
+  await page.goto(`${baseUrl}/projects/inventory-generator/`, { waitUntil: "networkidle" });
+  assert(await page.locator(".aside-links a", { hasText: "Opis projektu" }).getAttribute("href") === study + "#polski",
+    "the project report should link to the Polish case study");
   await page.goto(`${baseUrl}/projects/tic-tac-toe-ai/`, { waitUntil: "networkidle" });
+  const game = JSON.parse(readFileSync(new URL("../projects/tic-tac-toe-ai/project.json", import.meta.url), "utf8"));
+  assert(await page.locator(".aside-links a", { hasText: "Opis projektu" }).count() === Number(Boolean(game.repository.caseStudy)),
+    "only projects with a case study should display its link");
   assert(await page.locator(".compliance-detail-grid > section").count() === catalog.controls.length, "detail page must show every control");
   const unverified = page.locator('.compliance-detail-grid > section[data-compliance-status="unverified"] h3');
   assert(await unverified.filter({ hasText: /^Obsługa strony$/ }).count() === 1, "web experience must await its own acceptance");

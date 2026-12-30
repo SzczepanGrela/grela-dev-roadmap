@@ -15,7 +15,7 @@ const copy = {
     all: "Wszystkie", active: "Aktywne", maintenance: "Utrzymywane", paused: "Wstrzymane",
     technology: "Technologia", anyTechnology: "Dowolna technologia", now: "Teraz", next: "Następnie",
     progress: "Ukończenie", complexity: "Złożoność", forecast: "Prognoza", remaining: "Pozostało", hours: "godz.", days: "dni rob.",
-    live: "Otwórz stronę", repository: "Repozytorium", details: "Pełny raport", taskLine: "Linia zadań",
+    live: "Otwórz stronę", repository: "Repozytorium", caseStudy: "Opis projektu", details: "Pełny raport", taskLine: "Linia zadań",
     implementation: "Implementacja", quality: "Jakość", documentation: "Dokumentacja", delivery: "Wdrożenie",
     planned: "Planowany", inProgress: "W toku", blocked: "Zablokowany", done: "Gotowy",
     confidence: "Pewność prognozy", source: "Dane pochodzą z audytowanych plików projektu", estimate: "Estymacja na podstawie audytu kodu · 8 h/dzień",
@@ -31,7 +31,7 @@ const copy = {
     all: "All", active: "Active", maintenance: "Maintained", paused: "Paused",
     technology: "Technology", anyTechnology: "Any technology", now: "Now", next: "Next",
     progress: "Completion", complexity: "Complexity", forecast: "Forecast", remaining: "Remaining", hours: "hrs", days: "work days",
-    live: "Open live site", repository: "Repository", details: "Full report", taskLine: "Task line",
+    live: "Open live site", repository: "Repository", caseStudy: "Case study", details: "Full report", taskLine: "Task line",
     implementation: "Implementation", quality: "Quality", documentation: "Documentation", delivery: "Delivery",
     planned: "Planned", inProgress: "In progress", blocked: "Blocked", done: "Done",
     confidence: "Forecast confidence", source: "Data comes from audited project records", estimate: "Source-audited estimate · 8 hrs/day",
@@ -198,7 +198,12 @@ export default function Roadmap({ projects, standard }: Props) {
         <p className="project-summary">{selected.summary[language]}</p><div className="technology-list">{selected.classification.technologies.map((item) => <span key={item}>{item}</span>)}</div>
         <div className="focus-grid"><article><span><i className="pulse" />{t.now}</span><p>{selected.focus.current[language]}</p></article><article><span><i className="arrow">→</i>{t.next}</span><p>{selected.focus.next[language]}</p></article></div>
         <div className="project-facts"><article><span>{t.complexity}</span><Difficulty value={selected.complexity} /></article><article><span>{t.forecast}</span><strong>{formatDate(language, selected.forecast.earliest)} – {formatDate(language, selected.forecast.latest)}</strong></article><article><span>{t.remaining}</span><strong>{selected.forecast.remainingHoursMin}–{selected.forecast.remainingHoursMax} {t.hours}<br />{selected.forecast.remainingDaysMin}–{selected.forecast.remainingDaysMax} {t.days}</strong></article><article><span>{t.confidence}</span><strong>{selected.forecast.confidence.toUpperCase()}</strong></article><article><span>{t.profile}</span><strong>{standard.profiles[selected.compliance.profile][language]}</strong></article><article><span>{t.compliance}</span><strong>{selected.compliance.controls.filter((control) => control.status === "complete").length}/{selected.compliance.controls.filter((control) => control.status !== "not-applicable").length} {t.complianceReady}</strong></article></div>
-        <div className="project-links">{selected.hosting.url && <a className="primary-link" href={selected.hosting.url} target="_blank" rel="noreferrer">{t.live} ↗</a>}<a href={selected.repository.url} target="_blank" rel="noreferrer">{t.repository} ↗</a><a href={`${baseUrl}projects/${selected.slug}/`}>{t.details} →</a></div>
+        <div className="project-links">
+          {selected.hosting.url && <a className="primary-link" href={selected.hosting.url} target="_blank" rel="noreferrer">{t.live} ↗</a>}
+          {selected.repository.caseStudy && <a href={selected.repository.caseStudy[language]} target="_blank" rel="noreferrer">{t.caseStudy} ↗</a>}
+          <a href={selected.repository.url} target="_blank" rel="noreferrer">{t.repository} ↗</a>
+          <a href={`${baseUrl}projects/${selected.slug}/`}>{t.details} →</a>
+        </div>
       </div>
       <div className="project-tasks"><div className="tasks-heading"><span className="section-number">02</span><div><h3>{t.taskLine}</h3><small title={selected.estimation.sourceRevision}>{t.estimate}</small></div><b>{selected.tasks.length}</b></div><TaskRail tasks={selected.tasks} language={language} /></div>
     </section>}

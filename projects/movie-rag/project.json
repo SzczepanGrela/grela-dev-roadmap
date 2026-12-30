@@ -42,17 +42,17 @@
   "status": "maintenance",
   "progress": {
     "implementation": 85,
-    "quality": 35,
+    "quality": 60,
     "documentation": 100,
     "delivery": 16,
-    "overall": 60
+    "overall": 65
   },
   "complexity": 5,
   "forecast": {
-    "remainingHoursMin": 25,
-    "remainingHoursMax": 42,
-    "remainingDaysMin": 3.25,
-    "remainingDaysMax": 5.25,
+    "remainingHoursMin": 23,
+    "remainingHoursMax": 38,
+    "remainingDaysMin": 3.0,
+    "remainingDaysMax": 4.75,
     "hoursPerDay": 8,
     "hoursPerWeek": 30,
     "earliest": "2026-12-11",
@@ -60,19 +60,19 @@
     "confidence": "low"
   },
   "estimation": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "mode": "source-audited",
-    "sourceRevision": "ed7d4b47eba54e5623f038ec137fd4e3f2ba8366",
-    "sourceState": "December 29 source, protected release, UX/privacy, production smoke and container log review. Broader operational tasks retain the previous estimates."
+    "sourceRevision": "c817d706fd00d8f083e6674631a9f1c00a5a293e",
+    "sourceState": "Repository review of 9d7b7fc, clean checkout of 2556004 and identical merged tree c817d70. Removed the completed 2–4 hour repository task from remaining effort. Other estimates and the December 29 production reference retain their scope."
   },
   "focus": {
     "current": {
-      "en": "The public demo passed acceptance. In isolation, four concurrent clients completed 2851 searches in about 90 seconds while an Ask AI stream timed out. Search recovered after restarting the test database.",
-      "pl": "Publiczne demo przeszło odbiór. W izolowanym teście czterech klientów wykonało 2851 wyszukiwań w około 90 sekund przy otwartej odpowiedzi Ask AI. Po restarcie testowej bazy wyszukiwanie wróciło bez restartu API."
+      "en": "The public demo passed acceptance. Isolated tests covered concurrent search, provider failure and database recovery. The repository review retired the SSH deployment scripts and added checks for tracked files and model notices.",
+      "pl": "Publiczne demo przeszło odbiór. W izolacji sprawdziliśmy równoległe wyszukiwanie, awarię dostawcy i powrót bazy do pracy. Po przeglądzie repozytorium usunęliśmy stare skrypty SSH i dodaliśmy kontrole plików oraz informacji o modelu."
     },
     "next": {
-      "en": "Verify public ingress limits and cancellation through the proxy chain, plus technical alert delivery. Choose a code license and audit repository history. Cast portraits are optional.",
-      "pl": "Sprawdzić limity i anulowanie przez publiczne proxy oraz dostarczanie alertów technicznych. Wybrać licencję kodu i sprawdzić historię repozytorium. Zdjęcia obsady pozostają opcjonalne."
+      "en": "Verify the notices in the public release, review earlier API images and choose a code license. Test public proxy limits, cancellation and delivery of technical alerts. Cast portraits are optional.",
+      "pl": "Sprawdzić informacje o licencjach po wdrożeniu, przejrzeć starsze obrazy API i wybrać licencję kodu. Zweryfikować limity i anulowanie żądań przez publiczne proxy oraz dostarczanie alertów technicznych. Zdjęcia obsady pozostają opcjonalne."
     }
   },
   "tasks": [
@@ -117,7 +117,7 @@
         "pl": "Wybrać licencję i udokumentować istniejącą ochronę repozytorium"
       },
       "dimension": "quality",
-      "status": "planned",
+      "status": "in-progress",
       "completion": 0,
       "weight": 1,
       "difficulty": 2,
@@ -125,7 +125,7 @@
       "hoursMax": 3,
       "daysMin": 0.25,
       "daysMax": 0.5,
-      "evidence": "Main requires PR and Quality. Production requires a reviewer. Public source attribution has been updated. Code license selection remains open."
+      "evidence": "December 30 confirmed a mandatory pull request and Quality gate for main, blocked branch deletion and force pushes, and a production reviewer. PR #11 packages Gemma terms and a Notice for the API, adds frontend notices and links them from About. Review older image distribution separately. A license for the original code still needs an owner decision. Model, data, artwork and third-party software retain their own terms."
     },
     {
       "id": "operations-docs",
@@ -198,25 +198,25 @@
     {
       "id": "repository-hygiene",
       "title": {
-        "en": "Clean tracked files and review history and neutral branch names",
-        "pl": "Uporządkować śledzone pliki, historię i neutralne nazwy branchy"
+        "en": "Review tracked files, Git history and branch names",
+        "pl": "Sprawdzić śledzone pliki, historię Git i nazwy gałęzi"
       },
       "dimension": "quality",
-      "status": "in-progress",
-      "completion": 0,
+      "status": "done",
+      "completion": 100,
       "weight": 1,
       "difficulty": 3,
-      "hoursMin": 2,
-      "hoursMax": 4,
-      "daysMin": 0.25,
-      "daysMax": 0.5,
-      "evidence": "Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation. December 29 tracked-path inventory found no dumps, private key filenames, dependency directories or non-template dotenv files. The reviewed ignore rules cover frontend dependencies, Python virtual environments and the deployment dotenv. History review remains open."
+      "hoursMin": 0,
+      "hoursMax": 0,
+      "daysMin": 0,
+      "daysMax": 0,
+      "evidence": "December 30 review at 9d7b7fc covered 197 tracked files, 12 branch heads and 10 pull request heads. Gitleaks 8.30.1 reported no detections in reachable patch history or a separate scan of 498 distinct file blobs. Branch names needed no changes. No files required history rewriting. PR #11 retired two SSH scripts and an empty placeholder, tightened Git and Docker exclusions and added CI checks. A clean clone of 2556004 passed the tracked-file and ignore checks. The review covers source and current branches. Earlier packaged images and licensing have separate follow-up. https://github.com/SzczepanGrela/movie-rag/pull/11"
     }
   ],
   "verification": {
-    "worktree": "December 30 isolated evaluation worktree from ed7d4b4, testing the pinned December 29 release images.",
-    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state. December 30 backend suite (77 passed) and isolated search, SSE, admission and database recovery checks passed. The catalogue was synthetic. Groq and Turnstile used local HTTP fixtures.",
-    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570.",
+    "worktree": "December 30 isolated evaluation worktree from ed7d4b4, testing the pinned December 29 release images. Repository checks ran separately in a fresh worktree from 9d7b7fc and a clean clone of 2556004.",
+    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state. December 30 backend suite (77 passed) and isolated search, SSE, admission and database recovery checks passed. The catalogue was synthetic. Groq and Turnstile used local HTTP fixtures. The December 30 repository change passed Python, release, Compose and frontend checks. Chromium and Firefox verified the built footer link, anchored section and three software notices at 320 and 1440 px.",
+    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071.",
     "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed."
   },
   "media": {
@@ -262,24 +262,26 @@
       "December production UI acceptance https://github.com/SzczepanGrela/movie-rag/pull/8; December 29 public /health and GitHub rules readback",
       "December 29 demo privacy, keyboard, attribution and access log changes https://github.com/SzczepanGrela/movie-rag/pull/9",
       "December 29 protected release https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570; independently sampled public revision ed7d4b47eba54e5623f038ec137fd4e3f2ba8366 and local Chromium/Firefox acceptance",
-      "December 30 isolated release test and reproduction steps https://github.com/SzczepanGrela/movie-rag/pull/10"
+      "December 30 isolated release test and reproduction steps https://github.com/SzczepanGrela/movie-rag/pull/10",
+      "December 30 repository inventory, clean checkout and model notices https://github.com/SzczepanGrela/movie-rag/pull/11",
+      "December 30 PR release-pair tests and scans https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071"
     ],
     "notes": {
-      "en": "The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. Existing estimates are unchanged.",
-      "pl": "Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Szacunki prac pozostają bez zmian."
+      "en": "On October 17 the initial cleanup budget was 2–4 hours, excluding a possible history rewrite. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. The December 30 repository review closed the routine cleanup task and removed its 2–4 hours from the remaining total. Historical calendar dates were retained. No branches were renamed or commits rewritten.",
+      "pl": "17 października wstępny budżet na przegląd i porządki wynosił 2–4 godziny, bez ewentualnego przepisania historii. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Po przeglądzie repozytorium 30 grudnia zamknięto zadanie rutynowych porządków i odjęto jego 2–4 godziny od pozostałej pracy. Zachowano historyczne terminy. Nazwy gałęzi i historia commitów pozostały bez zmian."
     }
   },
   "compliance": {
     "standardVersion": 3,
     "profile": "vps-web",
-    "assessmentDate": "2026-08-25",
+    "assessmentDate": "2026-12-30",
     "controls": [
       {
         "id": "governance",
         "status": "partial",
         "evidence": {
-          "en": "December 29 readback confirms main requires pull requests and CI and blocks deletion and force pushes. The production environment exists. Wider repository hygiene remains open.",
-          "pl": "Odczyt z 29 grudnia potwierdza, że main wymaga PR-ów i CI oraz blokuje usunięcie i force push. Istnieje środowisko production. Pozostają szersze porządki repozytorium."
+          "en": "On December 30, main required a pull request and Quality gate and blocked deletion and force pushes. Production requires a reviewer. The repository review covered files, branch names and history. The code license and earlier API image review remain open.",
+          "pl": "30 grudnia gałąź main wymagała PR i kontroli Quality gate. Reguły blokowały usunięcie gałęzi i force push. Wdrożenie wymaga zatwierdzenia. Przegląd objął pliki, nazwy gałęzi i historię. Pozostały wybór licencji kodu i przegląd wcześniejszych obrazów API."
         },
         "taskIds": [
           "repository-governance",

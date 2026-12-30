@@ -1,8 +1,8 @@
 # MovieRAG — status report / raport stanu
 
 Audit date / data audytu: **2026-12-30**<br>
-Estimated completion / szacowane ukończenie: **60%**<br>
-Forecast / prognoza: **2026-12-11–2027-02-15**, 25–42 h, low confidence / pewność: low
+Estimated completion / szacowane ukończenie: **65%**<br>
+Forecast / prognoza: **2026-12-11–2027-02-15**, 23–38 h, low confidence / pewność: low
 
 > This report is synchronized from `project.json` and the versioned delivery-control catalog. / Raport jest synchronizowany z `project.json` i wersjonowanym katalogiem kontroli wdrożeniowych.
 
@@ -12,13 +12,13 @@ Forecast / prognoza: **2026-12-11–2027-02-15**, 25–42 h, low confidence / pe
 
 Semantic and agentic movie search over plots, scenes, themes and cast.
 
-The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. Existing estimates are unchanged.
+On October 17 the initial cleanup budget was 2–4 hours, excluding a possible history rewrite. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. The December 30 repository review closed the routine cleanup task and removed its 2–4 hours from the remaining total. Historical calendar dates were retained. No branches were renamed or commits rewritten.
 
 ### Audit evidence
 
-- **Repozytorium:** `SzczepanGrela/movie-rag` @ `ed7d4b47eba54e5623f038ec137fd4e3f2ba8366`
-- **Source state:** December 29 source, protected release, UX/privacy, production smoke and container log review. Broader operational tasks retain the previous estimates.
-- **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570.
+- **Repozytorium:** `SzczepanGrela/movie-rag` @ `c817d706fd00d8f083e6674631a9f1c00a5a293e`
+- **Source state:** Repository review of 9d7b7fc, clean checkout of 2556004 and identical merged tree c817d70. Removed the completed 2–4 hour repository task from remaining effort. Other estimates and the December 29 production reference retain their scope.
+- **Tests and CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071.
 - **Production:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed.
 
 ### v3 standard compliance
@@ -29,7 +29,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 | Control | Status | Evidence |
 | --- | --- | --- |
-| Repository governance | Partial | December 29 readback confirms main requires pull requests and CI and blocks deletion and force pushes. The production environment exists. Wider repository hygiene remains open. |
+| Repository governance | Partial | On December 30, main required a pull request and Quality gate and blocked deletion and force pushes. Production requires a reviewer. The repository review covered files, branch names and history. The code license and earlier API image review remain open. |
 | Quality CI | Complete | Protected production workflows build, scan and attest tested images and verify the promotion. The December 29 readback shows active rules for main and a production environment. |
 | Immutable release | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Deployment access | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
@@ -60,9 +60,9 @@ Rate-limit tests exist. December 22: local browser fixtures verified Ask AI cita
 
 #### Choose a license and document existing repository protections
 
-**Quality · Planned · 0% · difficulty 2/5 · 2–3 h**
+**Quality · In progress · 0% · difficulty 2/5 · 2–3 h**
 
-Main requires PR and Quality. Production requires a reviewer. Public source attribution has been updated. Code license selection remains open.
+December 30 confirmed a mandatory pull request and Quality gate for main, blocked branch deletion and force pushes, and a production reviewer. PR #11 packages Gemma terms and a Notice for the API, adds frontend notices and links them from About. Review older image distribution separately. A license for the original code still needs an owner decision. Model, data, artwork and third-party software retain their own terms.
 
 #### Complete attribution, backups and runbook
 
@@ -88,11 +88,11 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance. December 29 verified the Better Stack v1 badge and structured access logging with size-based rotation. Provider and alert delivery acceptance remain open. The one-time snapshot does not need a recurring freshness check.
 
-#### Clean tracked files and review history and neutral branch names
+#### Review tracked files, Git history and branch names
 
-**Quality · In progress · 0% · difficulty 3/5 · 2–4 h**
+**Quality · Done · 100% · difficulty 3/5 · 0–0 h**
 
-Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation. December 29 tracked-path inventory found no dumps, private key filenames, dependency directories or non-template dotenv files. The reviewed ignore rules cover frontend dependencies, Python virtual environments and the deployment dotenv. History review remains open.
+December 30 review at 9d7b7fc covered 197 tracked files, 12 branch heads and 10 pull request heads. Gitleaks 8.30.1 reported no detections in reachable patch history or a separate scan of 498 distinct file blobs. Branch names needed no changes. No files required history rewriting. PR #11 retired two SSH scripts and an empty placeholder, tightened Git and Docker exclusions and added CI checks. A clean clone of 2556004 passed the tracked-file and ignore checks. The review covers source and current branches. Earlier packaged images and licensing have separate follow-up. https://github.com/SzczepanGrela/movie-rag/pull/11
 
 ### Architecture decisions
 
@@ -109,13 +109,13 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Semantyczne i agentowe wyszukiwanie filmów po fabule, scenach, motywach i obsadzie.
 
-Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Szacunki prac pozostają bez zmian.
+17 października wstępny budżet na przegląd i porządki wynosił 2–4 godziny, bez ewentualnego przepisania historii. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Po przeglądzie repozytorium 30 grudnia zamknięto zadanie rutynowych porządków i odjęto jego 2–4 godziny od pozostałej pracy. Zachowano historyczne terminy. Nazwy gałęzi i historia commitów pozostały bez zmian.
 
 ### Dowody audytu
 
-- **Repozytorium:** `SzczepanGrela/movie-rag` @ `ed7d4b47eba54e5623f038ec137fd4e3f2ba8366`
-- **Stan źródła:** December 29 source, protected release, UX/privacy, production smoke and container log review. Broader operational tasks retain the previous estimates.
-- **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570.
+- **Repozytorium:** `SzczepanGrela/movie-rag` @ `c817d706fd00d8f083e6674631a9f1c00a5a293e`
+- **Stan źródła:** Repository review of 9d7b7fc, clean checkout of 2556004 and identical merged tree c817d70. Removed the completed 2–4 hour repository task from remaining effort. Other estimates and the December 29 production reference retain their scope.
+- **Testy i CI:** The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071.
 - **Produkcja:** Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed.
 
 ### Zgodność ze standardem v3
@@ -126,7 +126,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 | Kontrola | Status | Dowód |
 | --- | --- | --- |
-| Zarządzanie repozytorium | Częściowe | Odczyt z 29 grudnia potwierdza, że main wymaga PR-ów i CI oraz blokuje usunięcie i force push. Istnieje środowisko production. Pozostają szersze porządki repozytorium. |
+| Zarządzanie repozytorium | Częściowe | 30 grudnia gałąź main wymagała PR i kontroli Quality gate. Reguły blokowały usunięcie gałęzi i force push. Wdrożenie wymaga zatwierdzenia. Przegląd objął pliki, nazwy gałęzi i historię. Pozostały wybór licencji kodu i przegląd wcześniejszych obrazów API. |
 | Quality CI | Gotowe | Chronione workflow budują, skanują i atestują przetestowane obrazy oraz weryfikują promocję. Odczyt z 29 grudnia potwierdził reguły main i środowisko production. |
 | Niezmienne wydanie | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Dostęp wdrożeniowy | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
@@ -157,9 +157,9 @@ Rate-limit tests exist. December 22: local browser fixtures verified Ask AI cita
 
 #### Wybrać licencję i udokumentować istniejącą ochronę repozytorium
 
-**Jakość · Planowane · 0% · trudność 2/5 · 2–3 h**
+**Jakość · W toku · 0% · trudność 2/5 · 2–3 h**
 
-Main requires PR and Quality. Production requires a reviewer. Public source attribution has been updated. Code license selection remains open.
+December 30 confirmed a mandatory pull request and Quality gate for main, blocked branch deletion and force pushes, and a production reviewer. PR #11 packages Gemma terms and a Notice for the API, adds frontend notices and links them from About. Review older image distribution separately. A license for the original code still needs an owner decision. Model, data, artwork and third-party software retain their own terms.
 
 #### Dokończyć atrybucję, backupy i runbook
 
@@ -185,11 +185,11 @@ Protected production promotion and a rollback to the previous digests passed. Se
 
 December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance. December 29 verified the Better Stack v1 badge and structured access logging with size-based rotation. Provider and alert delivery acceptance remain open. The one-time snapshot does not need a recurring freshness check.
 
-#### Uporządkować śledzone pliki, historię i neutralne nazwy branchy
+#### Sprawdzić śledzone pliki, historię Git i nazwy gałęzi
 
-**Jakość · W toku · 0% · trudność 3/5 · 2–4 h**
+**Jakość · Gotowe · 100% · trudność 3/5 · 0–0 h**
 
-Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed. Inventory tracked/ignored/generated/sensitive files; preserve legitimate assets and work; prepare scoped removal/ignore rules, prevention checks and agent-free branch names. Review historical removal separately, with exact paths/refs, isolated rehearsal, SHA/release impact and explicit rewrite approval. Do not rename active branches or rewrite now. Standard and acceptance: https://github.com/SzczepanGrela/grela-dev-roadmap/blob/main/docs/repository-hygiene-standard.md . Initial 2–4 h covers discovery/routine cleanup planning and implementation only when assigned; rewrite/large remediation requires re-estimation. December 29 tracked-path inventory found no dumps, private key filenames, dependency directories or non-template dotenv files. The reviewed ignore rules cover frontend dependencies, Python virtual environments and the deployment dotenv. History review remains open.
+December 30 review at 9d7b7fc covered 197 tracked files, 12 branch heads and 10 pull request heads. Gitleaks 8.30.1 reported no detections in reachable patch history or a separate scan of 498 distinct file blobs. Branch names needed no changes. No files required history rewriting. PR #11 retired two SSH scripts and an empty placeholder, tightened Git and Docker exclusions and added CI checks. A clean clone of 2556004 passed the tracked-file and ignore checks. The review covers source and current branches. Earlier packaged images and licensing have separate follow-up. https://github.com/SzczepanGrela/movie-rag/pull/11
 
 ### Decyzje architektoniczne
 

@@ -18,7 +18,7 @@ własny zakres odbioru. Pojedynczy odczyt HTTP potwierdza dostępność w chwili
 | --- | --- |
 | [Inventory](../projects/inventory-generator/report.md) | 100% w obecnym zakresie. Eksport, informacja o prywatności, limity, retencja logów i monitoring odebrane. 30 grudnia przygotowano [opis projektu z przykładowym spisem](https://github.com/SzczepanGrela/inventory-generator/blob/main/docs/case-study.md#polski) po polsku i angielsku. Do ustalenia pozostaje miejsce Inventory w pierwszym wydaniu portfolio. |
 | [Smakosz](../projects/smakosz-web-app/report.md) | Demo produkcyjne po polishu. Zaktualizowana prywatność z kontaktem oraz zasadami przechowywania danych potwierdzona na produkcji. Szersze prace repozytorium i utrzymania zachowują swój zakres. |
-| [MovieRAG](../projects/movie-rag/report.md) | Demo odebrane w zakresie wyszukiwania, obsługi telefonu i klawiatury, prywatności i źródeł. Better Stack ma aktywny monitor i badge v1 w README. 30 grudnia [izolowany test wydania](https://github.com/SzczepanGrela/movie-rag/pull/10) objął równoległe wyszukiwanie, anulowanie Ask AI, awarie dostawcy i restart bazy. Pozostają próby przez publiczne proxy, alerty techniczne i wybór licencji kodu. |
+| [MovieRAG](../projects/movie-rag/report.md) | Demo odebrane w zakresie wyszukiwania, obsługi telefonu i klawiatury, prywatności i źródeł. Better Stack ma aktywny monitor i badge v1 w README. 30 grudnia [izolowany test wydania](https://github.com/SzczepanGrela/movie-rag/pull/10) objął równoległe wyszukiwanie, anulowanie Ask AI, awarie dostawcy i restart bazy. [Przegląd repozytorium](https://github.com/SzczepanGrela/movie-rag/pull/11) objął pliki, historię, reguły CI i informacje o licencjach. Pozostają weryfikacja informacji po wdrożeniu, przegląd starszych obrazów API, wybór licencji kodu, próby przez publiczne proxy i alerty techniczne. |
 | [NetFilmx](../projects/netfilmx-movie-catalog/report.md) | Katalog dziewięciu filmów i zwykłe odtwarzanie odebrane. Poprawione napisy Sintel są na produkcji. Otwarte są próba na fizycznym telefonie i potwierdzenie monitora. Chroniony automatyczny deploy i zgodny rollback mają własny odbiór. |
 | [Tic-Tac-Toe](../projects/tic-tac-toe-ai/report.md) | Publiczne demo działa. Redesign prowadzi właściciel, a odbiór po redesignie pozostaje osobny. |
 | [`grela.dev`](../projects/grela-dev/report.md) | Otwarty [PR #3](https://github.com/SzczepanGrela/grela-dev/pull/3) z zielonym CI prezentuje MovieRAG, NetFilmx i Smakosza. Ustalić pierwszą listę projektów, przejść case studies i przyciski demo na telefonie oraz desktopie, potem odebrać artefakt i opublikować stronę. CV i aktualizacja profili zawodowych po publikacji. |
@@ -279,9 +279,8 @@ pakietu nadrzędnego. Szczegóły VPS i dane dostępu pozostają prywatne.
 ### 11. `movie-rag` (Maj 2026)
 *   **Nazwa:** Bez zmian (`movie-rag`)
 *   **Subdomena:** `movierag.grela.dev`
-*   **Port kontenera:** ustalić z Dockerfile i procesu przy migracji; bez domyślnego mapowania na hosta.
-*   **Docelowe zarządzanie wdrożeniem:** zasób Coolify; nie tworzyć nowego konta aplikacyjnego w grupie docker.
-*   **Zadania Dev:** Dodanie daty do README.md, licencja MIT, schemat przepływu RAG.
+*   Frontend nasłuchuje na porcie `8080`, a API na `8000`. Wdrożeniem pary obrazów zarządza Coolify. Zmiany produkcyjne wymagają zatwierdzenia w GitHub Actions.
+*   30 grudnia 2026 zaktualizowano [README ze schematem przepływu](https://github.com/SzczepanGrela/movie-rag#how-it-works) i sprawdzono historię repozytorium. MIT pozostaje propozycją dla własnego kodu. Model, dane, grafiki i biblioteki mają odrębne warunki.
 *   **Stan i następny pakiet (M02):** 12 grudnia odebrano [publiczne wyszukiwanie semantyczne](https://movierag.grela.dev/) w Chromium i Firefoxie. 13 grudnia Ask AI przeszło odbiór Turnstile, Groq i streamingu w prywatnym podglądzie, a następnie trafiło na produkcję. Odtworzenie katalogu potwierdzono testem wyszukiwania. 13 grudnia sprawdzono produkcyjne wdrożenie z CI/CD i rollback. Publiczne wyszukiwanie działało po obu operacjach.
 
 ### 12. `leetcode` (Czerwiec 2026)

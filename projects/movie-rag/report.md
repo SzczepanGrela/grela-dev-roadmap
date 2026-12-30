@@ -1,6 +1,6 @@
 # MovieRAG — status report / raport stanu
 
-Audit date / data audytu: **2026-12-29**<br>
+Audit date / data audytu: **2026-12-30**<br>
 Estimated completion / szacowane ukończenie: **60%**<br>
 Forecast / prognoza: **2026-12-11–2027-02-15**, 25–42 h, low confidence / pewność: low
 
@@ -12,7 +12,7 @@ Forecast / prognoza: **2026-12-11–2027-02-15**, 25–42 h, low confidence / pe
 
 Semantic and agentic movie search over plots, scenes, themes and cast.
 
-The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request.
+The application is live and mature; remaining work is production polish rather than core delivery. Planning-only update October 17: add repository-hygiene at 0% with provisional 2–4 h, excluding unestimated history rewrite. Previous audit/source dates and task completion retained; aggregate progress/effort recalculated for new scope. Calendar bounds are historical and not rescheduled for this unscheduled task; confidence low pending repository review. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. Existing estimates are unchanged.
 
 ### Audit evidence
 
@@ -36,7 +36,7 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 | Network, TLS and client identity | Partial | movierag.grela.dev returned HTTPS 200 through Cloudflare on 2026-08-25. |
 | Abuse protection | Partial | Ask AI uses verified Turnstile, shared daily and concurrency limits, replay rejection and a Groq circuit breaker. Broader v2 traffic protection remains partial. |
 | Runtime safety | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
-| Readiness and preflight | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
+| Readiness and preflight | Partial | December 30 isolated ed7d4b4 returned HTTP 503 and reported the database down when PostgreSQL stopped. Readiness, search and film detail recovered after restarting PostgreSQL alone. Public switch behaviour remains separate. |
 | Managed release and recovery | Partial | The production promotion and compatible rollback passed. Three readiness probes timed out during the switches. |
 | Coordination and retention | Partial | movie rag has some mechanisms but does not yet satisfy the complete v2 control. |
 | Observability | Partial | Better Stack /health is Up with a v1 README badge. Size-based application log rotation and structured diagnostics were verified. Incident, recovery and provider alert delivery remain to confirm. |
@@ -50,13 +50,13 @@ Profile: **VPS web application**. Statuses reflect only evidence available on th
 
 **Implementation · In progress · 85% · difficulty 4/5 · 3–5 h**
 
-Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results. December 29 public keyboard search and film browsing accepted. Isolated browser checks retained Ask AI busy-state handling and delayed verification until submit.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results. December 29 public keyboard search and film browsing accepted. Isolated browser checks retained Ask AI busy-state handling and delayed verification until submit. December 30 isolated release checks covered retry before output, no retry after partial output, provider cooldown, timeout and recovered answers.
 
 #### Add load, cancellation and failure tests
 
 **Quality · In progress · 70% · difficulty 4/5 · 5–8 h**
 
-Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. Public-chain and sustained-load scenarios remain. December 29 isolated Chromium and Firefox passed the empty, HTTP 429 and 503 search states and the package served a real 404. Sustained-load testing remains separate.
+Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. December 29 isolated Chromium and Firefox passed the empty, HTTP 429 and 503 search states and the package served a real 404. December 30 isolated release ed7d4b4 through Nginx with real EmbeddingGemma and pgvector, synthetic catalogue and local provider fixtures. Four clients completed 2851 searches in about 90 s (p95 136.1 ms). Verified concurrent Ask AI rejection, cancellation and slot reuse, timeout, provider recovery, per-client throttling and database restart. Public proxy behaviour and production capacity remain unverified.
 
 #### Choose a license and document existing repository protections
 
@@ -74,7 +74,7 @@ One-time catalogue snapshot and isolated recovery were accepted. The operations 
 
 **Delivery · In progress · 55% · difficulty 4/5 · 4–7 h**
 
-Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial. December 29 effective production limits were 10 requests per IP per hour, 300 daily Ask AI admissions and two concurrent admissions. Edge configuration readback was unavailable to the connector.
+Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial. December 29 effective production limits were 10 requests per IP per hour, 300 daily Ask AI admissions and two concurrent admissions. Edge configuration readback was unavailable to the connector. December 30 isolated Nginx checks confirmed two concurrent admissions, slot release on disconnect, retained spending, replay rejection and HTTP 429 on the eleventh verified attempt from one client.
 
 #### Accept health-gated rolling releases and scoped recovery
 
@@ -109,7 +109,7 @@ Planned by owner on 2026-10-17; no repository hygiene audit or cleanup performed
 
 Semantyczne i agentowe wyszukiwanie filmów po fabule, scenach, motywach i obsadzie.
 
-Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania.
+Aplikacja jest dojrzała i live; pozostał głównie polish produkcyjny. Aktualizacja wyłącznie planu 17 października: repository-hygiene 0%, wstępnie 2–4 h, bez jeszcze niewycenionego rewrite. Daty audytu/źródła i ukończenie wcześniejszych zadań zachowane; sumy postępu/pracy przeliczone dla nowego zakresu. Daty kalendarzowe pozostają historyczne, bez wyznaczenia terminu nowego zadania; niska pewność do przeglądu repo. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Szacunki prac pozostają bez zmian.
 
 ### Dowody audytu
 
@@ -133,7 +133,7 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 | Sieć, TLS i tożsamość klienta | Częściowe | Część publicznego HTTPS lub routingu działa, ale pełny zaufany łańcuch sieciowy nie został potwierdzony. |
 | Ochrona przed nadużyciami | Częściowe | Ask AI sprawdza Turnstile, współdzieli limity dzienne i współbieżności, odrzuca ponowne użycie tokenu i uruchamia przerwę po awarii Groq. Szersza ochrona ruchu według standardu v2 pozostaje częściowa. |
 | Bezpieczeństwo runtime | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
-| Readiness i preflight | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
+| Readiness i preflight | Częściowe | 30 grudnia izolowane wydanie ed7d4b4 zwróciło HTTP 503 i zgłosiło niedostępność bazy po zatrzymaniu PostgreSQL. Po uruchomieniu samej bazy wróciły gotowość, wyszukiwanie i szczegóły filmu. Przełączenie produkcji wymaga osobnego sprawdzenia. |
 | Zarządzane wydanie i odzyskiwanie | Częściowe | Wdrożenie i powrót do poprzedniego wydania przeszły. Trzy pomiary gotowości przekroczyły limit czasu podczas przełączeń. |
 | Koordynacja i retencja | Częściowe | Projekt movie rag ma część mechanizmów, ale nie spełnia jeszcze całej kontroli v2. |
 | Obserwowalność | Częściowe | Monitor /health w Better Stack ma status Up, a README ma badge v1. Potwierdzono diagnostykę w logach i rotację według rozmiaru. Dostarczenie alertów awarii, powrotu i błędów dostawcy pozostaje do sprawdzenia. |
@@ -147,13 +147,13 @@ Profil: **Aplikacja webowa na VPS**. Statusy odzwierciedlają wyłącznie dowody
 
 **Implementacja · W toku · 85% · trudność 4/5 · 3–5 h**
 
-Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results. December 29 public keyboard search and film browsing accepted. Isolated browser checks retained Ask AI busy-state handling and delayed verification until submit.
+Semantic search and Ask AI are public. The isolated browser preview passed live Turnstile and Groq with a streamed answer and linked film card. The protected production release verified search, film detail, Ask AI availability and invalid-token rejection. December 22: all four proposed search examples returned the featured film first in production. MovieRAG PR #8 covers poster-led examples, readable matching passages, browser history and cast links. Its local Chromium checks passed at 320 and 1440 px, with controlled API failures. After promotion, public Chromium verified the Jurassic Park example, matching passage, cast profile link and return to results. December 29 public keyboard search and film browsing accepted. Isolated browser checks retained Ask AI busy-state handling and delayed verification until submit. December 30 isolated release checks covered retry before output, no retry after partial output, provider cooldown, timeout and recovered answers.
 
 #### Dodać testy obciążenia, anulowania i awarii
 
 **Jakość · W toku · 70% · trudność 4/5 · 5–8 h**
 
-Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. Public-chain and sustained-load scenarios remain. December 29 isolated Chromium and Firefox passed the empty, HTTP 429 and 503 search states and the package served a real 404. Sustained-load testing remains separate.
+Rate-limit tests exist. December 22: local browser fixtures verified Ask AI citations, cancellation closing the stream, and the busy-provider state. The candidate served HTTP 404 for an unknown route in local Nginx. December 29 isolated Chromium and Firefox passed the empty, HTTP 429 and 503 search states and the package served a real 404. December 30 isolated release ed7d4b4 through Nginx with real EmbeddingGemma and pgvector, synthetic catalogue and local provider fixtures. Four clients completed 2851 searches in about 90 s (p95 136.1 ms). Verified concurrent Ask AI rejection, cancellation and slot reuse, timeout, provider recovery, per-client throttling and database restart. Public proxy behaviour and production capacity remain unverified.
 
 #### Wybrać licencję i udokumentować istniejącą ochronę repozytorium
 
@@ -171,7 +171,7 @@ One-time catalogue snapshot and isolated recovery were accepted. The operations 
 
 **Wdrożenie · W toku · 55% · trudność 4/5 · 4–7 h**
 
-Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial. December 29 effective production limits were 10 requests per IP per hour, 300 daily Ask AI admissions and two concurrent admissions. Edge configuration readback was unavailable to the connector.
+Ask AI verifies Turnstile hostname and action, persists single-use admissions, and shares the daily quota and concurrency limit across API processes. Provider failure and cooldown, replay, and cancellation passed tests. The public deployment rejected an invalid token. The broader v2 traffic control remains partial. December 29 effective production limits were 10 requests per IP per hour, 300 daily Ask AI admissions and two concurrent admissions. Edge configuration readback was unavailable to the connector. December 30 isolated Nginx checks confirmed two concurrent admissions, slot release on disconnect, retained spending, replay rejection and HTTP 429 on the eleventh verified attempt from one client.
 
 #### Odebrać rolling update z bramką zdrowia i odzyskiwanie w ustalonym zakresie
 

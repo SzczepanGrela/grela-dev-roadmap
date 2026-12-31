@@ -62,17 +62,17 @@
   "estimation": {
     "date": "2026-12-30",
     "mode": "source-audited",
-    "sourceRevision": "c817d706fd00d8f083e6674631a9f1c00a5a293e",
-    "sourceState": "Repository review of 9d7b7fc, clean checkout of 2556004 and identical merged tree c817d70. Removed the completed 2–4 hour repository task from remaining effort. Other estimates and the December 29 production reference retain their scope."
+    "sourceRevision": "ae9a7eab5c450c94100aaa1e65da6172738ef4cb",
+    "sourceState": "Repository review of 9d7b7fc, clean checkout of 2556004 and identical merged tree c817d70. The completed repository task reduced the estimate by 2–4 hours. The health update in 4cd59df matched the merged tree ae9a7ea. The December 31 readback did not re-estimate the remaining work."
   },
   "focus": {
     "current": {
-      "en": "The public demo passed acceptance. Isolated tests covered concurrent search, provider failure and database recovery. The repository review retired the SSH deployment scripts and added checks for tracked files and model notices. Release c817d70 serves the model terms and software notices from About.",
-      "pl": "Publiczne demo przeszło odbiór. W izolacji sprawdziliśmy równoległe wyszukiwanie, awarię dostawcy i powrót bazy do pracy. Po przeglądzie repozytorium usunęliśmy stare skrypty SSH i dodaliśmy kontrole plików oraz informacji o modelu. W wydaniu c817d70 sekcja About udostępnia warunki modelu i licencje komponentów."
+      "en": "MovieRAG now checks the public page, search readiness and Ask AI separately. All three probes passed 1,080 checks each over nine hours. Local tests verified incident and recovery messages.",
+      "pl": "MovieRAG osobno monitoruje stronę, gotowość wyszukiwarki i Ask AI. Przez dziewięć godzin każda z trzech sond zaliczyła wszystkie 1080 pomiarów. W teście lokalnym dotarły powiadomienia o awarii i powrocie do normy."
     },
     "next": {
-      "en": "Review earlier API images and choose a code license. Test public proxy limits, cancellation and delivery of technical alerts. Cast portraits are optional.",
-      "pl": "Przejrzeć starsze obrazy API i wybrać licencję kodu. Zweryfikować limity i anulowanie żądań przez publiczne proxy oraz dostarczanie alertów technicznych. Zdjęcia obsady pozostają opcjonalne."
+      "en": "Verify inbox delivery from Grafana and Better Stack. Check public proxy limits and cancellation. Review older API images and choose a code license. Cast portraits are optional.",
+      "pl": "Potwierdzić odbiór wiadomości z Grafany i Better Stack. Sprawdzić limity i anulowanie żądań przez publiczne proxy. Przejrzeć starsze obrazy API i wybrać licencję kodu. Zdjęcia obsady pozostają opcjonalne."
     }
   },
   "tasks": [
@@ -181,8 +181,8 @@
     {
       "id": "service-observability",
       "title": {
-        "en": "Add backups, telemetry and Groq alerts",
-        "pl": "Dodać backupy, telemetry i alerty Groq"
+        "en": "Verify catalogue recovery, monitoring and Ask AI alerts",
+        "pl": "Sprawdzić odtwarzanie katalogu, monitoring i alerty Ask AI"
       },
       "dimension": "delivery",
       "status": "in-progress",
@@ -193,7 +193,7 @@
       "hoursMax": 5,
       "daysMin": 0.5,
       "daysMax": 0.75,
-      "evidence": "December 22: production /health returned HTTP 200 with database and model ready. The owner added the Better Stack monitor and removed the UptimeRobot monitor. The public Better Stack badge indicated Up. Incident and recovery email delivery for this monitor remains unverified. Catalogue recovery has passed separately. Provider alerts and backup-failure visibility still need acceptance. December 29 verified the Better Stack v1 badge and structured access logging with size-based rotation. Provider and alert delivery acceptance remain open. The one-time snapshot does not need a recurring freshness check."
+      "evidence": "The one-time catalogue snapshot passed isolated restoration. The owner waived recurring backups. On December 22 the owner moved /health from UptimeRobot to Better Stack. December 29 checks confirmed the v1 badge and structured logs with size-based rotation. December 30 added distinct readiness and Ask AI probes. Three failed answers in ten minutes or disabled Ask AI can trigger a warning after three minutes if search remains ready. The process-local signal clears on success, expiry or restart. Idle periods cannot confirm provider health. Local SMTP received alerts and recoveries for both API and Ask AI, with no duplicate warning during the API outage. Production inbox delivery from Grafana and Better Stack remains unverified."
     },
     {
       "id": "repository-hygiene",
@@ -215,9 +215,9 @@
   ],
   "verification": {
     "worktree": "December 30 isolated evaluation worktree from ed7d4b4, testing the pinned December 29 release images. Repository checks ran separately in a fresh worktree from 9d7b7fc and a clean clone of 2556004.",
-    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state. December 30 backend suite (77 passed) and isolated search, SSE, admission and database recovery checks passed. The catalogue was synthetic. Groq and Turnstile used local HTTP fixtures. The December 30 repository change passed Python, release, Compose and frontend checks. Chromium and Firefox verified the built footer link, anchored section and three software notices at 320 and 1440 px.",
-    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071. The December 30 main workflow verified provenance and promoted both images through production review.",
-    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed. December 30 protected promotion completed. Both /health and /release.json reported c817d70. The workflow verified semantic search. The initial footer lookup timed out during promotion. After completion, Chromium at 1440 px and Firefox at 320 px followed Model terms from Privacy to /about#terms, verified all three notice files (HTTP 200 and expected content) and found no horizontal overflow."
+    "tests": "Public semantic search, film detail and posters passed in Chromium and Firefox. Ask AI passed a separate live Turnstile and Groq preview and cancellation tests. December 29: isolated Chromium and Firefox verified focus, mobile layouts, empty/429/503 states, links, 404, lazy verification and the busy Ask AI state. December 30 backend suite (77 passed) and isolated search, SSE, admission and database recovery checks passed. The catalogue was synthetic. Groq and Turnstile used local HTTP fixtures. The December 30 repository change passed Python, release, Compose and frontend checks. Chromium and Firefox verified the built footer link, anchored section and three software notices at 320 and 1440 px. PR #12 passed 79 backend tests locally. Nine isolated HTTPS scenarios and two Grafana incident and recovery cycles passed against a local SMTP receiver.",
+    "ci": "The main workflow built, scanned and attested both images and promoted the Ask AI release through the protected production environment. An earlier protected rollback restored the previous API and frontend. December 29 protected promotion passed: https://github.com/SzczepanGrela/movie-rag/actions/runs/52451745570. December 30 PR #11 passed tests of the exact API and frontend images, notice assertions, Trivy and the Quality gate. Merge c817d70 has the same source tree. https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071. The December 30 main workflow verified provenance and promoted both images through production review. PR #12 and the protected main workflow passed for the December 30 health update. https://github.com/SzczepanGrela/movie-rag/actions/runs/52842219642",
+    "production": "Public semantic search and Ask AI verified on 2026-12-13. One sampled HTTP 502 occurred during the rolling switch. December 22: production API and frontend both reported 936c9d9. Public Chromium verified search, the film page, navigation back to results, the credits and HTTP 404 on an unknown route. December 29: API and frontend report ed7d4b47eba54e5623f038ec137fd4e3f2ba8366. Public privacy, real HTTP 404, semantic search by keyboard, poster, cast, source links and Back passed. December 30 protected promotion completed. Both /health and /release.json reported c817d70. The workflow verified semantic search. The initial footer lookup timed out during promotion. After completion, Chromium at 1440 px and Firefox at 320 px followed Model terms from Privacy to /about#terms, verified all three notice files (HTTP 200 and expected content) and found no horizontal overflow. December 30 follow-up release ae9a7ea matched the public frontend and API. On December 31 all three MovieRAG probes returned HTTP 200. Each recorded 1,080 successful checks over nine hours. Ask AI was enabled with no active failure signal. No paid synthetic calls were made."
   },
   "media": {
     "screenshot": "assets/screenshots/movie-rag.png",
@@ -252,7 +252,7 @@
     }
   ],
   "audit": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "sources": [
       "audited source tree and git status",
       "GitHub repository, Actions, rulesets and environments API",
@@ -265,11 +265,13 @@
       "December 30 isolated release test and reproduction steps https://github.com/SzczepanGrela/movie-rag/pull/10",
       "December 30 repository inventory, clean checkout and model notices https://github.com/SzczepanGrela/movie-rag/pull/11",
       "December 30 PR release-pair tests and scans https://github.com/SzczepanGrela/movie-rag/actions/runs/52834683071",
-      "December 30 protected production release https://github.com/SzczepanGrela/movie-rag/actions/runs/52835565707 and public readback at https://movierag.grela.dev/about#terms"
+      "December 30 protected production release https://github.com/SzczepanGrela/movie-rag/actions/runs/52835565707 and public readback at https://movierag.grela.dev/about#terms",
+      "December 30 Ask AI health signal https://github.com/SzczepanGrela/movie-rag/pull/12 and release-pair tests https://github.com/SzczepanGrela/movie-rag/actions/runs/52841104242",
+      "December 30 protected promotion https://github.com/SzczepanGrela/movie-rag/actions/runs/52842219642, local SMTP verification and December 31 checks of public revisions and nine hours of probe results"
     ],
     "notes": {
-      "en": "On October 17 the initial cleanup budget was 2–4 hours, excluding a possible history rewrite. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. The December 30 repository review closed the routine cleanup task and removed its 2–4 hours from the remaining total. Historical calendar dates were retained. No branches were renamed or commits rewritten.",
-      "pl": "17 października wstępny budżet na przegląd i porządki wynosił 2–4 godziny, bez ewentualnego przepisania historii. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Po przeglądzie repozytorium 30 grudnia zamknięto zadanie rutynowych porządków i odjęto jego 2–4 godziny od pozostałej pracy. Zachowano historyczne terminy. Nazwy gałęzi i historia commitów pozostały bez zmian."
+      "en": "On October 17 the initial cleanup budget was 2–4 hours, excluding a possible history rewrite. December 29 /health returned HTTP 200. This scoped review incorporates the previously recorded Better Stack cutover and December search and browsing checks. On December 29 the public demo passed the sampled keyboard, mobile, privacy, source and navigation checks. The catalogue has TMDB cast links without portrait paths. Ask AI availability was verified without a new paid request. On December 30 the isolated release served 2851 searches with four clients and p95 of 136.1 ms on synthetic data. Edge traffic and production throughput were outside the exercise. The December 30 repository review closed the routine cleanup task and removed its 2–4 hours from the remaining total. Historical calendar dates were retained. No branches were renamed or commits rewritten. On December 31, the page, search readiness and Ask AI probes on ae9a7ea each passed 1,080 checks in nine hours. The Ask AI signal uses real answer outcomes and can expire without a new answer.",
+      "pl": "17 października wstępny budżet na przegląd i porządki wynosił 2–4 godziny, bez ewentualnego przepisania historii. 29 grudnia /health zwrócił HTTP 200. Ten przegląd uwzględnia wcześniej potwierdzoną migrację do Better Stack oraz grudniowe próby wyszukiwania i przeglądania. 29 grudnia publiczne demo przeszło sprawdzenie klawiatury, telefonu, prywatności, źródeł i nawigacji. Katalog ma odsyłacze obsady w TMDB, bez ścieżek do portretów. Dostępność Ask AI potwierdzono bez płatnego zapytania. 30 grudnia w izolowanym teście na danych syntetycznych czterech klientów wykonało 2851 wyszukiwań z p95 równym 136,1 ms. Pomiar pominął publiczne proxy i wydajność produkcji. Po przeglądzie repozytorium 30 grudnia zamknięto zadanie rutynowych porządków i odjęto jego 2–4 godziny od pozostałej pracy. Zachowano historyczne terminy. Nazwy gałęzi i historia commitów pozostały bez zmian. 31 grudnia potwierdzono po 1080 udanych pomiarów strony, gotowości wyszukiwarki i Ask AI w ciągu dziewięciu godzin na wersji ae9a7ea. Sygnał błędów Ask AI opiera się na faktycznych odpowiedziach i może wygasnąć bez kolejnej odpowiedzi."
     }
   },
   "compliance": {
@@ -390,8 +392,8 @@
         "id": "observability",
         "status": "partial",
         "evidence": {
-          "en": "Better Stack /health is Up with a v1 README badge. Size-based application log rotation and structured diagnostics were verified. Incident, recovery and provider alert delivery remain to confirm.",
-          "pl": "Monitor /health w Better Stack ma status Up, a README ma badge v1. Potwierdzono diagnostykę w logach i rotację według rozmiaru. Dostarczenie alertów awarii, powrotu i błędów dostawcy pozostaje do sprawdzenia."
+          "en": "Better Stack monitors /health. Log rotation and diagnostics passed. Production probes for the page, search and Ask AI passed. Isolated SMTP received both incident and recovery pairs. Live inbox delivery remains open.",
+          "pl": "Better Stack sprawdza /health. Zweryfikowano rotację logów i diagnostykę. Sondy strony, wyszukiwarki i Ask AI działają na produkcji. Lokalny odbiornik SMTP dostał obie pary powiadomień. Do potwierdzenia pozostaje doręczenie do docelowej skrzynki."
         },
         "taskIds": [
           "service-observability"
